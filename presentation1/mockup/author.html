@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Author Profile - Academix</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 80%;
+      margin: 20px auto;
+      background-color: #fff;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #333;
+    }
+    .content-wrapper {
+      display: flex;
+      gap: 20px;
+    }
+    .main-content {
+      flex: 2;
+    }
+    /* Smaller fixed lateral sidebar */
+    .sidebar {
+      width: 300px;
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .profile-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+    .profile-info h2 {
+      margin: 0;
+      font-size: 28px;
+      color: #222;
+    }
+    .follow-btn {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .follow-btn:hover {
+      background-color: #0056b3;
+    }
+    .basic-details p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #555;
+    }
+    .basic-details a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .basic-details a:hover {
+      text-decoration: underline;
+    }
+    .section {
+      margin-bottom: 30px;
+    }
+    .section h3 {
+      font-size: 20px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .biography p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #444;
+    }
+    .metrics p {
+      font-size: 14px;
+      margin: 4px 0;
+      color: #555;
+    }
+    .papers .paper-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .papers .paper-item a {
+      font-size: 16px;
+      color: #007bff;
+      text-decoration: none;
+    }
+    .papers .paper-item a:hover {
+      text-decoration: underline;
+    }
+    .papers .paper-item small {
+      display: block;
+      color: #777;
+      margin-top: 4px;
+    }
+    .papers .paper-item a.journal-link {
+      font-size: 14px;
+    }
+    .coauthors ul {
+      list-style: none;
+      padding: 0;
+    }
+    .coauthors li {
+      margin: 5px 0;
+    }
+    .coauthors a {
+      color: #007bff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .coauthors a:hover {
+      text-decoration: underline;
+    }
+    .affiliations p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #555;
+    }
+    .affiliations a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .affiliations a:hover {
+      text-decoration: underline;
+    }
+    /* Sidebar Recommendations – structure like index.html */
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #333;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+    }
+    .recommendations {
+      margin-bottom: 20px;
+    }
+    .recommendations h3 {
+      font-size: 16px;
+      margin: 10px 0;
+      color: #007bff;
+    }
+    .recommendation-item {
+      margin-bottom: 10px;
+    }
+    .recommendation-item p {
+      font-size: 14px;
+      margin: 4px 0;
+      color: #555;
+    }
+    .sidebar .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 8px;
+      margin-top: 10px;
+      background-color: #007bff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .sidebar .btn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>Academix</h1>
+    </div>
+    <div class="content-wrapper">
+      <div class="main-content">
+        <!-- Profile Information -->
+        <div class="profile-info">
+          <div class="basic-details">
+            <h2>John Doe</h2>
+            <p><strong>University/Institution:</strong> <a href="#">University of Science</a></p>
+            <p><strong>Nationality:</strong> American</p>
+            <p><strong>Birth Date:</strong> January 1, 1970</p>
+          </div>
+          <button class="follow-btn">Follow</button>
+        </div>
+        <!-- Biography Section -->
+        <div class="section biography">
+          <h3>Biography</h3>
+          <p>
+            John Doe is a renowned researcher in the field of Artificial Intelligence and Data Science. With over two decades of experience, he has contributed to numerous pioneering studies and has a significant impact on modern research methodologies.
+          </p>
+        </div>
+        <!-- Metrics Section -->
+        <div class="section metrics">
+          <h3>Metrics</h3>
+          <p><strong>h-index:</strong> 45</p>
+          <p><strong>Number of References:</strong> <a href="#">120</a></p>
+        </div>
+        <!-- Papers Section -->
+        <div class="section papers">
+          <h3>Papers</h3>
+          <div class="paper-item">
+            <a href="#">Exploring AI in Modern Research</a>
+            <small>
+              Citations: 150 | Published: 2020 | Journal: 
+              <a href="#" class="journal-link">Journal of Innovative Research</a>
+            </small>
+          </div>
+          <div class="paper-item">
+            <a href="#">Advancements in Data Analytics</a>
+            <small>
+              Citations: 200 | Published: 2019 | Journal: 
+              <a href="#" class="journal-link">Data Science Today</a>
+            </small>
+          </div>
+          <div class="paper-item">
+            <a href="#">Neural Networks and Deep Learning</a>
+            <small>
+              Citations: 180 | Published: 2021 | Journal: 
+              <a href="#" class="journal-link">Computational Intelligence</a>
+            </small>
+          </div>
+        </div>
+        <!-- Coauthors Section -->
+        <div class="section coauthors">
+          <h3>Coauthors</h3>
+          <ul>
+            <li><a href="#">Dr. Alice Johnson</a></li>
+            <li><a href="#">Prof. Michael Brown</a></li>
+            <li><a href="#">Dr. Sarah Lee</a></li>
+          </ul>
+        </div>
+        <!-- Affiliations Section -->
+        <div class="section affiliations">
+          <h3>Affiliations</h3>
+          <p><strong><a href="#">University of Science</a>:</strong> 2010 - Present</p>
+          <p><strong><a href="#">Institute of Advanced Research</a>:</strong> 2005 - 2010</p>
+        </div>
+      </div>
+      <aside class="sidebar">
+        <div class="recommendations">
+          <h2>Recommended Papers</h2>
+          <div class="recommendation-item">
+            <h3>Paper Title 1: Exploring Quantum Computing</h3>
+            <p class="author">By: Dr. Alice Johnson</p>
+            <a href="#" class="btn">View Paper</a>
+          </div>
+          <div class="recommendation-item">
+            <h3>Paper Title 2: Machine Learning in Healthcare</h3>
+            <p class="author">By: Prof. John Doe</p>
+            <a href="#" class="btn">View Paper</a>
+          </div>
+          <div class="recommendation-item">
+            <h3>Paper Title 3: Advances in Neural Networks</h3>
+            <p class="author">By: Dr. Sarah Lee</p>
+            <a href="#" class="btn">View Paper</a>
+          </div>
+        </div>
+        <div class="recommendations">
+          <h2>Recommended Authors</h2>
+          <div class="recommendation-item">
+            <h3>Tizio Caio</h3>
+            <a href="#" class="btn">View Author</a>
+          </div>
+          <div class="recommendation-item">
+            <h3>Caio Tizio</h3>
+            <a href="#" class="btn">View Author</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
