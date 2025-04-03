@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academix</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .search-bar {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        .recommendations {
+            margin-top: 20px;
+        }
+        .recommendation-item {
+            padding: 12px;
+            margin: 10px 0;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .recommendation-item h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+        }
+        .recommendation-item p {
+            margin: 5px 0 0;
+            color: #777;
+        }
+        .author {
+            color: #5a5a5a;
+            font-style: italic;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 10px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Academix</h1>
+            <p>Search for papers, authors, and more!</p>
+        </div>
+
+        <!-- Search Bar -->
+        <input type="text" class="search-bar" placeholder="Search papers, authors...">
+
+        <!-- Recommendations Section -->
+        <div class="recommendations">
+            <h2>Recommended Papers</h2>
+
+            <div class="recommendation-item">
+                <h3>Paper Title 1: Exploring Quantum Computing</h3>
+                <p class="author">By: Dr. Alice Johnson</p>
+                <a href="#" class="btn">View Paper</a>
+            </div>
+
+            <div class="recommendation-item">
+                <h3>Paper Title 2: Machine Learning in Healthcare</h3>
+                <p class="author">By: Prof. John Doe</p>
+                <a href="#" class="btn">View Paper</a>
+            </div>
+
+            <div class="recommendation-item">
+                <h3>Paper Title 3: Advances in Neural Networks</h3>
+                <p class="author">By: Dr. Sarah Lee</p>
+                <a href="#" class="btn">View Paper</a>
+            </div>
+        </div>
+        <!-- Recommendations Section -->
+        <div class="recommendations">
+            <h2>Recommended Authors</h2>
+
+            <div class="recommendation-item">
+                <h3>Tizio Caio</h3>
+                <a href="#" class="btn">View Author</a>
+            </div>
+
+            <div class="recommendation-item">
+                <h3>Caio Tizio</h3>
+                <a href="#" class="btn">View Author</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
