@@ -1,0 +1,14 @@
+// Create nodes
+CREATE (p:Paper {title: "Test_title1", pubDate: date("2020-10-10")})
+CREATE (p2:Paper {title: "Test_title2", pubDate: date("2020-10-11")})
+CREATE (a:Author {name: "John"})
+CREATE (u:User {username: "John"})
+CREATE (v:Venue {name: "Science"})
+CREATE (i:Institution {name: "Unipi"})
+
+// Create relationships
+CREATE (a)-[:AUTHORED]->(p)
+CREATE (p)-[:PUBLISHED_IN]->(v)
+CREATE (p)-[:CITES]->(p2)
+CREATE (a)-[:AFFILIATED_WITH]->(i)
+CREATE (u)-[:FOLLOWS]->(a)
