@@ -1,7 +1,7 @@
 ## Functional Requirements
 ### GUEST
 - The system must allow all users to do a keyword-based search for papers and authors (Più specifico?)
-- The system should allow all users to filter the search results by date or venue and choose between different ordering criteria 
+- The system should allow all users to filter the search results by date or venue and choose between different ordering criteria
 - The system must allow all users to see the details of a publication such as title, authors, abstract, cited papers, papers citing it, ...
 - The system must allow all users to see the details of an author such as full name, affiliation, short biography (if present), papers published and citations indexes
 - The system should allow all users to list an author most common co-authors and compute the collaboration distance between two given authors
@@ -91,14 +91,16 @@
 ```json
 {
 	id,
+	doi,
 	title,
 	abstract,
 	pubDate,
 	numPages,
-	keyWords: [string],
+	keyWords: [string], // specific
+	topics: [string], // macroareas
 	authors: [
 		{
-			author_id, 
+			authorId, 
 			name, 
 			affiliation,
 		}
@@ -114,14 +116,14 @@
 #### Queries
 
 - Create a paper (admin or User)
-- Update, Delete a paper (admin or Author-linked User)
+- Update, Delete a paper (admin or Author-linked User of this paper)
 - Simple search paper (given a string)
   - searches text in title, abstract, authors, affiliations, keywords, venue name
-    - title more relevant? How to do it?
-  - filter by pubDate, numPages, keyWords, affiliations, venue name
+    - **title more relevant? How to do it?**
+  - filter by pubDate, numPages, topics
 - Top 3 venues for each institution in a time interval ranked by number of papers published
-- Show the number of publications for each venue/institution in a time interval or per keyword
-- Rank universities for each keyword or in a time interval, based on number of citations and publications​
+- Show the number of publications for each venue/institution in a time interval or per topic
+- Rank universities for each topic or in a time interval, based on number of citations and publications​
 
 *institution? citation?* -> ha senso creare queste collection per 
 1. allargare il DB
@@ -135,30 +137,23 @@ oppure no?
 ```json
 {
 	id,
+	orcid,
 	name,
 	affiliations: [
 		{
-			institution_id, 
-			name, 
+			institutionId,
+			name,
 			startDate,
 			endDate,
 		}
 	],
-	nationality,
-	birthDate,
-	deathDate,
 	biography,
-	userId,
 	papers: [
 		{
-			paper_id, 
-			title, 
+			paperId, 
+			title,
 			pubDate,
 			numCitations,
-			venue: {
-				id,
-				name,
-			}?,
 		}
 	],	
 }
@@ -172,8 +167,7 @@ oppure no?
     - name more relevant? How to do it?
   - filter by nationality, birthDate
 - Compute the authors’ h-index and i10-index​ (given the id)
-- Ranked (based on publications and citations) list of all authors - Optional: Input also a time interval to consider
-CRUD: Account linking (userId, Admin or regUser)
+- Ranked (based on publications and citations) list of all authors - Optional: Input also a time interval to consider or a topic
 
 
 ### User
@@ -184,7 +178,7 @@ CRUD: Account linking (userId, Admin or regUser)
 	username,
 	passwordHash
 	email,
-	authorLink,
+	authorId,
 	isAdmin,
 	creationDate,
 	settings: {
@@ -208,8 +202,7 @@ CRUD: Account linking (userId, Admin or regUser)
 	title,
 	type,
 	// Book
-	isbn,
-	publisher
+	publisher,
 
 	// Journal
 	e-issn,
@@ -220,6 +213,18 @@ CRUD: Account linking (userId, Admin or regUser)
 	year,
 	description,
 
+}
+```
+- CRUD
+
+### Institution
+
+```json
+{
+	id,
+	name,
+	description,
+	type???
 }
 ```
 - CRUD
@@ -238,6 +243,7 @@ CRUD: Account linking (userId, Admin or regUser)
 ### User
 - id
 - username
+- lastNewsCheckDate
 
 ### Venue
 - id
@@ -255,6 +261,7 @@ CRUD: Account linking (userId, Admin or regUser)
 ### User-FOLLOWS->Author
 ### Venue-PUBLISHED->Paper
 
+- CRUD
 - (Ordered) Number of pubblications on each venue (given an institution)
 - (Ordered) Number of pubblications by each institution (given a venue)
 - (Ordered) Number of collaborations with all other institutions (given an institution)
@@ -262,6 +269,3 @@ CRUD: Account linking (userId, Admin or regUser)
   - given a paper
   - given an author
 - distance between two authors?
-
-
-- Compute the number of publications, authors and citations in various fields over time​ ???

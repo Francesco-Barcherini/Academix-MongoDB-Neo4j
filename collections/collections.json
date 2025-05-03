@@ -1,0 +1,49 @@
+// Paper
+
+{
+    "authors": [String, ...],
+    "title" : String,
+    "venue" : ,
+    "pubDate" : Date,
+    "numPages" : Integer,
+    "keywords" : [String, .. ],
+    "abstract" : String,
+    "link" : String
+}
+
+// Author
+
+{
+    "name" : String,
+    "affiliations" : [],
+    "nationality" : String,
+    "birthDate" : Date,
+    "biography" : String,
+    "metrics":?,
+    "papers":,
+}
+// User
+{
+    "username" : String,
+    "passwordHash" : String,
+    "mail" : String,
+    "authorLink": ,
+    "isAdmin" : Boolean,
+    "settings" : ,
+}
+
+// Venue
+
+{
+    "name" : String,
+    "paperPublished" : ?,
+    "type" : ?,
+    "details":?,
+}
+
+// Institution
+
+{
+    "name" : String,
+    "authors":?
+}
