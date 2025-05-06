@@ -1,0 +1,30 @@
+package it.unipi.lsmsdb.academix.Controller;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import it.unipi.lsmsdb.academix.DTO.PaperDTO;
+import it.unipi.lsmsdb.academix.Service.PaperService;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+
+@RestController
+@RequestMapping("/api/paper")
+@RequiredArgsConstructor
+public class PaperController {
+    private final PaperService paperService;
+
+    @GetMapping("/{id}/authors")
+    public ResponseEntity<PaperDTO> getPaperAuthors(@RequestParam String id) {
+        
+        return paperService.getPaperAuthors(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    
+}
