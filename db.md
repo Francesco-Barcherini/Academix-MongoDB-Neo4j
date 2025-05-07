@@ -96,13 +96,13 @@
 	abstract,
 	pubDate,
 	numPages,
-	keyWords: [string], // specific
+	keyWords, // Deve essere una singola stringa con tutto concatenato
 	topics: [string], // macroareas
 	authors: [
 		{
 			authorId, 
 			name, 
-			affiliation,
+			affiliations: [string], // Se usiamo l'oggetto institution dobbiamo salvare anche l'id...
 		}
 	],
 	numCitations,
@@ -139,6 +139,7 @@ oppure no?
 	id,
 	orcid,
 	name,
+	// Se abbiamo le date di inizio e fine:
 	affiliations: [
 		{
 			institutionId,
@@ -147,6 +148,20 @@ oppure no?
 			endDate,
 		}
 	],
+	// Se non abbiamo le date di inizio e fine:
+	currentAffiliations: [
+		{
+			institutionId,
+			name
+		}
+	],
+	pastAffiliations: [
+		{
+			institutionId,
+			name
+		}
+	],
+	// --
 	biography,
 	papers: [
 		{
@@ -202,7 +217,7 @@ oppure no?
 	title,
 	type,
 	// Book
-	publisher,
+	publisher, // ??
 
 	// Journal
 	e-issn,
@@ -210,7 +225,7 @@ oppure no?
 	publisher,
 
 	// Conference
-	year,
+	year, // Stessa conferenza anni diversi sono venue diverse?
 	description,
 
 }
