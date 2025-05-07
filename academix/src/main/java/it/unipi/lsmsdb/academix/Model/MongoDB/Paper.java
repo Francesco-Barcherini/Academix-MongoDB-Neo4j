@@ -1,18 +1,20 @@
 package it.unipi.lsmsdb.academix.Model.MongoDB;
 
+import java.util.ArrayList;
+
+import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
-@Document
-@Entity
+@Document(collection = "papers333")
 public class Paper {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String id;
 
     private String title;
+
+    private ArrayList<String> authors;
 
 }
