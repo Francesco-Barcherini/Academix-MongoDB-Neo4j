@@ -166,3 +166,58 @@ db.papers.aggregate([
     }
   }
 ])
+
+
+// Simple search paper (given a string)
+// searches text in title, abstract and keywords, but NOT authors, affiliations and venue name
+// title more relevant? How to do it?
+// filter by pubDate, topics, (publication type?)
+
+// !!! Richiee un indice con i campi title, keywords e abstract di tipo text
+db.papers.aggregate([
+  {
+    $match: {
+      $expr: {
+        $and: [
+          {
+            $gte: [
+              { $dateFromString: { dateString: "$pubDate" } },
+              new Date("2000-01-01")
+            ]
+          },
+          {
+            $lte: [
+              { $dateFromString: { dateString: "$pubDate" } },
+              new Date("2050-01-01")
+            ]
+          }
+        ]
+      },
+      topics: "QUERY_PARAMETER",
+      $text: {
+        $search: "QUERY_PARAMETER",
+        $language: "en",
+        $caseSensitive: false,
+        $diacriticSensitive: false
+      }
+    }
+  },
+  {
+    $set: {
+      textScore: { $meta: "textScore" },
+      inTitle: {
+        $regexMatch: {
+          input: "$title",
+          regex: "QUERY_PARAMETER",
+          options: "i"
+        }
+      }
+    }
+  },
+  {
+    $sort: {
+      textScore: -1,
+      inTitle: -1
+    }
+  }
+])
