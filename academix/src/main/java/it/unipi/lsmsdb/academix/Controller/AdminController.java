@@ -1,0 +1,38 @@
+package it.unipi.lsmsdb.academix.Controller;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import it.unipi.lsmsdb.academix.DTO.ResponseWrapper;
+import it.unipi.lsmsdb.academix.DTO.VenueDTO;
+import it.unipi.lsmsdb.academix.Service.VenueService;
+import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+
+@RestController
+@RequestMapping("/admin")
+public class AdminController {
+    private final VenueService venueService;
+
+    public AdminController(VenueService venueService) {
+        this.venueService = venueService;
+    }
+
+    // Add new Venue
+    @PostMapping("/venues")
+    public ResponseEntity<ResponseWrapper<VenueDTO>> addVenue(@RequestBody VenueDTO venueDTO) {
+        try {
+            VenueDTO addedVenue = venueService.addVenue(venueDTO);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(new ResponseWrapper<>("Venue added successfully.", addedVenue));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error adding venue: " + e.getMessage(), null));
+        }
+    }
+}

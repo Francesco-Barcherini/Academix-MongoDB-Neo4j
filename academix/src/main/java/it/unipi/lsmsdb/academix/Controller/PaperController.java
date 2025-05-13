@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
-import it.unipi.lsmsdb.academix.Service.PaperService;
+import it.unipi.lsmsdb.academix.Service.impl.PaperService;
 import lombok.RequiredArgsConstructor;
 
 import java.util.ArrayList;

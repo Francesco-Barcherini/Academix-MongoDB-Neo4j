@@ -195,11 +195,11 @@ oppure no?
 	email,
 	authorId,
 	isAdmin,
-	creationDate,
+	registrationDate,
 	settings: {
 		bgColor,
 		textColor,
-		font-family,
+		fontFamily,
 	},	
 }
 ```
@@ -271,8 +271,7 @@ oppure no?
 ### Paper-CITES->Paper
 ### Author-WROTE->Paper
 ### Author-AFFILIATED_TO->Institution 
-- startDate
-- endDate
+- current (true/false)
 ### User-FOLLOWS->Author
 ### Venue-PUBLISHED->Paper
 
