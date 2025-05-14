@@ -1,6 +1,5 @@
 package it.unipi.lsmsdb.academix.DAO.MongoDB;
 
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;

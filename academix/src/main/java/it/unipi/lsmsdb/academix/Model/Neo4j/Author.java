@@ -12,7 +12,7 @@ import lombok.Data;
 @Data
 @Node
 public class Author {
-    @Id @GeneratedValue private String Id;
+    @Id private String Id;
     
     private String orcid;
     private String name;

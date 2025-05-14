@@ -16,7 +16,7 @@ import lombok.Data;
 @Data
 @Node
 public class Paper {
-    @Id @GeneratedValue private String id;
+    @Id private String id;
     
     private String doi;
     private String name;

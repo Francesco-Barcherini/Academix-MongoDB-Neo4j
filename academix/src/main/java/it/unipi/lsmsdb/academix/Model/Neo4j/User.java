@@ -15,7 +15,7 @@ import lombok.Data;
 @Data
 @Node
 public class User {
-    @Id @GeneratedValue private String Id;
+    @Id private String Id;
     
     private String username;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
