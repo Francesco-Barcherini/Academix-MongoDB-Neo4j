@@ -1,5 +1,7 @@
 package it.unipi.lsmsdb.academix.DAO.MongoDB;
 
+import java.util.Optional;
+
 import org.springframework.stereotype.Repository;
 
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
@@ -37,5 +39,13 @@ public class VenueMongoDAO {
         venue.setIssn(venueDTO.getIssn());
         venue.setPublisher(venueDTO.getPublisher());
         repo.save(venue);
+    }
+
+    public Optional<Venue> getVenueById(String venueId) throws DAOException {
+        try {
+            return repo.findById(venueId);
+        } catch (Exception e) {
+            throw new DAOException("Error retrieving venue: " + e.getMessage(), e);
+        }
     }
 }

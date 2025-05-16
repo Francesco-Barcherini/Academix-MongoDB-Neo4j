@@ -1,47 +1,48 @@
 package it.unipi.lsmsdb.academix.DTO;
 
-import java.util.ArrayList;
+import java.time.LocalDate;
+import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedAuthor;
+import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedVenue;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class PaperDTO extends BaseDTO {
     @JsonProperty("_id")
     private String id;
-    private String name;
-    private ArrayList<String> authors;
 
-    @Override
-    public String toString() {
-        return "PaperDTO{" +
-                "id='" + id + '\'' +
-                ", name='" + name + '\'' +
-                '}';
+    private String doi;
+    private String title;
+    @JsonProperty("abstract")
+    private String abstractText;
+
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private LocalDate pubDate;
+
+    private Integer numPages;
+    private List<String> keyWords;
+    private List<String> topics;
+
+    private List<EmbeddedAuthorDTO> authors;
+    private Integer numCitations;
+    private EmbeddedVenueDTO venue;
+    private String link;
+
+    private List<String> references;
+
+    public List<EmbeddedAuthor> getAuthors() {
+        return authors==null ? null : authors.stream().map(EmbeddedAuthorDTO::toEmbeddedAuthor).toList();
     }
 
-    public String getId() {
-        return id;
+    public EmbeddedVenue getVenue() {
+        return venue==null ? null : venue.toEmbeddedVenue();
     }
-
-    public String getTitle() {
-        return name;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public void setTitle(String name) {
-        this.name = name;
-    }
-
-    public ArrayList<String> getAuthors() {
-        return authors;
-    }
-    public void setAuthors(ArrayList<String> authors) {
-        this.authors = authors;
-    }
-
-
-    
-
 }

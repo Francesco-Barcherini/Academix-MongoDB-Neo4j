@@ -3,7 +3,6 @@ package it.unipi.lsmsdb.academix.Model.Neo4j;
 import java.time.LocalDateTime;
 import java.util.Set;
 
-import org.springframework.data.neo4j.core.schema.GeneratedValue;
 import org.springframework.data.neo4j.core.schema.Id;
 import org.springframework.data.neo4j.core.schema.Node;
 import org.springframework.data.neo4j.core.schema.Relationship;

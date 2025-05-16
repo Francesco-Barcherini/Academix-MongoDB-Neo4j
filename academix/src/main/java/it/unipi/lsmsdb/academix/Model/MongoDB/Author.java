@@ -5,9 +5,12 @@ import java.util.List;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonInclude;
 
+import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
+import lombok.Data;
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
 @Document(collection = "Authors")
 public class Author {
     @Id
@@ -20,4 +23,11 @@ public class Author {
     private String biography;
 
     private List<EmbeddedPaper> papers;
+
+    public void fromDTO(AuthorDTO authorDTO) {
+        this.id = authorDTO.getId();
+        this.orcid = authorDTO.getOrcid();
+        this.name = authorDTO.getName();
+        this.biography = authorDTO.getBiography();
+    }
 }

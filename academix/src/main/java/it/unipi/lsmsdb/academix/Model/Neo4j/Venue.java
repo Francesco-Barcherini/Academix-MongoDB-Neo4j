@@ -12,7 +12,7 @@ import lombok.Data;
 @Node
 public class Venue {
     @Id
-    private String Id;
+    private String id;
     
     private String name;
 
@@ -24,11 +24,11 @@ public class Venue {
     }
 
     public String getId() {
-        return Id;
+        return id;
     }
 
     public void setId(String id) {
-        this.Id = id;
+        this.id = id;
     }
 
     public String getName() {

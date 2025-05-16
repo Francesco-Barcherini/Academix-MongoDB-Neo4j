@@ -1,0 +1,127 @@
+package it.unipi.lsmsdb.academix.Controller;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
+import it.unipi.lsmsdb.academix.DTO.PaperDTO;
+import it.unipi.lsmsdb.academix.DTO.ResponseWrapper;
+import it.unipi.lsmsdb.academix.Model.MongoDB.Author;
+import it.unipi.lsmsdb.academix.Service.AuthorService;
+import it.unipi.lsmsdb.academix.Service.PaperService;
+import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
+import lombok.AllArgsConstructor;
+
+@RestController
+@RequestMapping("/api/users")
+@AllArgsConstructor
+public class RegisteredUserController {
+    private final PaperService paperService;
+    private final AuthorService authorService;
+
+    // Add new paper
+    @PostMapping("/papers")
+    public ResponseEntity<ResponseWrapper<PaperDTO>> addPaper(@RequestBody PaperDTO paperDTO) {
+        try {
+            PaperDTO addedPaper = paperService.addPaper(paperDTO);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(new ResponseWrapper<>("Paper added successfully.", addedPaper));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error adding paper: " + e.getMessage(), null));
+        }
+    }
+
+    // Add new Venue :PUBLISHED Paper
+    @PostMapping("/papers/{paperId}/venues/{venueId}")
+    public ResponseEntity<ResponseWrapper<Integer>> addPaperVenue(@PathVariable String paperId,
+            @PathVariable String venueId) {
+        try {
+            Integer result = paperService.addPaperVenue(paperId, venueId);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(new ResponseWrapper<>("Paper-Venue relationship added successfully.", result));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error adding paper-venue relationship: " + e.getMessage(), null));
+        }
+    }
+
+    // Add new Paper :CITES Paper
+    @PostMapping("/papers/{paperId}/cites/{citedPaperId}")
+    public ResponseEntity<ResponseWrapper<Integer>> addPaperCites(@PathVariable String paperId,
+            @PathVariable String citedPaperId) {
+        try {
+            Integer result = paperService.addPaperCites(paperId, citedPaperId);
+            if (result == 0) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(new ResponseWrapper<>("No relationship created. Paper or cited paper not found.", null));
+            } else {
+                return ResponseEntity.status(HttpStatus.CREATED)
+                        .body(new ResponseWrapper<>("Paper-Cited relationship added successfully.", result));
+            }
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error adding paper-cited relationship: " + e.getMessage(), null));
+        }
+    }
+
+    // Add new Author :WROTE Paper
+    @PostMapping("/papers/{paperId}/authors/{authorId}")
+    public ResponseEntity<ResponseWrapper<Integer>> addPaperAuthor(@PathVariable String paperId,
+            @PathVariable String authorId,
+            @RequestBody List<String> affiliations) {
+        try {
+            Integer result = paperService.addPaperAuthor(paperId, authorId, affiliations);
+            if (result == 0) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(new ResponseWrapper<>("No relationship created. Paper or author not found.", null));
+            } else {
+                return ResponseEntity.status(HttpStatus.CREATED)
+                        .body(new ResponseWrapper<>("Paper-Author relationship added successfully.", result));
+            }
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error adding paper-author relationship: " + e.getMessage(), null));
+        }
+    }
+
+    // Add new Author
+    @PostMapping("/authors")
+    public ResponseEntity<ResponseWrapper<AuthorDTO>> addAuthor(@RequestBody AuthorDTO authorDTO) {
+        try {
+            AuthorDTO addedAuthor = authorService.addAuthor(authorDTO);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(new ResponseWrapper<>("Author added successfully.", addedAuthor));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error adding author: " + e.getMessage(), null));
+        }
+    }
+
+    // Add new Author :AFFILIATED_TO Institution
+    @PostMapping("/authors/{authorId}/institutions/{institutionId}")
+    public ResponseEntity<ResponseWrapper<Integer>> addAuthorAffiliation(@PathVariable String authorId,
+            @PathVariable String institutionId,
+            @RequestBody Boolean isCurrent) {
+        try {
+            Integer result = authorService.addAuthorAffiliation(authorId, institutionId, isCurrent);
+            if (result == 0) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(new ResponseWrapper<>("No relationship created. Author or institution not found.", null));
+            } else {
+                return ResponseEntity.status(HttpStatus.CREATED)
+                        .body(new ResponseWrapper<>("Author-Institution relationship added successfully.", result));
+            }
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error adding author-institution relationship: " + e.getMessage(), null));
+        }
+    }
+}

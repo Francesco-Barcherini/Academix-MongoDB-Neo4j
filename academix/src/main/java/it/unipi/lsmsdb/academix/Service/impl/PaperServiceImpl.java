@@ -1,0 +1,148 @@
+package it.unipi.lsmsdb.academix.Service.impl;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import it.unipi.lsmsdb.academix.DAO.MongoDB.AuthorMongoDAO;
+import it.unipi.lsmsdb.academix.DAO.MongoDB.InstitutionMongoDAO;
+import it.unipi.lsmsdb.academix.DAO.MongoDB.PaperMongoDAO;
+import it.unipi.lsmsdb.academix.DAO.MongoDB.VenueMongoDAO;
+import it.unipi.lsmsdb.academix.DAO.Neo4j.PaperNeo4jDAO;
+import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
+import it.unipi.lsmsdb.academix.DTO.PaperDTO;
+import it.unipi.lsmsdb.academix.Model.MongoDB.Author;
+import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedAuthor;
+import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedVenue;
+import it.unipi.lsmsdb.academix.Model.MongoDB.Institution;
+import it.unipi.lsmsdb.academix.Model.MongoDB.Paper;
+import it.unipi.lsmsdb.academix.Model.MongoDB.Venue;
+import it.unipi.lsmsdb.academix.Service.PaperService;
+import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
+import lombok.AllArgsConstructor;
+
+@Service
+@AllArgsConstructor
+public class PaperServiceImpl implements PaperService {
+
+    @Autowired
+    private final PaperMongoDAO paperMongoDAO;
+    @Autowired
+    private final PaperNeo4jDAO paperNeo4jDAO;
+    @Autowired
+    private final VenueMongoDAO venueMongoDAO;
+    @Autowired
+    private final AuthorMongoDAO authorMongoDAO;
+    @Autowired
+    private final InstitutionMongoDAO institutionMongoDAO;
+
+    public PaperDTO addPaper(PaperDTO paperDTO) throws AcademixServiceException {
+        try {
+            // Save the paper in MongoDB
+            
+            paperDTO.setId(paperMongoDAO.addPaper(paperDTO).getId());
+            // Save the paper in Neo4j
+            paperNeo4jDAO.addPaper(paperDTO);
+
+            return paperDTO;
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error saving paper: " + e.getMessage(), e);
+        }
+    }
+
+    public Integer addPaperVenue(String paperId, String venueId) throws AcademixServiceException {
+        try {
+            // Check if the paper and venue exist in MongoDB
+            Paper paper = paperMongoDAO.getPaperById(paperId)
+                    .orElseThrow(() -> new AcademixServiceException("Paper not found"));
+            Venue venue = venueMongoDAO.getVenueById(venueId)
+                    .orElseThrow(() -> new AcademixServiceException("Venue not found"));
+
+            // Add the EmbeddedVenue to the paper in MongoDB
+            EmbeddedVenue embeddedVenue = new EmbeddedVenue();
+            embeddedVenue.setId(venue.getId());
+            embeddedVenue.setName(venue.getName());
+
+            paper.setVenue(embeddedVenue);
+            paperMongoDAO.addPaper(paper);
+
+            // Add the relationship in Neo4j
+            return paperNeo4jDAO.addPaperVenue(paperId, venueId);
+
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error adding venue to paper: " + e.getMessage(), e);
+        }
+    }
+
+    public Integer addPaperCites(String paperId, String citedPaperId) throws AcademixServiceException {
+        try {
+            // Add the relationship in Neo4j
+            return paperNeo4jDAO.addPaperCites(paperId, citedPaperId);
+
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error adding cited paper: " + e.getMessage(), e);
+        }
+    }
+
+    public Integer addPaperAuthor(String paperId, String authorId, List<String> affiliations) throws AcademixServiceException {
+        try {
+            // check if the paper and author exist in MongoDB
+            Paper paper = paperMongoDAO.getPaperById(paperId)
+                    .orElseThrow(() -> new AcademixServiceException("Paper not found"));
+            Author author = authorMongoDAO.getAuthorById(authorId)
+                    .orElseThrow(() -> new AcademixServiceException("Author not found"));
+            List<Institution> institutions = new ArrayList<>();
+
+            // check if the affiliations exist in MongoDB (Institutions)
+            if (affiliations != null && !affiliations.isEmpty()) {
+                for (String affiliation : affiliations) {
+                    Institution institution = institutionMongoDAO.getInstitutionById(affiliation)
+                            .orElseThrow(() -> new AcademixServiceException("Institution not found"));
+                    institutions.add(institution);
+                }
+            }
+
+            // Add the EmbeddedAuthor to the paper in MongoDB if not already present
+            if (paper.getAuthors() == null) {
+                // Initialize the authors list if it's null, List of EmbeddedAuthor
+                paper.setAuthors(List.of(new EmbeddedAuthor(author, institutions)));
+
+            } else {
+                // Check if the author is already present in the paper
+                boolean authorExists = paper.getAuthors().stream()
+                        .anyMatch(existingAuthor -> existingAuthor.getId().equals(authorId));
+
+                if (authorExists) {
+                    // Remove the existing author from the paper and add the new one, in the same position in the list
+                    List<EmbeddedAuthor> existingAuthors = paper.getAuthors();
+                    int index = existingAuthors.indexOf(existingAuthors.stream()
+                            .filter(existingAuthor -> existingAuthor.getId().equals(authorId))
+                            .findFirst()
+                            .orElse(null));
+                    existingAuthors.remove(index);
+                    existingAuthors.add(index, new EmbeddedAuthor(author, institutions));
+                    paper.setAuthors(existingAuthors);
+                } else {
+                    // Add the new author to the paper
+                    List<EmbeddedAuthor> existingAuthors = paper.getAuthors();
+                    existingAuthors.add(new EmbeddedAuthor(author, institutions));
+                    paper.setAuthors(existingAuthors);
+                }
+            }
+
+            // Save the updated paper in MongoDB
+            Paper updatedPaper = paperMongoDAO.addPaper(paper);
+
+            // Save the redundancy in AuthorMongoDAO
+            authorMongoDAO.addPaperToAuthor(author, updatedPaper);
+
+            // Add the relationship in Neo4j
+            return paperNeo4jDAO.addPaperAuthor(paperId, authorId);
+
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error adding author to paper: " + e.getMessage(), e);
+        }
+    }
+}

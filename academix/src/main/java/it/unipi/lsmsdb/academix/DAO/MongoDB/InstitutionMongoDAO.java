@@ -1,5 +1,7 @@
 package it.unipi.lsmsdb.academix.DAO.MongoDB;
 
+import java.util.Optional;
+
 import org.springframework.stereotype.Repository;
 
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
@@ -23,6 +25,14 @@ public class InstitutionMongoDAO {
             return repo.save(institution);
         } catch (Exception e) {
             throw new DAOException("Error saving Mongo institution: " + e.getMessage(), e);
+        }
+    }
+
+    public Optional<Institution> getInstitutionById(String id) throws DAOException {
+        try {
+            return repo.findById(id);
+        } catch (Exception e) {
+            throw new DAOException("Error retrieving Mongo institution: " + e.getMessage(), e);
         }
     }
 }

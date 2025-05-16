@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.springframework.data.neo4j.core.schema.GeneratedValue;
 import org.springframework.data.neo4j.core.schema.Id;
 import org.springframework.data.neo4j.core.schema.Node;
 import org.springframework.data.neo4j.core.schema.Relationship;
@@ -19,7 +18,7 @@ public class Paper {
     @Id private String id;
     
     private String doi;
-    private String name;
+    private String title;
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate pubDate;
 

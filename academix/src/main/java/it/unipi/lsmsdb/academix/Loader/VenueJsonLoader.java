@@ -28,17 +28,18 @@ public class VenueJsonLoader implements CommandLineRunner {
     // main
     public void run(String... args) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
-        InputStream inputStream = getClass().getResourceAsStream("venues_mongo.json");
+        InputStream inputStream = getClass().getResourceAsStream("/DataToLoad/venues_mongo.json");
 
         if (inputStream == null) {
             System.err.println("venues_mongo.json not found!");
             return;
         }
-
+        Integer N = 1;
         List<VenueDTO> venues = mapper.readValue(inputStream, new TypeReference<>() {});
         for (VenueDTO dto : venues) {
             venueService.addVenue(dto);
-            System.out.println("Inserted venue: " + dto.getName());
+            System.out.println("Inserted venue " + N + ": " + dto.getName());
+            N++;
         }
     }
 

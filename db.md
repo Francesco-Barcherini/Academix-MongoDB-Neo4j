@@ -268,12 +268,12 @@ oppure no?
 - id
 - name
 
-### Paper-CITES->Paper
-### Author-WROTE->Paper
-### Author-AFFILIATED_TO->Institution 
+### Paper-CITES->Paper (FATTO)
+### Author-WROTE->Paper (FATTO)
+### Author-AFFILIATED_TO->Institution (FATTO)
 - current (true/false)
-### User-FOLLOWS->Author
-### Venue-PUBLISHED->Paper
+### User-FOLLOWS->Author (DA CREARE USER)
+### Venue-PUBLISHED->Paper (FATTO)
 
 - CRUD
 - (Ordered) Number of pubblications on each venue (given an institution)
