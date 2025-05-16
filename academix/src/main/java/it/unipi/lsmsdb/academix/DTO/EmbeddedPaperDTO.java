@@ -20,7 +20,7 @@ public class EmbeddedPaperDTO extends BaseDTO {
 
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate pubDate;
-    private Integer numCitations;
+    private Long numCitations;
 
     public EmbeddedPaper toEmbeddedPaper() {
         return new EmbeddedPaper(id, title, pubDate, numCitations);

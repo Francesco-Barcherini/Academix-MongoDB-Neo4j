@@ -1,4 +1,4 @@
-package it.unipi.lsmsdb.academix.Loader;
+package it.unipi.lsmsdb.academix.Components.Loader;
 
 import java.io.InputStream;
 import java.util.List;
@@ -54,7 +54,7 @@ public class PaperLoader implements CommandLineRunner {
 
 
 
-        Integer N = 1;
+        int N = 1;
         for (PaperDTO dto : papers) {
             // paperService.addPaper(dto);
             // System.out.println("Inserted paper: " + dto.getTitle());

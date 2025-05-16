@@ -4,12 +4,16 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Repository;
+
 
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Author;
-import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedAuthor;
 import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedPaper;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Paper;
 import it.unipi.lsmsdb.academix.Repository.MongoDB.AuthorMongoRepository;
@@ -21,7 +25,8 @@ public class AuthorMongoDAO {
 
     @Autowired
     private final AuthorMongoRepository repo;
-
+    private final MongoTemplate mongoTemplate;
+    
     public Author addAuthor(Author author) throws DAOException {
         try {
             return repo.save(author);
@@ -45,7 +50,7 @@ public class AuthorMongoDAO {
         }
     }
 
-    public Integer addPaperToAuthor(Author author, Paper updatedPaper) throws DAOException {   
+    public int addPaperToAuthor(Author author, Paper updatedPaper) throws DAOException {   
         EmbeddedPaper embeddedPaper = new EmbeddedPaper(updatedPaper.getId(), updatedPaper.getTitle(), updatedPaper.getPubDate(), updatedPaper.getNumCitations());
         if (author.getPapers() == null) {
             // Initialize the papers list if it's null
@@ -80,6 +85,16 @@ public class AuthorMongoDAO {
             return 1;
         } catch (Exception e) {
             throw new DAOException("Error saving MongoDB author: " + e.getMessage(), e);
+        }
+    }
+
+    public long updateNumCitations(String paperId, Long numCitations) throws DAOException {
+        try {
+            Query query = new Query(Criteria.where("papers._id").is(paperId));
+            Update update = new Update().set("papers.$.numCitations", numCitations);
+            return  mongoTemplate.updateMulti(query, update, Author.class).getModifiedCount();
+        } catch (Exception e) {
+            throw new DAOException("Error updating number of citations: " + e.getMessage(), e);
         }
     }
 }

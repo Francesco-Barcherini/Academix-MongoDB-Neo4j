@@ -1,4 +1,4 @@
-package it.unipi.lsmsdb.academix.Loader;
+package it.unipi.lsmsdb.academix.Components.Loader;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -34,7 +34,7 @@ public class VenueJsonLoader implements CommandLineRunner {
             System.err.println("venues_mongo.json not found!");
             return;
         }
-        Integer N = 1;
+        int N = 1;
         List<VenueDTO> venues = mapper.readValue(inputStream, new TypeReference<>() {});
         for (VenueDTO dto : venues) {
             venueService.addVenue(dto);

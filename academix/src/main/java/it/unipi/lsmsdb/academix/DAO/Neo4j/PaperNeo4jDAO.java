@@ -1,5 +1,8 @@
 package it.unipi.lsmsdb.academix.DAO.Neo4j;
 
+import java.util.Map;
+import java.util.stream.Collectors;
+
 import org.springframework.data.neo4j.core.Neo4jClient;
 import org.springframework.stereotype.Repository;
 
@@ -33,7 +36,7 @@ public class PaperNeo4jDAO {
         }
     }
 
-    public Integer addPaperVenue(String paperId, String venueId) throws DAOException {
+    public int addPaperVenue(String paperId, String venueId) throws DAOException {
         // Create a Cypher query to create the relationship
         String cypherQuery = "MATCH (p:Paper {id: $paperId}) " +
         "MATCH (v:Venue {id: $venueId}) " +
@@ -53,7 +56,7 @@ public class PaperNeo4jDAO {
         }        
     }
 
-    public Integer addPaperCites(String paperId, String citedPaperId) throws DAOException {
+    public int addPaperCites(String paperId, String citedPaperId) throws DAOException {
         // Create a Cypher query to create the relationship
         String cypherQuery = "MATCH (p:Paper {id: $paperId}) " +
         "MATCH (c:Paper {id: $citedPaperId}) " +
@@ -73,7 +76,7 @@ public class PaperNeo4jDAO {
         }
     }
 
-    public Integer addPaperAuthor(String paperId, String authorId) throws DAOException {
+    public int addPaperAuthor(String paperId, String authorId) throws DAOException {
         // Create a Cypher query to create the relationship
         String cypherQuery = "MATCH (p:Paper {id: $paperId}) " +
         "MATCH (a:Author {id: $authorId}) " +
@@ -91,5 +94,25 @@ public class PaperNeo4jDAO {
             e.printStackTrace();
             throw new DAOException("Error adding paper-author relationship: " + e.getMessage(), e);
         }
+    }
+
+    public Map<String, Long> getPapersCitations() throws DAOException {
+        String cypherQuery = "MATCH (p:Paper)<-[r:CITES]-(c:Paper) " +
+                "RETURN p.id AS _id, COUNT(r) AS numCitations";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .fetch()
+                    .all()
+                    .stream()
+                    .collect(Collectors.toMap(
+                            row -> (String) row.get("_id"),
+                            row -> (Long) row.get("numCitations")
+                    ));
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error retrieving papers citations: " + e.getMessage(), e);
+        }
+        
     }
 }

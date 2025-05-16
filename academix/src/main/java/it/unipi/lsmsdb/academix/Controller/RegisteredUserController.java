@@ -44,7 +44,7 @@ public class RegisteredUserController {
     public ResponseEntity<ResponseWrapper<Integer>> addPaperVenue(@PathVariable String paperId,
             @PathVariable String venueId) {
         try {
-            Integer result = paperService.addPaperVenue(paperId, venueId);
+            int result = paperService.addPaperVenue(paperId, venueId);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(new ResponseWrapper<>("Paper-Venue relationship added successfully.", result));
         } catch (AcademixServiceException e) {
@@ -58,7 +58,7 @@ public class RegisteredUserController {
     public ResponseEntity<ResponseWrapper<Integer>> addPaperCites(@PathVariable String paperId,
             @PathVariable String citedPaperId) {
         try {
-            Integer result = paperService.addPaperCites(paperId, citedPaperId);
+            int result = paperService.addPaperCites(paperId, citedPaperId);
             if (result == 0) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND)
                         .body(new ResponseWrapper<>("No relationship created. Paper or cited paper not found.", null));
@@ -78,7 +78,7 @@ public class RegisteredUserController {
             @PathVariable String authorId,
             @RequestBody List<String> affiliations) {
         try {
-            Integer result = paperService.addPaperAuthor(paperId, authorId, affiliations);
+            int result = paperService.addPaperAuthor(paperId, authorId, affiliations);
             if (result == 0) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND)
                         .body(new ResponseWrapper<>("No relationship created. Paper or author not found.", null));
@@ -111,7 +111,7 @@ public class RegisteredUserController {
             @PathVariable String institutionId,
             @RequestBody Boolean isCurrent) {
         try {
-            Integer result = authorService.addAuthorAffiliation(authorId, institutionId, isCurrent);
+            int result = authorService.addAuthorAffiliation(authorId, institutionId, isCurrent);
             if (result == 0) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND)
                         .body(new ResponseWrapper<>("No relationship created. Author or institution not found.", null));

@@ -27,12 +27,12 @@ public class PaperDTO extends BaseDTO {
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate pubDate;
 
-    private Integer numPages;
+    private Long numPages;
     private List<String> keyWords;
     private List<String> topics;
 
     private List<EmbeddedAuthorDTO> authors;
-    private Integer numCitations;
+    private Long numCitations;
     private EmbeddedVenueDTO venue;
     private String link;
 

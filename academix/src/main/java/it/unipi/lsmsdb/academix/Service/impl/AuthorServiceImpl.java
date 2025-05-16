@@ -58,7 +58,7 @@ public class AuthorServiceImpl implements AuthorService {
         return new AuthorDTO();
     }
 
-    public Integer addAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws AcademixServiceException {
+    public int addAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws AcademixServiceException {
         try {
             // Check if author and Institution exist in MongoDB
             Author author = authorMongoDAO.getAuthorById(authorId)

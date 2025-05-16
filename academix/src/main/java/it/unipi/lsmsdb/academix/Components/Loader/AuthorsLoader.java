@@ -1,4 +1,4 @@
-package it.unipi.lsmsdb.academix.Loader;
+package it.unipi.lsmsdb.academix.Components.Loader;
 
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -44,7 +44,7 @@ public class AuthorsLoader implements CommandLineRunner {
 
         // List<AuthorDTO> authors = mapper.readValue(inputStream, new TypeReference<>() {});
         // System.out.println("Loaded " + authors.size() + " authors from JSON file.");
-        // Integer N = 1;
+        // int N = 1;
         // for (AuthorDTO dto : authors) {
         //     authorService.addAuthor(dto);
         //     System.out.println("Inserted author: " + N + ": " + dto.getName());
@@ -57,7 +57,7 @@ public class AuthorsLoader implements CommandLineRunner {
         // System.out.println("Start load Authors in Neo4j: " + authors.size());
 
         // List<Object> authorsToSave = new ArrayList<>();
-        // Integer N = 1000;
+        // int N = 1000;
         // long totalTime = 0;
         // System.out.println("Start load authors in Neo4j");
         // System.out.println(authors.size()/N);

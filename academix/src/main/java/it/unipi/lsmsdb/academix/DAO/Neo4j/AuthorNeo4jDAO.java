@@ -1,7 +1,6 @@
 package it.unipi.lsmsdb.academix.DAO.Neo4j;
 
 import org.springframework.data.neo4j.core.Neo4jClient;
-import org.springframework.data.neo4j.repository.Neo4jRepository;
 import org.springframework.stereotype.Repository;
 
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
@@ -29,7 +28,7 @@ public class AuthorNeo4jDAO {
         }
     }
 
-    public Integer addAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws DAOException {
+    public int addAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws DAOException {
         String cypherQuery = "MATCH (a:Author {id: $authorId}) MATCH (i:Institution {id: $institutionId}) " +
                 "MERGE (a)-[:AFFILIATED_TO {isCurrent: $isCurrent}]->(i)";
         try {

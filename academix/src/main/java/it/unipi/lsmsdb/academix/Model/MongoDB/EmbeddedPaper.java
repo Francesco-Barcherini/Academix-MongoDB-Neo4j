@@ -23,5 +23,5 @@ public class EmbeddedPaper {
 
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate pubDate;
-    private Integer numCitations;
+    private Long numCitations;
 }

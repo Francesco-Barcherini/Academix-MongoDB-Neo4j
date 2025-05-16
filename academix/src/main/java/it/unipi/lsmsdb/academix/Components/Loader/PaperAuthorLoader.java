@@ -1,4 +1,4 @@
-package it.unipi.lsmsdb.academix.Loader;
+package it.unipi.lsmsdb.academix.Components.Loader;
 
 import java.io.InputStream;
 import java.util.List;
@@ -14,7 +14,7 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import lombok.AllArgsConstructor;
 
-@Profile("loadOnce")
+@Profile("load")
 @Component
 @AllArgsConstructor
 public class PaperAuthorLoader implements CommandLineRunner {

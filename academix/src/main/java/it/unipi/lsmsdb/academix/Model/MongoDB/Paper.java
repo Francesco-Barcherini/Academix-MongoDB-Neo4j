@@ -30,12 +30,12 @@ public class Paper {
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate pubDate;
 
-    private Integer numPages;
+    private Long numPages;
     private List<String> keyWords;
     private List<String> topics;
 
     private List<EmbeddedAuthor> authors;
-    private Integer numCitations;
+    private Long numCitations;
     private EmbeddedVenue venue;
     private String link;
 

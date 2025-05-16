@@ -52,7 +52,7 @@ public class PaperServiceImpl implements PaperService {
         }
     }
 
-    public Integer addPaperVenue(String paperId, String venueId) throws AcademixServiceException {
+    public int addPaperVenue(String paperId, String venueId) throws AcademixServiceException {
         try {
             // Check if the paper and venue exist in MongoDB
             Paper paper = paperMongoDAO.getPaperById(paperId)
@@ -76,7 +76,7 @@ public class PaperServiceImpl implements PaperService {
         }
     }
 
-    public Integer addPaperCites(String paperId, String citedPaperId) throws AcademixServiceException {
+    public int addPaperCites(String paperId, String citedPaperId) throws AcademixServiceException {
         try {
             // Add the relationship in Neo4j
             return paperNeo4jDAO.addPaperCites(paperId, citedPaperId);
@@ -86,7 +86,7 @@ public class PaperServiceImpl implements PaperService {
         }
     }
 
-    public Integer addPaperAuthor(String paperId, String authorId, List<String> affiliations) throws AcademixServiceException {
+    public int addPaperAuthor(String paperId, String authorId, List<String> affiliations) throws AcademixServiceException {
         try {
             // check if the paper and author exist in MongoDB
             Paper paper = paperMongoDAO.getPaperById(paperId)

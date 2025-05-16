@@ -1,4 +1,4 @@
-package it.unipi.lsmsdb.academix.Loader;
+package it.unipi.lsmsdb.academix.Components.Loader;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -34,7 +34,7 @@ public class InstitutionJsonLoader implements CommandLineRunner {
         List<Object> institutions = mapper.readValue(inputStream, List.class);
         // save 1000 institutions at a time
         List<Object> institutionsToSave = new ArrayList<>();
-        Integer N = 500;
+        int N = 500;
         long totalTime = 0;
         System.out.println("Start load Institutions in Neo4j");
 
