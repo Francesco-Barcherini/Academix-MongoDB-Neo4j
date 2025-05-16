@@ -13,8 +13,8 @@ import lombok.Data;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Institution {
     @Id 
-    @JsonProperty("_id")
-    private String Id;
+    @JsonProperty("id")
+    private String id;
     
     private String name;
 }

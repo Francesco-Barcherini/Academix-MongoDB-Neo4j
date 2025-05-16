@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import it.unipi.lsmsdb.academix.DTO.VenueDTO;
 import it.unipi.lsmsdb.academix.Service.VenueService;
+import lombok.AllArgsConstructor;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -14,15 +15,12 @@ import java.io.InputStream;
 import java.util.List;
 
 @Profile("load")
+@AllArgsConstructor
 @Component
 public class VenueJsonLoader implements CommandLineRunner {
 
     @Autowired
     private final VenueService venueService;
-
-    public VenueJsonLoader(VenueService venueService) {
-        this.venueService = venueService;
-    }
 
     @Override
     // main

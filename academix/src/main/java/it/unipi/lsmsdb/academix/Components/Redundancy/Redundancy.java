@@ -1,12 +1,14 @@
 package it.unipi.lsmsdb.academix.Components.Redundancy;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import it.unipi.lsmsdb.academix.Service.RedundancyService;
 import lombok.AllArgsConstructor;
 
+@Profile("redundancy")
 @Component
 @AllArgsConstructor
 public class Redundancy {

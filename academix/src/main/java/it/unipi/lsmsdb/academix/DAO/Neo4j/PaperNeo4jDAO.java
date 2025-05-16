@@ -96,6 +96,24 @@ public class PaperNeo4jDAO {
         }
     }
 
+    public Long getPaperCitations(String paperId) throws DAOException {
+        String cypherQuery = "MATCH (p:Paper {id: $paperId})<-[r:CITES]-(c:Paper) " +
+                "RETURN COUNT(r) AS numCitations";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .bind(paperId).to("paperId")
+                    .fetch()
+                    .one()
+                    .map(row -> (Long) row.get("numCitations"))
+                    .orElse(0L);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error retrieving paper citations: " + e.getMessage(), e);
+        }
+    }
+
     public Map<String, Long> getPapersCitations() throws DAOException {
         String cypherQuery = "MATCH (p:Paper)<-[r:CITES]-(c:Paper) " +
                 "RETURN p.id AS _id, COUNT(r) AS numCitations";

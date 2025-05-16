@@ -30,7 +30,8 @@ public class AuthorNeo4jDAO {
 
     public int addAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws DAOException {
         String cypherQuery = "MATCH (a:Author {id: $authorId}) MATCH (i:Institution {id: $institutionId}) " +
-                "MERGE (a)-[:AFFILIATED_TO {isCurrent: $isCurrent}]->(i)";
+                "MERGE (a)-[r:AFFILIATED_TO]->(i) " +
+                "SET r.isCurrent = $isCurrent";
         try {
             return neo4jClient.query(cypherQuery)
                 .bind(authorId).to("authorId")

@@ -76,10 +76,40 @@ public class PaperServiceImpl implements PaperService {
         }
     }
 
+    public void setPaperCitations(String paperId) throws AcademixServiceException {
+        try {
+            // retrieve the number of citations from Neo4j
+            Long numCitations = paperNeo4jDAO.getPaperCitations(paperId);
+            if (numCitations == null) {
+                throw new AcademixServiceException("Paper not found in Neo4j");
+            }
+
+            // Update the number of citations in MongoDB Papers
+            Paper paper = paperMongoDAO.getPaperById(paperId)
+                    .orElseThrow(() -> new AcademixServiceException("Paper not found"));
+            paper.setNumCitations(numCitations);
+            paperMongoDAO.addPaper(paper);
+
+            // Update the number of citations in MongoDB Authors
+            authorMongoDAO.updateNumCitations(paperId, numCitations);
+
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error updating paper citations: " + e.getMessage(), e);
+        }
+    }
+
     public int addPaperCites(String paperId, String citedPaperId) throws AcademixServiceException {
         try {
             // Add the relationship in Neo4j
-            return paperNeo4jDAO.addPaperCites(paperId, citedPaperId);
+            int newRels = paperNeo4jDAO.addPaperCites(paperId, citedPaperId);
+            if (newRels == 0) {
+                return 0; // No relationship created
+            }
+
+            // update numCitations in MongoDB
+            setPaperCitations(citedPaperId);
+
+            return newRels;
 
         } catch (DAOException e) {
             throw new AcademixServiceException("Error adding cited paper: " + e.getMessage(), e);

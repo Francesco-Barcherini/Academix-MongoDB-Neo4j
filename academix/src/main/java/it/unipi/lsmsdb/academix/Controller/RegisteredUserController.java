@@ -59,13 +59,8 @@ public class RegisteredUserController {
             @PathVariable String citedPaperId) {
         try {
             int result = paperService.addPaperCites(paperId, citedPaperId);
-            if (result == 0) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body(new ResponseWrapper<>("No relationship created. Paper or cited paper not found.", null));
-            } else {
-                return ResponseEntity.status(HttpStatus.CREATED)
-                        .body(new ResponseWrapper<>("Paper-Cited relationship added successfully.", result));
-            }
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(new ResponseWrapper<>("Paper-Cited relationship added successfully.", result));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error adding paper-cited relationship: " + e.getMessage(), null));
@@ -79,13 +74,8 @@ public class RegisteredUserController {
             @RequestBody List<String> affiliations) {
         try {
             int result = paperService.addPaperAuthor(paperId, authorId, affiliations);
-            if (result == 0) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body(new ResponseWrapper<>("No relationship created. Paper or author not found.", null));
-            } else {
-                return ResponseEntity.status(HttpStatus.CREATED)
+            return ResponseEntity.status(HttpStatus.CREATED)
                         .body(new ResponseWrapper<>("Paper-Author relationship added successfully.", result));
-            }
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error adding paper-author relationship: " + e.getMessage(), null));
@@ -112,13 +102,8 @@ public class RegisteredUserController {
             @RequestBody Boolean isCurrent) {
         try {
             int result = authorService.addAuthorAffiliation(authorId, institutionId, isCurrent);
-            if (result == 0) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body(new ResponseWrapper<>("No relationship created. Author or institution not found.", null));
-            } else {
-                return ResponseEntity.status(HttpStatus.CREATED)
+            return ResponseEntity.status(HttpStatus.CREATED)
                         .body(new ResponseWrapper<>("Author-Institution relationship added successfully.", result));
-            }
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error adding author-institution relationship: " + e.getMessage(), null));
