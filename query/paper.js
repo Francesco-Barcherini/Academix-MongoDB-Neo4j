@@ -24,6 +24,9 @@ db.papers.aggregate([
           initialValue: [],
           in: { $setUnion: [ "$$value", "$$this" ] }
         }
+      },
+      numCitations: {
+        $ifNull: ["$numCitations", 0]
       }
     }
   },
@@ -37,13 +40,13 @@ db.papers.aggregate([
     $group: {
       _id: "$institutions._id",
       name: { $first: "$institutions.name" },
-      totalCitations: { $sum: "$citations" },
-      avgCitations: { $avg: "$citations" },
+      totalCitations: { $sum: "$numCitations" },
+      avgCitations: { $avg: "$numCitations" },
       publications: { $count: {} },
       citedPublications: {
         $sum: {
           $cond: {
-            if: { $gte: [ "$citations", 1 ] },
+            if: { $gte: [ "$numCitations", 1 ] },
             then: 1,
             else: 0
           }
@@ -52,7 +55,7 @@ db.papers.aggregate([
       bigPublications: {
         $sum: {
           $cond: {
-            if: { $gte: [ "$citations", 15 ] },
+            if: { $gte: [ "$numCitations", 15 ] },
             then: 1,
             else: 0
           }
@@ -61,7 +64,7 @@ db.papers.aggregate([
       hugePublications: {
         $sum: {
           $cond: {
-            if: { $gte: [ "$citations", 100 ] },
+            if: { $gte: [ "$numCitations", 100 ] },
             then: 1,
             else: 0
           }

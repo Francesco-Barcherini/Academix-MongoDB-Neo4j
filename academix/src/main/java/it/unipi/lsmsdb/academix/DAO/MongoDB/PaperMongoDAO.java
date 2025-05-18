@@ -121,6 +121,13 @@ public class PaperMongoDAO {
                                     .arrayAsSet("$$value")
                                     .union("$$this")
                             )
+                    )
+                    .and()
+                    .set("numCitations")
+                    .toValueOf(
+                        ConditionalOperators
+                            .ifNull("numCitations")
+                            .then(0)
                     ),
                 Aggregation.unwind(
                     "institutions", 
