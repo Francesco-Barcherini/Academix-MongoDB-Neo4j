@@ -1,8 +1,27 @@
 package it.unipi.lsmsdb.academix.DAO.MongoDB;
 
 import java.util.Optional;
+import java.util.ArrayList;
+import java.util.List;
+import java.time.Year;
 
+import org.springframework.data.mongodb.MongoExpression;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.aggregation.Aggregation;
+import org.springframework.data.mongodb.core.aggregation.AggregationExpression;
+import org.springframework.data.mongodb.core.aggregation.AggregationResults;
+import org.springframework.data.mongodb.core.aggregation.ArithmeticOperators;
+import org.springframework.data.mongodb.core.aggregation.ArrayOperators;
+import org.springframework.data.mongodb.core.aggregation.ComparisonOperators;
+import org.springframework.data.mongodb.core.aggregation.MatchOperation;
+import org.springframework.data.mongodb.core.aggregation.ObjectOperators;
+import org.springframework.data.mongodb.core.aggregation.SetOperation;
+import org.springframework.data.mongodb.core.aggregation.SetOperators;
+import org.springframework.data.mongodb.core.aggregation.DateOperators;
+import org.springframework.data.mongodb.core.aggregation.VariableOperators;
+import org.springframework.data.mongodb.core.aggregation.UnwindOperation;
+import org.springframework.data.mongodb.core.aggregation.ConditionalOperators;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
@@ -51,6 +70,135 @@ public class PaperMongoDAO {
             return mongoTemplate.updateFirst(query, update, Paper.class).getModifiedCount();
         } catch (Exception e) {
             throw new DAOException("Error updating number of citations: " + e.getMessage(), e);
+        }
+    }
+
+    public org.bson.Document rankInstitutions(String topic, Integer years) throws DAOException {
+        try {
+            List<Criteria> filter = new ArrayList<Criteria>(); 
+
+            if (topic != null) {
+                filter.add(Criteria.where("topics").in(topic));
+            }
+
+            if (years != null) {
+                filter.add(Criteria.expr(
+                    ComparisonOperators.Gte
+                        .valueOf(
+                            DateOperators.Year.yearOf("pubDate")
+                        )
+                        .greaterThanEqualToValue( Year.now().getValue() - years )
+                        //.greaterThanEqualTo(
+                        //    ArithmeticOperators.Subtract
+                        //        .valueOf(
+                        //            DateOperators.Year.yearOf(
+                        //                AggregationExpression.from(MongoExpression.create("$$NOW"))
+                        //            )
+                        //        )
+                        //        .subtract(years)
+                        //)
+                ));
+            }
+
+            Aggregation aggregation = Aggregation.newAggregation(Paper.class,
+                Aggregation.match(
+                    filter.isEmpty() ? new Criteria() : new Criteria().andOperator(filter)
+                ),
+                SetOperation.set("institutions")
+                    .toValueOf(
+                        ArrayOperators.Reduce
+                            .arrayOf(
+                                VariableOperators.Map
+                                    .itemsOf("authors")
+                                    .as("author")
+                                    .andApply(
+                                        ObjectOperators.GetField.getField("affiliations").of("author")
+                                    )
+                            )
+                            .withInitialValue(new ArrayList())
+                            .reduce(
+                                SetOperators.SetUnion
+                                    .arrayAsSet("$$value")
+                                    .union("$$this")
+                            )
+                    ),
+                Aggregation.unwind(
+                    "institutions", 
+                    false
+                ),
+                Aggregation.group("institutions._id")
+                    .first("institutions.name").as("name")
+                    .sum("numCitations").as("totalCitations")
+                    .avg("numCitations").as("avgCitations")
+                    .count().as("publications")
+                    .sum(
+                        ConditionalOperators.Cond
+                            .when(
+                                ComparisonOperators.Gte
+                                    .valueOf("numCitations")
+                                    .greaterThanEqualToValue(1)
+                            )
+                            .then(1)
+                            .otherwise(0)
+                    ).as("citedPublications")
+                    .sum(
+                        ConditionalOperators.Cond
+                            .when(
+                                ComparisonOperators.Gte
+                                    .valueOf("numCitations")
+                                    .greaterThanEqualToValue(15)
+                            )
+                            .then(1)
+                            .otherwise(0)
+                    ).as("bigPublications")
+                    .sum(
+                        ConditionalOperators.Cond
+                            .when(
+                                ComparisonOperators.Gte
+                                    .valueOf("numCitations")
+                                    .greaterThanEqualToValue(100)
+                            )
+                            .then(1)
+                            .otherwise(0)
+                    ).as("hugePublications"),
+                //Aggregation.match(
+                //    Criteria.where("totalCitations").gte(1)
+                //),
+                Aggregation.project(
+                    "_id",
+                    "name",
+                    "totalCitations",
+                    "avgCitations",
+                    "publications"
+                )
+                .and(
+                    ArithmeticOperators.Add
+                        .valueOf("citedPublications")
+                        .add(
+                            ArithmeticOperators.Multiply
+                                .valueOf("bigPublications")
+                                .multiplyBy(2)
+                        )
+                        .add(
+                            ArithmeticOperators.Multiply
+                                .valueOf("hugePublications")
+                                .multiplyBy(7)
+                        )
+                ).as("score"),
+                Aggregation.sort(
+                    Sort.Direction.DESC,
+                    "score",
+                    "totalCitations",
+                    "publications"
+                )
+            );
+
+            AggregationResults results = mongoTemplate.aggregate(aggregation, Paper.class, Paper.class);
+            //return results.getMappedResults();
+            return results.getRawResults();
+
+        } catch (Exception e) {
+            throw new DAOException("Error running query: " + e.getMessage(), e);
         }
     }
 

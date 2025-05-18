@@ -20,7 +20,7 @@ db.authors.aggregate([
                     $cond: {
                       if: {
                         $gte: [
-                          { $year: { $dateFromString: { dateString: "$$this.pubDate" } } },
+                          { $year: "$$this.pubDate" },
                           { $subtract: [ { $year: "$$NOW" }, 5 ] }
                         ]
                       },
@@ -121,7 +121,7 @@ db.authors.aggregate([
                       $cond: {
                         if: {
                           $gte: [
-                            { $year: { $dateFromString: { dateString: "$$this.pubDate" } } },
+                            { $year: "$$this.pubDate" },
                             { $subtract: [ { $year: "$$NOW" }, 5 ] }
                           ]
                         },

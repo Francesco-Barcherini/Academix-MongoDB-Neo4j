@@ -175,4 +175,12 @@ public class PaperServiceImpl implements PaperService {
             throw new AcademixServiceException("Error adding author to paper: " + e.getMessage(), e);
         }
     }
+
+    public org.bson.Document rankInstitutions(String topic, Integer years) throws AcademixServiceException {
+        try {
+            return paperMongoDAO.rankInstitutions(topic, years);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error ranking institutions: " + e.getMessage(), e);
+        }
+    }
 }

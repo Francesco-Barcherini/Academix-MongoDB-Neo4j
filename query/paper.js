@@ -4,7 +4,7 @@ db.papers.aggregate([
     $match: {
       topics: "QUERY_PARAMETER",
       $expr: { $gte: [
-          { $year: { $dateFromString: { dateString: "$pubDate" } } }, 
+          { $year: "$pubDate" }, 
           { $subtract: [ { $year: "$$NOW" }, 5 ] }
         ] 
       }
@@ -35,7 +35,8 @@ db.papers.aggregate([
   },
   {
     $group: {
-      _id: "$institutions",
+      _id: "$institutions._id",
+      name: { $first: "$institutions.name" },
       totalCitations: { $sum: "$citations" },
       avgCitations: { $avg: "$citations" },
       publications: { $count: {} },
@@ -68,9 +69,11 @@ db.papers.aggregate([
       }
     }
   },
+  //Match Stage?
   {
     $project: {
       _id: 1,
+      name: 1,
       totalCitations: 1,
       avgCitations: 1,
       publications: 1,
@@ -98,7 +101,7 @@ db.papers.aggregate([
   {
     $match: {
       $expr: { $gte: [
-          { $year: { $dateFromString: { dateString: "$pubDate" } } }, 
+          { $year: "$pubDate" }, 
           { $subtract: [ { $year: "$$NOW" }, 5 ] }
         ] 
       }
@@ -181,13 +184,13 @@ db.papers.aggregate([
         $and: [
           {
             $gte: [
-              { $dateFromString: { dateString: "$pubDate" } },
+              "$pubDate",
               new Date("2000-01-01")
             ]
           },
           {
             $lte: [
-              { $dateFromString: { dateString: "$pubDate" } },
+              "$pubDate",
               new Date("2050-01-01")
             ]
           }
