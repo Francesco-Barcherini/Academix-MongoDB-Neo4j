@@ -26,6 +26,9 @@ public class AuthorMongoDAO {
     @Autowired
     private final AuthorMongoRepository repo;
     private final MongoTemplate mongoTemplate;
+
+    @Autowired
+    private final PaperMongoDAO paperMongoDAO;
     
     public Author addAuthor(Author author) throws DAOException {
         try {
@@ -47,6 +50,19 @@ public class AuthorMongoDAO {
             return repo.findById(id);
         } catch (Exception e) {
             throw new DAOException("Error retrieving MongoDB author: " + e.getMessage(), e);
+        }
+    }
+
+    public void addPaperToAuthor(String authorId, String paperId) throws DAOException {
+        Author author = getAuthorById(authorId)
+                .orElseThrow(() -> new DAOException("Author not found"));
+        Paper paper = paperMongoDAO.getPaperById(paperId)
+                .orElseThrow(() -> new DAOException("Paper not found"));
+
+        try {
+            addPaperToAuthor(author, paper);
+        } catch (Exception e) {
+            throw new DAOException("Error adding paper to author (id): " + e.getMessage(), e);
         }
     }
 

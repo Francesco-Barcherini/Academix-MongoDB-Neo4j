@@ -1,5 +1,6 @@
 package it.unipi.lsmsdb.academix.DAO.Neo4j;
 
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -132,5 +133,25 @@ public class PaperNeo4jDAO {
             throw new DAOException("Error retrieving papers citations: " + e.getMessage(), e);
         }
         
+    }
+
+    public List<Map<String,String>> getPapersAuthors() throws DAOException {
+        String cypherQuery = "MATCH (p:Paper)<-[r:WROTE]-(a:Author) " +
+                "RETURN p.id AS paperId, a.id AS authorId";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .fetch()
+                    .all()
+                    .stream()
+                    .map(row -> Map.of(
+                            "paperId", (String) row.get("paperId"),
+                            "authorId", (String) row.get("authorId")
+                    ))
+                    .collect(Collectors.toList());
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error retrieving papers authors: " + e.getMessage(), e);
+        }
     }
 }

@@ -1,5 +1,6 @@
 package it.unipi.lsmsdb.academix.Service.impl;
 
+import java.util.List;
 import java.util.Map;
 
 
@@ -43,4 +44,19 @@ public class RedundancyServiceImpl implements RedundancyService {
         }
     }
 
+    void updatePaperAuthors() throws AcademixServiceException {
+        try {
+            List<Map<String,String>> paperAuthors = paperNeo4jDAO.getPapersAuthors();
+            int N = 1;
+            for (Map<String,String> entry : paperAuthors) {
+                String paperId = entry.get("paperId");
+                String authorId = entry.get("authorId");
+                authorMongoDAO.addPaperToAuthor(authorId, paperId);
+                System.out.println("Updated paper " + N + ": " + paperId + " with author " + authorId);
+                N++;
+            }
+        } catch (Exception e) {
+            throw new AcademixServiceException("Error updating authors", e);
+        }
+    }
 }
