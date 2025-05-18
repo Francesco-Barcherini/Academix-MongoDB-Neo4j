@@ -44,4 +44,19 @@ public class GuestController {
         }
     }
 
+    // Rank topics for each institution (opt.: in the last n years) ranked by number of papers published
+    @GetMapping("/ranking/topics")
+    public ResponseEntity<ResponseWrapper<org.bson.Document>> rankTopics(
+        @RequestParam(name = "years", required = false) Integer years
+    ) {
+        try {
+            org.bson.Document a = paperService.rankTopics(years);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(new ResponseWrapper<>("Ranked topics:", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error computing rankings: " + e.getMessage(), null));
+        }
+    }
+
 }

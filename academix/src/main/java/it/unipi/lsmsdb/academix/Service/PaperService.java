@@ -11,4 +11,5 @@ public interface PaperService {
     int addPaperCites(String paperId, String citedPaperId) throws AcademixServiceException;
     int addPaperAuthor(String paperId, String authorId, List<String> affiliations) throws AcademixServiceException;
     public org.bson.Document rankInstitutions(String topic, Integer years) throws AcademixServiceException;
+    public org.bson.Document rankTopics(Integer years) throws AcademixServiceException;
 }

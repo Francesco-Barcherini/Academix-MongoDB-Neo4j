@@ -183,4 +183,12 @@ public class PaperServiceImpl implements PaperService {
             throw new AcademixServiceException("Error ranking institutions: " + e.getMessage(), e);
         }
     }
+
+    public org.bson.Document rankTopics(Integer years) throws AcademixServiceException {
+        try {
+            return paperMongoDAO.rankTopics(years);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error ranking topics: " + e.getMessage(), e);
+        }
+    }
 }

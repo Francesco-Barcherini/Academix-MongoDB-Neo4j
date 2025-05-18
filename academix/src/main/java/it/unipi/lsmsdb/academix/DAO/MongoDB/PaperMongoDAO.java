@@ -27,6 +27,8 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Repository;
 
+import com.mongodb.BasicDBObject;
+
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Paper;
@@ -198,6 +200,74 @@ public class PaperMongoDAO {
                     "totalCitations",
                     "publications"
                 )
+            );
+
+            AggregationResults results = mongoTemplate.aggregate(aggregation, Paper.class, Paper.class);
+            //return results.getMappedResults();
+            return results.getRawResults();
+
+        } catch (Exception e) {
+            throw new DAOException("Error running query: " + e.getMessage(), e);
+        }
+    }
+
+    public org.bson.Document rankTopics(Integer years) throws DAOException {
+        try {
+            
+            Aggregation aggregation = Aggregation.newAggregation(Paper.class,
+                Aggregation.match(
+                    years != null ? Criteria.expr(
+                        ComparisonOperators.Gte
+                            .valueOf(
+                                DateOperators.Year.yearOf("pubDate")
+                            )
+                            .greaterThanEqualToValue( Year.now().getValue() - years )
+                    ) : new Criteria()
+                ),
+                SetOperation.set("institutions")
+                    .toValueOf(
+                        ArrayOperators.Reduce
+                            .arrayOf(
+                                VariableOperators.Map
+                                    .itemsOf("authors")
+                                    .as("author")
+                                    .andApply(
+                                        ObjectOperators.GetField.getField("affiliations").of("author")
+                                    )
+                            )
+                            .withInitialValue(new ArrayList())
+                            .reduce(
+                                SetOperators.SetUnion
+                                    .arrayAsSet("$$value")
+                                    .union("$$this")
+                            )
+                    ),
+                Aggregation.project(
+                    "_id",
+                    "institutions",
+                    "topics"
+                ),
+                Aggregation.unwind(
+                    "institutions", 
+                    false
+                ),
+                Aggregation.unwind(
+                    "topics", 
+                    false
+                ),
+                Aggregation.group("institutions._id", "topics")
+                    .first("institutions.name").as("name")
+                    .count().as("publications"),
+                Aggregation.sort(
+                    Sort.Direction.DESC,
+                    "publications"
+                ),
+                Aggregation.group("_id._id")
+                    .first("name").as("name")
+                    .push(
+                        new BasicDBObject("topic", "$_id.topics")
+                            .append("publications", "$publications")
+                    ).as("topics")
             );
 
             AggregationResults results = mongoTemplate.aggregate(aggregation, Paper.class, Paper.class);
