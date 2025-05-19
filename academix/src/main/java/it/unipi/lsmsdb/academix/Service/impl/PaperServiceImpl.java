@@ -191,4 +191,12 @@ public class PaperServiceImpl implements PaperService {
             throw new AcademixServiceException("Error ranking topics: " + e.getMessage(), e);
         }
     }
+
+    public org.bson.Document searchPaper(String query, String topic, String startDate, String endDate) throws AcademixServiceException {
+        try {
+            return paperMongoDAO.searchPaper(query, topic, startDate, endDate);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during search: " + e.getMessage(), e);
+        }
+    }
 }

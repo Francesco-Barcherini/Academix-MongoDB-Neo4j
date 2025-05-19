@@ -222,8 +222,8 @@ db.papers.aggregate([
   },
   {
     $sort: {
-      textScore: -1,
-      inTitle: -1
+      inTitle: -1,
+      textScore: -1
     }
   }
 ])

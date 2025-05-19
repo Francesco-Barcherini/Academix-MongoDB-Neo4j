@@ -12,19 +12,24 @@ import org.springframework.data.mongodb.core.aggregation.AggregationExpression;
 import org.springframework.data.mongodb.core.aggregation.AggregationResults;
 import org.springframework.data.mongodb.core.aggregation.ArithmeticOperators;
 import org.springframework.data.mongodb.core.aggregation.ArrayOperators;
+import org.springframework.data.mongodb.core.aggregation.BooleanOperators;
 import org.springframework.data.mongodb.core.aggregation.ComparisonOperators;
 import org.springframework.data.mongodb.core.aggregation.MatchOperation;
 import org.springframework.data.mongodb.core.aggregation.ObjectOperators;
 import org.springframework.data.mongodb.core.aggregation.SetOperation;
 import org.springframework.data.mongodb.core.aggregation.SetOperators;
+import org.springframework.data.mongodb.core.aggregation.StringOperators;
 import org.springframework.data.mongodb.core.aggregation.DateOperators;
 import org.springframework.data.mongodb.core.aggregation.VariableOperators;
 import org.springframework.data.mongodb.core.aggregation.UnwindOperation;
 import org.springframework.data.mongodb.core.aggregation.ConditionalOperators;
+import org.bson.Document;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.TextCriteria;
 import org.springframework.data.mongodb.core.query.Update;
+import org.springframework.data.mongodb.util.aggregation.TestAggregationContext;
 import org.springframework.stereotype.Repository;
 
 import com.mongodb.BasicDBObject;
@@ -268,6 +273,96 @@ public class PaperMongoDAO {
                         new BasicDBObject("topic", "$_id.topics")
                             .append("publications", "$publications")
                     ).as("topics")
+            );
+
+            AggregationResults results = mongoTemplate.aggregate(aggregation, Paper.class, Paper.class);
+            //return results.getMappedResults();
+            return results.getRawResults();
+
+        } catch (Exception e) {
+            throw new DAOException("Error running query: " + e.getMessage(), e);
+        }
+    }
+
+    public org.bson.Document searchPaper(String query, String topic, String startDate, String endDate) throws DAOException {
+        try {
+            org.bson.Document filter = new org.bson.Document(); 
+
+            if (topic != null) {
+                filter.append("topics", Criteria.where("topics").in(topic).getCriteriaObject().get("topics"));
+            }
+
+            if (startDate != null && endDate != null) {
+                filter.append(
+                    "$expr",
+                    BooleanOperators.And.and(
+                        ComparisonOperators.Gte
+                            .valueOf("pubDate")
+                            .greaterThanEqualTo( DateOperators.DateFromString.fromString(startDate) ),
+                        ComparisonOperators.Lte
+                            .valueOf("pubDate")
+                            .lessThanEqualTo( DateOperators.DateFromString.fromString(endDate) )
+                    ).toDocument(TestAggregationContext.contextFor(Paper.class))
+                );
+            } else {
+                if (startDate != null) {
+                    filter.append(
+                        "$expr",
+                        ComparisonOperators.Gte
+                            .valueOf("pubDate")
+                            .greaterThanEqualTo( DateOperators.DateFromString.fromString(startDate) )
+                            .toDocument(TestAggregationContext.contextFor(Paper.class))
+                    );
+                }
+                if (endDate != null) {
+                    filter.append(
+                        "$expr",
+                        ComparisonOperators.Lte
+                            .valueOf("pubDate")
+                            .lessThanEqualTo( DateOperators.DateFromString.fromString(endDate) )
+                            .toDocument(TestAggregationContext.contextFor(Paper.class))
+                    );
+                }
+            }
+
+            filter.append(
+                "$text",
+                TextCriteria
+                    .forLanguage("en")
+                    .caseSensitive(false)
+                    .diacriticSensitive(false)
+                    .matching(query)
+                    .getCriteriaObject().get("$text")
+            );
+
+            org.bson.Document match = new Document("$match", filter);
+            
+            Aggregation aggregation = Aggregation.newAggregation(Paper.class,
+                Aggregation.stage(
+                    match
+                ),
+                SetOperation
+                    .set("textScore")
+                    //.withValueOfExpression("$meta", "textScore")
+                    .toValueOf(AggregationExpression.from(MongoExpression.create("$meta: \"textScore\"")))
+                    .and()
+                    .set("inTitle")
+                    .toValueOf(
+                        StringOperators.RegexMatch
+                            .valueOf("title")
+                            .regex(query)
+                            .options("i")
+                    ),
+                //Aggregation.project(
+                //    "title",
+                //    "inTitle",
+                //    "textScore"
+                //),
+                Aggregation.sort(
+                    Sort.Direction.DESC,
+                    "inTitle",
+                    "textScore"
+                )
             );
 
             AggregationResults results = mongoTemplate.aggregate(aggregation, Paper.class, Paper.class);

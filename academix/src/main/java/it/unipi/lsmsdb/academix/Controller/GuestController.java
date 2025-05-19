@@ -39,7 +39,7 @@ public class GuestController {
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(new ResponseWrapper<>("Ranked institutions:", a));
         } catch (AcademixServiceException e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+            return ResponseEntity.status(HttpStatus.FOUND)
                     .body(new ResponseWrapper<>("Error computing rankings: " + e.getMessage(), null));
         }
     }
@@ -51,11 +51,32 @@ public class GuestController {
     ) {
         try {
             org.bson.Document a = paperService.rankTopics(years);
-            return ResponseEntity.status(HttpStatus.CREATED)
+            return ResponseEntity.status(HttpStatus.FOUND)
                     .body(new ResponseWrapper<>("Ranked topics:", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error computing rankings: " + e.getMessage(), null));
+        }
+    }
+
+    // Simple search paper (given a string)
+    // searches text in title, abstract and keywords, but NOT authors, affiliations and venue name
+    // title is more relevant
+    // filter by pubDate, topics
+    @GetMapping("/search/paper")
+    public ResponseEntity<ResponseWrapper<org.bson.Document>> searchPaper(
+        @RequestParam(name = "query", required = true) String query,
+        @RequestParam(name = "topic", required = false) String topic,
+        @RequestParam(name = "startDate", required = false) String startDate,
+        @RequestParam(name = "endDate", required = false) String endDate
+    ) {
+        try {
+            org.bson.Document a = paperService.searchPaper(query, topic, startDate, endDate);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Search results:", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error searching papers: " + e.getMessage(), null));
         }
     }
 
