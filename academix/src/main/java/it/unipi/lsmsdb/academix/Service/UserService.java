@@ -6,4 +6,6 @@ import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
 public interface UserService {
     UserDTO addUser(UserDTO userDTO) throws AcademixServiceException;
     int addFollow(String userId, String authorId) throws AcademixServiceException;
+    UserDTO getUserByUsername(String username) throws AcademixServiceException;
+
 }

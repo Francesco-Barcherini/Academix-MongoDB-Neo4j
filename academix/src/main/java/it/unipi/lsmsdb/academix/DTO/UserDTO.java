@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.data.annotation.Id;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import lombok.AllArgsConstructor;
@@ -29,5 +30,13 @@ public class UserDTO extends BaseDTO {
     private LocalDate registrationDate;
     private Settings settings;
     private List<String> follows;
+    
+    @JsonIgnore
+    public String getRole() {
+        if (isAdmin == null) {
+            return "USER";
+        }
+        return isAdmin ? "ADMIN" : "USER";
+    }
 
 }
