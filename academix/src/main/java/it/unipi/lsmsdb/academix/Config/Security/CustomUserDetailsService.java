@@ -1,4 +1,4 @@
-package it.unipi.lsmsdb.academix.Service;
+package it.unipi.lsmsdb.academix.Config.Security;
 
 import org.springframework.security.core.userdetails.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +20,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     private final UserService userService;
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    public CustomUserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         UserDTO user;
         try {
             user = userService.getUserByUsername(username);
@@ -28,14 +28,7 @@ public class CustomUserDetailsService implements UserDetailsService {
             throw new UsernameNotFoundException("User not found");
         }
 
-        String username_ = user.getUsername();
-        String password_ = user.getPasswordHash();
-        String role_ = user.getRole();
-        UserDetails userDetails = User.withUsername(username_)
-                .password(password_)
-                .roles(role_)
-                .build();
-        return userDetails;
+        return new CustomUserDetails(user);
     }
 
     // Dummy implementation – replace with real DB logic

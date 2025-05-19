@@ -66,6 +66,7 @@ public class UserServiceImpl implements UserService {
             userDTO.setUsername(user.getUsername());
             userDTO.setPasswordHash(user.getPasswordHash());
             userDTO.setIsAdmin(user.getIsAdmin());
+            userDTO.setAuthorId(user.getAuthorId());
             return userDTO;
             
         } catch (DAOException e) {

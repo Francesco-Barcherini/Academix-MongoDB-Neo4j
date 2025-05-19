@@ -34,9 +34,9 @@ public class UserDTO extends BaseDTO {
     @JsonIgnore
     public String getRole() {
         if (isAdmin == null) {
-            return "USER";
+            return "ROLE_USER";
         }
-        return isAdmin ? "ADMIN" : "USER";
+        return isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
     }
 
 }

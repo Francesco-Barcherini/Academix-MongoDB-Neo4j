@@ -15,7 +15,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
-import it.unipi.lsmsdb.academix.Service.CustomUserDetailsService;
+import it.unipi.lsmsdb.academix.Config.Security.CustomUserDetailsService;
 
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 
