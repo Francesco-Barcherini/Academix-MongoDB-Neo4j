@@ -16,6 +16,7 @@ import it.unipi.lsmsdb.academix.DTO.ResponseWrapper;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Author;
 import it.unipi.lsmsdb.academix.Service.AuthorService;
 import it.unipi.lsmsdb.academix.Service.PaperService;
+import it.unipi.lsmsdb.academix.Service.UserService;
 import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
 import lombok.AllArgsConstructor;
 
@@ -25,6 +26,8 @@ import lombok.AllArgsConstructor;
 public class RegisteredUserController {
     private final PaperService paperService;
     private final AuthorService authorService;
+    private final UserService userService;
+
 
     // Add new paper
     @PostMapping("/papers")
@@ -107,6 +110,20 @@ public class RegisteredUserController {
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error adding author-institution relationship: " + e.getMessage(), null));
+        }
+    }
+
+    // Add new User :FOLLOWS Author
+    @PostMapping("/users/{userId}/authors/{authorId}")
+    public ResponseEntity<ResponseWrapper<Integer>> addUserFollow(@PathVariable String userId,
+            @PathVariable String authorId) {
+        try {
+            int result = userService.addFollow(userId, authorId);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                        .body(new ResponseWrapper<>("User-Author relationship added successfully.", result));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error adding user-author relationship: " + e.getMessage(), null));
         }
     }
 }
