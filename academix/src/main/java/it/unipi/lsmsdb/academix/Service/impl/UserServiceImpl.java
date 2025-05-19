@@ -57,6 +57,23 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    public UserDTO getUserByUsername(String username) throws AcademixServiceException{
+        try {
+            User user = userMongoDAO.getUserByUsername(username)
+                    .orElseThrow(() -> new AcademixServiceException("User not found"));
+            UserDTO userDTO = new UserDTO();
+            userDTO.setId(user.getId());
+            userDTO.setUsername(user.getUsername());
+            userDTO.setPasswordHash(user.getPasswordHash());
+            userDTO.setIsAdmin(user.getIsAdmin());
+            userDTO.setAuthorId(user.getAuthorId());
+            return userDTO;
+            
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error retrieving user: " + e.getMessage(), e);
+        }
+    }
+
     // TODO
     // public UserDTO getUserById(String id) throws AcademixServiceException {
     //     // try {

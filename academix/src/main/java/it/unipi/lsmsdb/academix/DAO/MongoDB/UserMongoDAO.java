@@ -52,4 +52,13 @@ public class UserMongoDAO {
         }
     }
 
+    public Optional<User> getUserByUsername(String username) throws DAOException {
+        try {
+            Query query = new Query(Criteria.where("username").is(username));
+            return Optional.ofNullable(mongoTemplate.findOne(query, User.class));
+        } catch (Exception e) {
+            throw new DAOException("Error retrieving MongoDB user: " + e.getMessage(), e);
+        }
+    }
+
 }
