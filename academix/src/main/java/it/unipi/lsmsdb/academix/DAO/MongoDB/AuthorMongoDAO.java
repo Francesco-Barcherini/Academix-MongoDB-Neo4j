@@ -2,13 +2,40 @@ package it.unipi.lsmsdb.academix.DAO.MongoDB;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.ArrayList;
+
+import java.time.Year;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.MongoExpression;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.CriteriaDefinition;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Repository;
+import org.springframework.data.mongodb.core.aggregation.Aggregation;
+import org.springframework.data.mongodb.core.aggregation.AggregationExpression;
+import org.springframework.data.mongodb.core.aggregation.AggregationOperationContext;
+import org.springframework.data.mongodb.core.aggregation.AggregationResults;
+import org.springframework.data.mongodb.core.aggregation.ArithmeticOperators;
+import org.springframework.data.mongodb.core.aggregation.ArrayOperators;
+import org.springframework.data.mongodb.core.aggregation.BooleanOperators;
+import org.springframework.data.mongodb.core.aggregation.ComparisonOperators;
+import org.springframework.data.mongodb.core.aggregation.MatchOperation;
+import org.springframework.data.mongodb.core.aggregation.ObjectOperators;
+import org.springframework.data.mongodb.core.aggregation.SetOperation;
+import org.springframework.data.mongodb.core.aggregation.SetOperators;
+import org.springframework.data.mongodb.core.aggregation.StringOperators;
+import org.springframework.data.mongodb.core.aggregation.DateOperators;
+import org.springframework.data.mongodb.core.aggregation.VariableOperators;
+import org.springframework.data.mongodb.core.aggregation.UnwindOperation;
+import org.springframework.data.mongodb.core.aggregation.ConditionalOperators;
+import org.bson.Document;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.query.TextCriteria;
+import org.springframework.data.mongodb.util.aggregation.TestAggregationContext;
+import com.mongodb.BasicDBObject;
 
 
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
@@ -111,6 +138,189 @@ public class AuthorMongoDAO {
             return  mongoTemplate.updateMulti(query, update, Author.class).getModifiedCount();
         } catch (Exception e) {
             throw new DAOException("Error updating number of citations: " + e.getMessage(), e);
+        }
+    }
+    
+    public org.bson.Document authorWitIndexes(String id, Integer years) throws DAOException {
+        try {
+            
+            Aggregation aggregation = Aggregation.newAggregation(Author.class,
+                Aggregation.match(
+                    Criteria.where("_id").is(id)
+                ),
+                SetOperation
+                    .set("citations.recent")
+                    .toValueOf(
+                        //ArrayOperators.SortArray
+                        //    .sortArrayOf(
+                        AggregationExpression.from( // Necessario in questa versione di spring
+                            MongoExpression.create("$sortArray: { input: ?0, sortBy: -1}",
+                                ArrayOperators.Reduce
+                                    .arrayOf("papers")
+                                    .withInitialValue(new ArrayList<>())
+                                    .reduce(
+                                        ArrayOperators.ConcatArrays
+                                            .arrayOf("$$value")
+                                            .concat(
+                                                ConditionalOperators.Cond
+                                                    .when(
+                                                        ComparisonOperators.Gte
+                                                            .valueOf(
+                                                                DateOperators.Year.yearOf("$$this.pubDate")
+                                                            )
+                                                            .greaterThanEqualToValue( Year.now().getValue() - (years != null ? years : 5) )
+                                                    )
+                                                    .thenValueOf(
+                                                        ObjectOperators.GetField
+                                                            .getField("value")
+                                                            .of(AggregationExpression.from(MongoExpression.create("value: [ \"$$this.numCitations\" ]")))
+                                                    )
+                                                    .otherwise(
+                                                        new ArrayList<>()
+                                                    )
+                                            )
+                                    )
+                            )
+                        //    )
+                        //    .by( Sort.by("value").descending() )
+                        )
+                    )
+                    .and()
+                    .set("citations.allTime")
+                    .toValueOf(
+                        //ArrayOperators.SortArray 
+                        //    .sortArrayOf(
+                        AggregationExpression.from( // Necessario in questa versione di spring
+                            MongoExpression.create("$sortArray: { input: ?0, sortBy: -1}",
+                                ArrayOperators.Reduce
+                                    .arrayOf("papers")
+                                    .withInitialValue(new ArrayList<>())
+                                    .reduce(
+                                        ArrayOperators.ConcatArrays
+                                            .arrayOf("$$value")
+                                            .concat(
+                                                ObjectOperators.GetField
+                                                    .getField("value")
+                                                    .of(AggregationExpression.from(MongoExpression.create("value: [ \"$$this.numCitations\" ]")))
+                                            )
+                                    )
+                            )
+                        //    )
+                        //    .by( Sort.by("value").descending() )
+                        )
+                    ),
+                Aggregation.unwind(
+                    "citations.allTime",
+                    "index"
+                ),
+                Aggregation.group("_id")
+                    .max(
+                        ConditionalOperators.Cond
+                            .when(
+                                ComparisonOperators.Gte
+                                    .valueOf("citations.allTime")
+                                    .greaterThanEqualTo(
+                                        ArithmeticOperators.Add
+                                            .valueOf("index")
+                                            .add(1)
+                                    )
+                            )
+                            .thenValueOf(
+                                ArithmeticOperators.Add
+                                    .valueOf("index")
+                                    .add(1)
+                            )
+                            .otherwise(0)
+                    ).as("allTimehIndex")
+                    .sum(
+                        ConditionalOperators.Cond
+                            .when(
+                                ComparisonOperators.Gte
+                                    .valueOf("citations.allTime")
+                                    .greaterThanEqualToValue(10)
+                            )
+                            .then(
+                                1
+                            )
+                            .otherwise(0)
+                    ).as("allTimei10Index")
+                    .sum("citations.allTime").as("allTimeTotalCitations")
+                    .count().as("allTimeTotalPublications")
+                    .first("$$ROOT").as("authorInfo")
+                    .first("citations").as("citations"),
+                SetOperation
+                    .set("authorInfo.indexes.allTime.i10Index")
+                    .toValueOf(ObjectOperators.getValueOf("allTimei10Index"))
+                    .and()
+                    .set("authorInfo.indexes.allTime.hIndex")
+                    .toValueOf(ObjectOperators.getValueOf("allTimehIndex"))
+                    .and()
+                    .set("authorInfo.indexes.allTime.totalCitations")
+                    .toValueOf(ObjectOperators.getValueOf("allTimeTotalCitations"))
+                    .and()
+                    .set("authorInfo.indexes.allTime.totalPublications")
+                    .toValueOf(ObjectOperators.getValueOf("allTimeTotalPublications")),
+                Aggregation.unwind(
+                    "citations.recent",
+                    "index"
+                ),
+                Aggregation.group("_id")
+                    .max(
+                        ConditionalOperators.Cond
+                            .when(
+                                ComparisonOperators.Gte
+                                    .valueOf("citations.recent")
+                                    .greaterThanEqualTo(
+                                        ArithmeticOperators.Add
+                                            .valueOf("index")
+                                            .add(1)
+                                    )
+                            )
+                            .thenValueOf(
+                                ArithmeticOperators.Add
+                                    .valueOf("index")
+                                    .add(1)
+                            )
+                            .otherwise(0)
+                    ).as("recenthIndex")
+                    .sum(
+                        ConditionalOperators.Cond
+                            .when(
+                                ComparisonOperators.Gte
+                                    .valueOf("citations.recent")
+                                    .greaterThanEqualToValue(10)
+                            )
+                            .then(
+                                1
+                            )
+                            .otherwise(0)
+                    ).as("recenti10Index")
+                    .sum("citations.recent").as("recentTotalCitations")
+                    .count().as("recentTotalPublications")
+                    .first("authorInfo").as("authorInfo"),
+                SetOperation
+                    .set("authorInfo.indexes.recent.i10Index")
+                    .toValueOf(ObjectOperators.getValueOf("recenti10Index"))
+                    .and()
+                    .set("authorInfo.indexes.recent.hIndex")
+                    .toValueOf(ObjectOperators.getValueOf("recenthIndex"))
+                    .and()
+                    .set("authorInfo.indexes.recent.totalCitations")
+                    .toValueOf(ObjectOperators.getValueOf("recentTotalCitations"))
+                    .and()
+                    .set("authorInfo.indexes.recent.totalPublications")
+                    .toValueOf(ObjectOperators.getValueOf("recentTotalPublications")),
+                Aggregation.replaceRoot("authorInfo"),
+                Aggregation.project()
+                    .andExclude("citations", "index")
+            );
+
+            AggregationResults results = mongoTemplate.aggregate(aggregation, Author.class, Author.class);
+            //return results.getMappedResults();
+            return results.getRawResults();
+
+        } catch (Exception e) {
+            throw new DAOException("Error running query: " + e.getMessage(), e);
         }
     }
 }

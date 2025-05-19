@@ -7,4 +7,5 @@ public interface AuthorService {
     AuthorDTO addAuthor(AuthorDTO authorDTO) throws AcademixServiceException;
     AuthorDTO getAuthorById(String id) throws AcademixServiceException;
     int addAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws AcademixServiceException;
+    public org.bson.Document authorWitIndexes(String id, Integer years) throws AcademixServiceException;
 }

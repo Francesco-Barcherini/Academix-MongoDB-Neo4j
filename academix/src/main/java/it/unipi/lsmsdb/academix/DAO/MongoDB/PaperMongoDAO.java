@@ -122,7 +122,7 @@ public class PaperMongoDAO {
                                         ObjectOperators.GetField.getField("affiliations").of("author")
                                     )
                             )
-                            .withInitialValue(new ArrayList())
+                            .withInitialValue(new ArrayList<>())
                             .reduce(
                                 SetOperators.SetUnion
                                     .arrayAsSet("$$value")
@@ -240,7 +240,7 @@ public class PaperMongoDAO {
                                         ObjectOperators.GetField.getField("affiliations").of("author")
                                     )
                             )
-                            .withInitialValue(new ArrayList())
+                            .withInitialValue(new ArrayList<>())
                             .reduce(
                                 SetOperators.SetUnion
                                     .arrayAsSet("$$value")

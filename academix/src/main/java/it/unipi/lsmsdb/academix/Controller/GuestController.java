@@ -2,6 +2,7 @@ package it.unipi.lsmsdb.academix.Controller;
 
 import java.util.List;
 
+import org.eclipse.collections.impl.block.function.primitive.IntegerFunctionImpl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -80,4 +81,19 @@ public class GuestController {
         }
     }
 
+    // Return author data by id with H-INDEX and i10 index (Computed both in allTime and last n years, n defaults to 5 if null):
+    @GetMapping("/author")
+    public ResponseEntity<ResponseWrapper<org.bson.Document>> authorWitIndexes(
+        @RequestParam(name = "id", required = true) String id,
+        @RequestParam(name = "years", required = false) Integer years
+    ) {
+        try {
+            org.bson.Document a = authorService.authorWitIndexes(id, years);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Author details:", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting author: " + e.getMessage(), null));
+        }
+    }
 }
