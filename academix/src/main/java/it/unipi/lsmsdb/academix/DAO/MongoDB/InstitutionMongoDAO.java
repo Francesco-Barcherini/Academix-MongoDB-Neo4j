@@ -35,4 +35,24 @@ public class InstitutionMongoDAO {
             throw new DAOException("Error retrieving Mongo institution: " + e.getMessage(), e);
         }
     }
+
+    public Institution updateInstitution(String id, InstitutionDTO institutionDTO) throws DAOException {
+        try {
+            Institution institution = repo.findById(id)
+                    .orElseThrow(() -> new DAOException("Institution not found"));
+            institution.setName(institutionDTO.getName());
+            institution.setDescription(institutionDTO.getDescription());
+            return repo.save(institution);
+        } catch (Exception e) {
+            throw new DAOException("Error updating Mongo institution: " + e.getMessage(), e);
+        }
+    }
+
+    public void deleteInstitution(String id) throws DAOException {
+        try {
+            repo.deleteById(id);
+        } catch (Exception e) {
+            throw new DAOException("Error deleting Mongo institution: " + e.getMessage(), e);
+        }
+    }
 }

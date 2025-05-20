@@ -14,11 +14,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
+import it.unipi.lsmsdb.academix.DTO.InstitutionDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.DTO.ResponseWrapper;
+import it.unipi.lsmsdb.academix.DTO.VenueDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Paper;
 import it.unipi.lsmsdb.academix.Service.AuthorService;
+import it.unipi.lsmsdb.academix.Service.InstitutionService;
 import it.unipi.lsmsdb.academix.Service.PaperService;
+import it.unipi.lsmsdb.academix.Service.VenueService;
 import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
 import lombok.AllArgsConstructor;
 
@@ -28,6 +32,8 @@ import lombok.AllArgsConstructor;
 public class GuestController {
     private final PaperService paperService;
     private final AuthorService authorService;
+    private final InstitutionService institutionService;
+    private final VenueService venueService;
 
     // Rank institutions (opt.: topic filtering, last n years filter)
     @GetMapping("/ranking/institutions")
@@ -110,6 +116,38 @@ public class GuestController {
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error searching authors: " + e.getMessage(), null));
+        }
+    }
+
+    ///////////////////////////
+    ////  CRUD OPERATIONS  ////
+    ///////////////////////////
+    
+    // READ Insitution
+    @GetMapping("/institution/{id}")
+    public ResponseEntity<ResponseWrapper<InstitutionDTO>> getInstitution(
+        @PathVariable String id) {
+        try {
+            InstitutionDTO a = institutionService.getInstitutionById(id);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Institution details:", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting institution: " + e.getMessage(), null));
+        }
+    }
+
+    // READ Venue
+    @GetMapping("/venue/{id}")
+    public ResponseEntity<ResponseWrapper<VenueDTO>> getVenue(
+        @PathVariable String id) {
+        try {
+            VenueDTO a = venueService.getVenueById(id);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Venue details:", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting venue: " + e.getMessage(), null));
         }
     }
 }

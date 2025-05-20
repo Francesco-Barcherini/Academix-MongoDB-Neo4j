@@ -356,4 +356,49 @@ public class AuthorMongoDAO {
             throw new DAOException("Error running query: " + e.getMessage(), e);
         }
     }
+
+    public void updateAffiliations(String id, String name) throws DAOException {
+        // The id of the institution could be the _id field in currentAffiliations or pastAffiliations arrays
+        // in Authors collection
+
+        // Update the currentAffiliations array
+        Query queryCurrent = new Query(Criteria.where("currentAffiliations._id").is(id));
+        Update updateCurrent = new Update()
+                .set("currentAffiliations.$.name", name);  
+
+        // Update the pastAffiliations array
+        Query queryPast = new Query(Criteria.where("pastAffiliations._id").is(id));
+        Update updatePast = new Update()
+                .set("pastAffiliations.$.name", name);
+
+        try {
+            // Update the currentAffiliations array
+            mongoTemplate.updateMulti(queryCurrent, updateCurrent, Author.class);
+            // Update the pastAffiliations array
+            mongoTemplate.updateMulti(queryPast, updatePast, Author.class);
+        } catch (Exception e) {
+            throw new DAOException("Error updating affiliations: " + e.getMessage(), e);
+        }
+    }
+
+    public void removeAffiliations(String id) throws DAOException {
+        // The id of the institution could be the _id field in currentAffiliations or pastAffiliations arrays
+        // in Authors collection
+
+        // Update the currentAffiliations array
+        Query queryCurrent = new Query(Criteria.where("currentAffiliations._id").is(id));
+        Update updateCurrent = new Update().pull("currentAffiliations", new Query(Criteria.where("_id").is(id)));
+
+        // Update the pastAffiliations array
+        Query queryPast = new Query(Criteria.where("pastAffiliations._id").is(id));
+        Update updatePast = new Update().pull("pastAffiliations", new Query(Criteria.where("_id").is(id)));
+        try {
+            // Update the currentAffiliations array
+            mongoTemplate.updateMulti(queryCurrent, updateCurrent, Author.class);
+            // Update the pastAffiliations array
+            mongoTemplate.updateMulti(queryPast, updatePast, Author.class);
+        } catch (Exception e) {
+            throw new DAOException("Error removing affiliations: " + e.getMessage(), e);
+        }
+    }
 }

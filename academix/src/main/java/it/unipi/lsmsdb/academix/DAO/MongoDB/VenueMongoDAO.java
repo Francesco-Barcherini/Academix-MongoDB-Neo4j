@@ -31,14 +31,19 @@ public class VenueMongoDAO {
         }
     }
 
-    public void updateVenue(VenueDTO venueDTO) throws DAOException {
+    public Venue updateVenue(VenueDTO venueDTO) throws DAOException {
         // Update the existing Venue object and save it to the database
-        Venue venue = repo.findById(venueDTO.getId()).orElseThrow(() -> new DAOException("Venue not found"));
+        Venue venue = repo.findById(venueDTO.getId())
+            .orElseThrow(() -> new DAOException("Venue not found"));
         venue.setName(venueDTO.getName());
         venue.setType(venueDTO.getType());
         venue.setIssn(venueDTO.getIssn());
         venue.setPublisher(venueDTO.getPublisher());
-        repo.save(venue);
+        try {
+            return repo.save(venue);
+        } catch (Exception e) {
+            throw new DAOException("Error updating Mongo venue: " + e.getMessage(), e);
+        }
     }
 
     public Optional<Venue> getVenueById(String venueId) throws DAOException {
@@ -46,6 +51,14 @@ public class VenueMongoDAO {
             return repo.findById(venueId);
         } catch (Exception e) {
             throw new DAOException("Error retrieving venue: " + e.getMessage(), e);
+        }
+    }
+
+    public void deleteVenue(String id) throws DAOException {
+        try {
+            repo.deleteById(id);
+        } catch (Exception e) {
+            throw new DAOException("Error deleting Mongo venue: " + e.getMessage(), e);
         }
     }
 }
