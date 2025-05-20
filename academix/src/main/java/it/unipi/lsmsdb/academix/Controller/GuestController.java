@@ -96,4 +96,20 @@ public class GuestController {
                     .body(new ResponseWrapper<>("Error getting author: " + e.getMessage(), null));
         }
     }
+
+    // Simple search author (given a string)
+    // searches text in name only
+    @GetMapping("/search/author")
+    public ResponseEntity<ResponseWrapper<org.bson.Document>> searchAuthor(
+        @RequestParam(name = "query", required = true) String query
+    ) {
+        try {
+            org.bson.Document a = authorService.searchAuthor(query);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Search results:", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error searching authors: " + e.getMessage(), null));
+        }
+    }
 }

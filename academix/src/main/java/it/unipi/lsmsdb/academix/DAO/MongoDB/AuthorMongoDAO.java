@@ -323,4 +323,37 @@ public class AuthorMongoDAO {
             throw new DAOException("Error running query: " + e.getMessage(), e);
         }
     }
+
+    public org.bson.Document searchAuthor(String query) throws DAOException {
+        try {
+            
+            Aggregation aggregation = Aggregation.newAggregation(Author.class,
+                Aggregation.match(
+                    TextCriteria
+                        .forLanguage("en")
+                        .caseSensitive(false)
+                        .diacriticSensitive(false)
+                        .matching(query)
+                ),
+                SetOperation
+                    .set("textScore")
+                    .toValueOf(AggregationExpression.from(MongoExpression.create("$meta: \"textScore\""))),
+                //Aggregation.project(
+                //    "name",
+                //    "textScore"
+                //),
+                Aggregation.sort(
+                    Sort.Direction.DESC,
+                    "textScore"
+                )
+            );
+
+            AggregationResults results = mongoTemplate.aggregate(aggregation, Author.class, Author.class);
+            //return results.getMappedResults();
+            return results.getRawResults();
+
+        } catch (Exception e) {
+            throw new DAOException("Error running query: " + e.getMessage(), e);
+        }
+    }
 }
