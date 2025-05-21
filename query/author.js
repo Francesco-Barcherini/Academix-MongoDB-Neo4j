@@ -2,7 +2,7 @@
 db.authors.aggregate([
   {
     $match: {
-      id: "QUERY_PARAMETER"
+      _id: "QUERY_PARAMETER"
     }
   },
   {
@@ -102,7 +102,7 @@ db.authors.aggregate([
 db.authors.aggregate([
   {
     $match: {
-      id: "QUERY_PARAMETER"
+      _id: "QUERY_PARAMETER"
     }
   },
   {
@@ -159,7 +159,7 @@ db.authors.aggregate([
   {
     $unwind: {
       path: "$citations.allTime",
-      includeArrayIndex: "index.allTime"
+      includeArrayIndex: "index"
     }
   },
   {
@@ -168,9 +168,9 @@ db.authors.aggregate([
       allTimehIndex: {
         $max: {
           $cond: {
-            if: { $gte: [ "$citations.allTime", { $add: ["$index.allTime", 1] } ] },
-            then: { $add: ["$index.allTime", 1] },
-            else: "$$REMOVE"
+            if: { $gte: [ "$citations.allTime", { $add: ["$index", 1] } ] },
+            then: { $add: ["$index", 1] },
+            else: 0
           }
         }
       },
@@ -194,9 +194,6 @@ db.authors.aggregate([
       },
       citations: {
         $first: "$citations"
-      },
-      index: {
-        $first: "$index"
       }
     }
   },
@@ -217,7 +214,7 @@ db.authors.aggregate([
   {
     $unwind: {
       path: "$citations.recent",
-      includeArrayIndex: "index.recent"
+      includeArrayIndex: "index"
     }
   },
   {
@@ -226,9 +223,9 @@ db.authors.aggregate([
       recenthIndex: {
         $max: {
           $cond: {
-            if: { $gte: [ "$citations.recent", { $add: ["$index.recent", 1] } ] },
-            then: { $add: ["$index.recent", 1] },
-            else: "$$REMOVE"
+            if: { $gte: [ "$citations.recent", { $add: ["$index", 1] } ] },
+            then: { $add: ["$index", 1] },
+            else: 0
           }
         }
       },

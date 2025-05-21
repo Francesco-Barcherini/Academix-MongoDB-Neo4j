@@ -52,6 +52,17 @@ public class PaperServiceImpl implements PaperService {
         }
     }
 
+    // @Override
+    // public PaperDTO getPaperById(String id) throws AcademixServiceException {
+    //     try {
+    //         Paper paper = paperMongoDAO.getPaperById(id)
+    //                 .orElseThrow(() -> new AcademixServiceException("Paper not found"));
+    //         return toPaperDTO(paper);
+    //     } catch (DAOException e) {
+    //         throw new AcademixServiceException("Error retrieving paper: " + e.getMessage(), e);
+    //     }
+    // }
+
     public int addPaperVenue(String paperId, String venueId) throws AcademixServiceException {
         try {
             // Check if the paper and venue exist in MongoDB

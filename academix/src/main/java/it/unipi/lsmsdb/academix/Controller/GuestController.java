@@ -2,6 +2,7 @@ package it.unipi.lsmsdb.academix.Controller;
 
 import java.util.List;
 
+import org.eclipse.collections.impl.block.function.primitive.IntegerFunctionImpl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,11 +14,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
+import it.unipi.lsmsdb.academix.DTO.InstitutionDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.DTO.ResponseWrapper;
+import it.unipi.lsmsdb.academix.DTO.VenueDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Paper;
 import it.unipi.lsmsdb.academix.Service.AuthorService;
+import it.unipi.lsmsdb.academix.Service.InstitutionService;
 import it.unipi.lsmsdb.academix.Service.PaperService;
+import it.unipi.lsmsdb.academix.Service.VenueService;
 import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
 import lombok.AllArgsConstructor;
 
@@ -27,6 +32,8 @@ import lombok.AllArgsConstructor;
 public class GuestController {
     private final PaperService paperService;
     private final AuthorService authorService;
+    private final InstitutionService institutionService;
+    private final VenueService venueService;
 
     // Rank institutions (opt.: topic filtering, last n years filter)
     @GetMapping("/ranking/institutions")
@@ -80,4 +87,67 @@ public class GuestController {
         }
     }
 
+    // Return author data by id with H-INDEX and i10 index (Computed both in allTime and last n years, n defaults to 5 if null):
+    @GetMapping("/author")
+    public ResponseEntity<ResponseWrapper<org.bson.Document>> authorWitIndexes(
+        @RequestParam(name = "id", required = true) String id,
+        @RequestParam(name = "years", required = false) Integer years
+    ) {
+        try {
+            org.bson.Document a = authorService.authorWitIndexes(id, years);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Author details:", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting author: " + e.getMessage(), null));
+        }
+    }
+
+    // Simple search author (given a string)
+    // searches text in name only
+    @GetMapping("/search/author")
+    public ResponseEntity<ResponseWrapper<org.bson.Document>> searchAuthor(
+        @RequestParam(name = "query", required = true) String query
+    ) {
+        try {
+            org.bson.Document a = authorService.searchAuthor(query);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Search results:", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error searching authors: " + e.getMessage(), null));
+        }
+    }
+
+    ///////////////////////////
+    ////  CRUD OPERATIONS  ////
+    ///////////////////////////
+    
+    // READ Insitution
+    @GetMapping("/institution/{id}")
+    public ResponseEntity<ResponseWrapper<InstitutionDTO>> getInstitution(
+        @PathVariable String id) {
+        try {
+            InstitutionDTO a = institutionService.getInstitutionById(id);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Institution details:", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting institution: " + e.getMessage(), null));
+        }
+    }
+
+    // READ Venue
+    @GetMapping("/venue/{id}")
+    public ResponseEntity<ResponseWrapper<VenueDTO>> getVenue(
+        @PathVariable String id) {
+        try {
+            VenueDTO a = venueService.getVenueById(id);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Venue details:", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting venue: " + e.getMessage(), null));
+        }
+    }
 }

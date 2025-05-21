@@ -122,7 +122,7 @@ public class PaperMongoDAO {
                                         ObjectOperators.GetField.getField("affiliations").of("author")
                                     )
                             )
-                            .withInitialValue(new ArrayList())
+                            .withInitialValue(new ArrayList<>())
                             .reduce(
                                 SetOperators.SetUnion
                                     .arrayAsSet("$$value")
@@ -240,7 +240,7 @@ public class PaperMongoDAO {
                                         ObjectOperators.GetField.getField("affiliations").of("author")
                                     )
                             )
-                            .withInitialValue(new ArrayList())
+                            .withInitialValue(new ArrayList<>())
                             .reduce(
                                 SetOperators.SetUnion
                                     .arrayAsSet("$$value")
@@ -371,6 +371,29 @@ public class PaperMongoDAO {
 
         } catch (Exception e) {
             throw new DAOException("Error running query: " + e.getMessage(), e);
+        }
+    }
+
+    public void updateAuthorsAffiliations(String id, String name) throws DAOException {
+        // Update the name of the institution whose id in the array Papers.authors.affiliations
+        // is equal to the id passed as parameter
+
+        Query query = new Query(Criteria.where("authors.affiliations._id").is(id));
+        Update update = new Update().set("authors.affiliations.$.name", name);
+        try {
+            mongoTemplate.updateMulti(query, update, Paper.class);
+        } catch (Exception e) {
+            throw new DAOException("Error updating authors affiliations: " + e.getMessage(), e);
+        }
+    }
+
+    public void removeAuthorsAffiliations(String id) throws DAOException {
+        Query query = new Query(Criteria.where("authors.affiliations._id").is(id));
+        Update update = new Update().pull("authors.affiliations", new Query(Criteria.where("_id").is(id)));
+        try {
+            mongoTemplate.updateMulti(query, update, Paper.class);
+        } catch (Exception e) {
+            throw new DAOException("Error removing authors affiliations: " + e.getMessage(), e);
         }
     }
 

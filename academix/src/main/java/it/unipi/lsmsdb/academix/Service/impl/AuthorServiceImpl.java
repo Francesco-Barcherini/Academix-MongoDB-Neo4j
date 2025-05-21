@@ -129,6 +129,21 @@ public class AuthorServiceImpl implements AuthorService {
             throw new AcademixServiceException("Error adding author affiliation: " + e.getMessage(), e);
         }
     }
-    
 
+    public org.bson.Document authorWitIndexes(String id, Integer years) throws AcademixServiceException {
+        try {
+            return authorMongoDAO.authorWitIndexes(id, years);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during author retrieval: " + e.getMessage(), e);
+        }
+    }
+
+    public org.bson.Document searchAuthor(String query) throws AcademixServiceException {
+        try {
+            return authorMongoDAO.searchAuthor(query);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during author search: " + e.getMessage(), e);
+        }
+    }
+    
 }

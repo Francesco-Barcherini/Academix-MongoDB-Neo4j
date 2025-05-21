@@ -57,7 +57,7 @@ public class UserServiceImpl implements UserService {
         }
     }
 
-    public UserDTO getUserByUsername(String username) throws AcademixServiceException{
+    public UserDTO getUserByUsername(String username) throws AcademixServiceException {
         try {
             User user = userMongoDAO.getUserByUsername(username)
                     .orElseThrow(() -> new AcademixServiceException("User not found"));
