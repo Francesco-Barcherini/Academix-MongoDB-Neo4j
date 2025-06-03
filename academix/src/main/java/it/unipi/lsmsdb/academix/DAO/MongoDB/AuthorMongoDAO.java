@@ -10,36 +10,26 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.MongoExpression;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.CriteriaDefinition;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Repository;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.aggregation.AggregationExpression;
-import org.springframework.data.mongodb.core.aggregation.AggregationOperationContext;
 import org.springframework.data.mongodb.core.aggregation.AggregationResults;
 import org.springframework.data.mongodb.core.aggregation.ArithmeticOperators;
 import org.springframework.data.mongodb.core.aggregation.ArrayOperators;
-import org.springframework.data.mongodb.core.aggregation.BooleanOperators;
 import org.springframework.data.mongodb.core.aggregation.ComparisonOperators;
-import org.springframework.data.mongodb.core.aggregation.MatchOperation;
 import org.springframework.data.mongodb.core.aggregation.ObjectOperators;
 import org.springframework.data.mongodb.core.aggregation.SetOperation;
-import org.springframework.data.mongodb.core.aggregation.SetOperators;
-import org.springframework.data.mongodb.core.aggregation.StringOperators;
 import org.springframework.data.mongodb.core.aggregation.DateOperators;
-import org.springframework.data.mongodb.core.aggregation.VariableOperators;
-import org.springframework.data.mongodb.core.aggregation.UnwindOperation;
 import org.springframework.data.mongodb.core.aggregation.ConditionalOperators;
-import org.bson.Document;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.query.TextCriteria;
-import org.springframework.data.mongodb.util.aggregation.TestAggregationContext;
-import com.mongodb.BasicDBObject;
 
 
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
+import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Author;
 import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedPaper;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Paper;
@@ -154,26 +144,26 @@ public class AuthorMongoDAO {
                         //ArrayOperators.SortArray
                         //    .sortArrayOf(
                         AggregationExpression.from( // Necessario in questa versione di spring
-                            MongoExpression.create("$sortArray: { input: ?0, sortBy: -1}",
+                            MongoExpression.create(": { input: ?0, sortBy: -1}",
                                 ArrayOperators.Reduce
                                     .arrayOf("papers")
                                     .withInitialValue(new ArrayList<>())
                                     .reduce(
                                         ArrayOperators.ConcatArrays
-                                            .arrayOf("$$value")
+                                            .arrayOf("$")
                                             .concat(
                                                 ConditionalOperators.Cond
                                                     .when(
                                                         ComparisonOperators.Gte
                                                             .valueOf(
-                                                                DateOperators.Year.yearOf("$$this.pubDate")
+                                                                DateOperators.Year.yearOf("$.pubDate")
                                                             )
                                                             .greaterThanEqualToValue( Year.now().getValue() - (years != null ? years : 5) )
                                                     )
                                                     .thenValueOf(
                                                         ObjectOperators.GetField
                                                             .getField("value")
-                                                            .of(AggregationExpression.from(MongoExpression.create("value: [ \"$$this.numCitations\" ]")))
+                                                            .of(AggregationExpression.from(MongoExpression.create("value: [ \"$.numCitations\" ]")))
                                                     )
                                                     .otherwise(
                                                         new ArrayList<>()
@@ -191,17 +181,17 @@ public class AuthorMongoDAO {
                         //ArrayOperators.SortArray 
                         //    .sortArrayOf(
                         AggregationExpression.from( // Necessario in questa versione di spring
-                            MongoExpression.create("$sortArray: { input: ?0, sortBy: -1}",
+                            MongoExpression.create(": { input: ?0, sortBy: -1}",
                                 ArrayOperators.Reduce
                                     .arrayOf("papers")
                                     .withInitialValue(new ArrayList<>())
                                     .reduce(
                                         ArrayOperators.ConcatArrays
-                                            .arrayOf("$$value")
+                                            .arrayOf("$")
                                             .concat(
                                                 ObjectOperators.GetField
                                                     .getField("value")
-                                                    .of(AggregationExpression.from(MongoExpression.create("value: [ \"$$this.numCitations\" ]")))
+                                                    .of(AggregationExpression.from(MongoExpression.create("value: [ \"$.numCitations\" ]")))
                                             )
                                     )
                             )
@@ -246,7 +236,7 @@ public class AuthorMongoDAO {
                     ).as("allTimei10Index")
                     .sum("citations.allTime").as("allTimeTotalCitations")
                     .count().as("allTimeTotalPublications")
-                    .first("$$ROOT").as("authorInfo")
+                    .first("$").as("authorInfo")
                     .first("citations").as("citations"),
                 SetOperation
                     .set("authorInfo.indexes.allTime.i10Index")
@@ -337,7 +327,7 @@ public class AuthorMongoDAO {
                 ),
                 SetOperation
                     .set("textScore")
-                    .toValueOf(AggregationExpression.from(MongoExpression.create("$meta: \"textScore\""))),
+                    .toValueOf(AggregationExpression.from(MongoExpression.create(": \"textScore\""))),
                 //Aggregation.project(
                 //    "name",
                 //    "textScore"
@@ -399,6 +389,55 @@ public class AuthorMongoDAO {
             mongoTemplate.updateMulti(queryPast, updatePast, Author.class);
         } catch (Exception e) {
             throw new DAOException("Error removing affiliations: " + e.getMessage(), e);
+        }
+    }
+
+    public void updatePapers(String id, PaperDTO updatedPaperDTO) throws DAOException {
+        // Update the title, pubDate of the papers whose id in the array Authors.papers 
+        // is equal to the id passed as parameter
+        Query query = new Query(Criteria.where("papers._id").is(id));
+        Update update = new Update()
+                .set("papers.$.title", updatedPaperDTO.getTitle())
+                .set("papers.$.pubDate", updatedPaperDTO.getPubDate());
+        try {
+            mongoTemplate.updateMulti(query, update, Author.class);
+        } catch (Exception e) {
+            throw new DAOException("Error updating papers: " + e.getMessage(), e);
+        }
+    }
+
+    public void removePapers(String id) throws DAOException {
+        // Remove the paper whose id in the array Authors.papers is equal to the id passed as parameter
+        Query query = new Query(Criteria.where("papers._id").is(id));
+        Update update = new Update().pull("papers", new Query(Criteria.where("_id").is(id)));
+        try {
+            mongoTemplate.updateMulti(query, update, Author.class);
+        } catch (Exception e) {
+            throw new DAOException("Error removing papers: " + e.getMessage(), e);
+        }
+    }
+
+    public Author updateAuthor(String id, AuthorDTO authorDTO) throws DAOException {
+        try {
+            Author author = getAuthorById(id)
+                    .orElseThrow(() -> new DAOException("Author not found"));
+
+            // Update orcid, name, biography
+            author.setOrcid(authorDTO.getOrcid());
+            author.setName(authorDTO.getName());
+            author.setBiography(authorDTO.getBiography());
+
+            return repo.save(author);
+        } catch (Exception e) {
+            throw new DAOException("Error updating author: " + e.getMessage(), e);
+        }
+    }
+
+    public void deleteAuthor(String id) throws DAOException {
+        try {
+            repo.deleteById(id);
+        } catch (Exception e) {
+            throw new DAOException("Error deleting author: " + e.getMessage(), e);
         }
     }
 }

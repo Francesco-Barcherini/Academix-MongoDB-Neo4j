@@ -14,14 +14,12 @@ import org.springframework.data.mongodb.core.aggregation.ArithmeticOperators;
 import org.springframework.data.mongodb.core.aggregation.ArrayOperators;
 import org.springframework.data.mongodb.core.aggregation.BooleanOperators;
 import org.springframework.data.mongodb.core.aggregation.ComparisonOperators;
-import org.springframework.data.mongodb.core.aggregation.MatchOperation;
 import org.springframework.data.mongodb.core.aggregation.ObjectOperators;
 import org.springframework.data.mongodb.core.aggregation.SetOperation;
 import org.springframework.data.mongodb.core.aggregation.SetOperators;
 import org.springframework.data.mongodb.core.aggregation.StringOperators;
 import org.springframework.data.mongodb.core.aggregation.DateOperators;
 import org.springframework.data.mongodb.core.aggregation.VariableOperators;
-import org.springframework.data.mongodb.core.aggregation.UnwindOperation;
 import org.springframework.data.mongodb.core.aggregation.ConditionalOperators;
 import org.bson.Document;
 import org.springframework.data.domain.Sort;
@@ -35,6 +33,7 @@ import org.springframework.stereotype.Repository;
 import com.mongodb.BasicDBObject;
 
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
+import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Paper;
 import it.unipi.lsmsdb.academix.Repository.MongoDB.PaperMongoRepository;
@@ -99,7 +98,7 @@ public class PaperMongoDAO {
                         //    ArithmeticOperators.Subtract
                         //        .valueOf(
                         //            DateOperators.Year.yearOf(
-                        //                AggregationExpression.from(MongoExpression.create("$$NOW"))
+                        //                AggregationExpression.from(MongoExpression.create("$"))
                         //            )
                         //        )
                         //        .subtract(years)
@@ -125,8 +124,8 @@ public class PaperMongoDAO {
                             .withInitialValue(new ArrayList<>())
                             .reduce(
                                 SetOperators.SetUnion
-                                    .arrayAsSet("$$value")
-                                    .union("$$this")
+                                    .arrayAsSet("$")
+                                    .union("$")
                             )
                     )
                     .and()
@@ -243,8 +242,8 @@ public class PaperMongoDAO {
                             .withInitialValue(new ArrayList<>())
                             .reduce(
                                 SetOperators.SetUnion
-                                    .arrayAsSet("$$value")
-                                    .union("$$this")
+                                    .arrayAsSet("$")
+                                    .union("$")
                             )
                     ),
                 Aggregation.project(
@@ -270,8 +269,8 @@ public class PaperMongoDAO {
                 Aggregation.group("_id._id")
                     .first("name").as("name")
                     .push(
-                        new BasicDBObject("topic", "$_id.topics")
-                            .append("publications", "$publications")
+                        new BasicDBObject("topic", ".topics")
+                            .append("publications", "")
                     ).as("topics")
             );
 
@@ -294,7 +293,7 @@ public class PaperMongoDAO {
 
             if (startDate != null && endDate != null) {
                 filter.append(
-                    "$expr",
+                    "",
                     BooleanOperators.And.and(
                         ComparisonOperators.Gte
                             .valueOf("pubDate")
@@ -307,7 +306,7 @@ public class PaperMongoDAO {
             } else {
                 if (startDate != null) {
                     filter.append(
-                        "$expr",
+                        "",
                         ComparisonOperators.Gte
                             .valueOf("pubDate")
                             .greaterThanEqualTo( DateOperators.DateFromString.fromString(startDate) )
@@ -316,7 +315,7 @@ public class PaperMongoDAO {
                 }
                 if (endDate != null) {
                     filter.append(
-                        "$expr",
+                        "",
                         ComparisonOperators.Lte
                             .valueOf("pubDate")
                             .lessThanEqualTo( DateOperators.DateFromString.fromString(endDate) )
@@ -326,16 +325,16 @@ public class PaperMongoDAO {
             }
 
             filter.append(
-                "$text",
+                "",
                 TextCriteria
                     .forLanguage("en")
                     .caseSensitive(false)
                     .diacriticSensitive(false)
                     .matching(query)
-                    .getCriteriaObject().get("$text")
+                    .getCriteriaObject().get("")
             );
 
-            org.bson.Document match = new Document("$match", filter);
+            org.bson.Document match = new Document("", filter);
             
             Aggregation aggregation = Aggregation.newAggregation(Paper.class,
                 Aggregation.stage(
@@ -343,8 +342,8 @@ public class PaperMongoDAO {
                 ),
                 SetOperation
                     .set("textScore")
-                    //.withValueOfExpression("$meta", "textScore")
-                    .toValueOf(AggregationExpression.from(MongoExpression.create("$meta: \"textScore\"")))
+                    //.withValueOfExpression("", "textScore")
+                    .toValueOf(AggregationExpression.from(MongoExpression.create(": \"textScore\"")))
                     .and()
                     .set("inTitle")
                     .toValueOf(
@@ -397,4 +396,78 @@ public class PaperMongoDAO {
         }
     }
 
+    public Paper updatePaper(String id, PaperDTO paperDTO) throws DAOException {
+        try {
+            Paper paper = repo.findById(id)
+                .orElseThrow(() -> new DAOException("Paper not found"));
+
+            paper.setDoi(paperDTO.getDoi());
+            paper.setTitle(paperDTO.getTitle());
+            paper.setAbstractText(paperDTO.getAbstractText());
+            paper.setPubDate(paperDTO.getPubDate());
+            paper.setNumPages(paperDTO.getNumPages());
+            paper.setKeyWords(paperDTO.getKeyWords());
+            paper.setTopics(paperDTO.getTopics());
+            paper.setNumCitations(paperDTO.getNumCitations());
+            paper.setLink(paperDTO.getLink());
+            return repo.save(paper);
+        } catch (Exception e) {
+            throw new DAOException("Error updating paper: " + e.getMessage(), e);
+        }
+    }
+
+    public void updateVenues(String id, String name) throws DAOException {
+        // Update the name of the venue whose id in the field Paper.venue
+        // is equal to the id passed as parameter
+        Query query = new Query(Criteria.where("venue._id").is(id));
+        Update update = new Update().set("venue.name", name);
+        try {
+            mongoTemplate.updateMulti(query, update, Paper.class);
+        } catch (Exception e) {
+            throw new DAOException("Error updating venues: " + e.getMessage(), e);
+        }
+    }
+
+    public void removeVenues(String id) throws DAOException {
+        // Remove the venue whose id in the field Paper.venue
+        // is equal to the id passed as parameter
+        Query query = new Query(Criteria.where("venue._id").is(id));
+        Update update = new Update().unset("venue");
+        try {
+            mongoTemplate.updateMulti(query, update, Paper.class);
+        } catch (Exception e) {
+            throw new DAOException("Error removing venues: " + e.getMessage(), e);
+        }
+    }
+
+    public void deletePaper(String id) throws DAOException {
+        try {
+            repo.deleteById(id);
+        } catch (Exception e) {
+            throw new DAOException("Error deleting paper: " + e.getMessage(), e);
+        }
+    }
+
+    public void updateAuthors(String id, AuthorDTO updatedAuthorDTO) throws DAOException {
+        // update author.name in Papers.authors array
+        Query query = new Query(Criteria.where("authors._id").is(id));
+        Update update = new Update().set("authors.$.name", updatedAuthorDTO.getName());
+        try {
+            mongoTemplate.updateMulti(query, update, Paper.class);
+        } catch (Exception e) {
+            throw new DAOException("Error updating authors: " + e.getMessage(), e);
+        }
+    }
+
+    public void removeAuthors(String id) throws DAOException {
+        // Remove the author whose id in the field Paper.authors
+        // is equal to the id passed as parameter
+        Query query = new Query(Criteria.where("authors._id").is(id));
+        Update update = new Update().pull("authors", new Query(Criteria.where("_id").is(id)));
+        try {
+            mongoTemplate.updateMulti(query, update, Paper.class);
+        } catch (Exception e) {
+            throw new DAOException("Error removing authors: " + e.getMessage(), e);
+        }
+    }
 }

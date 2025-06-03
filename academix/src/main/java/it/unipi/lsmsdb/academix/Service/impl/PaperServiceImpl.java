@@ -40,8 +40,12 @@ public class PaperServiceImpl implements PaperService {
 
     public PaperDTO addPaper(PaperDTO paperDTO) throws AcademixServiceException {
         try {
+            // Check redundancies
+            paperDTO.setAuthors(new ArrayList<>());
+            paperDTO.setNumCitations(0L);
+            paperDTO.setVenue(null); // Ensure venue is null for new papers
+
             // Save the paper in MongoDB
-            
             paperDTO.setId(paperMongoDAO.addPaper(paperDTO).getId());
             // Save the paper in Neo4j
             paperNeo4jDAO.addPaper(paperDTO);
@@ -208,6 +212,64 @@ public class PaperServiceImpl implements PaperService {
             return paperMongoDAO.searchPaper(query, topic, startDate, endDate);
         } catch (DAOException e) {
             throw new AcademixServiceException("Error during search: " + e.getMessage(), e);
+        }
+    }
+
+    private PaperDTO toPaperDTO(Paper paper) {
+        PaperDTO paperDTO = new PaperDTO();
+        paperDTO.setId(paper.getId());
+        paperDTO.setDoi(paper.getDoi());
+        paperDTO.setTitle(paper.getTitle());
+        paperDTO.setAbstractText(paper.getAbstractText());
+        paperDTO.setPubDate(paper.getPubDate());
+        paperDTO.setNumPages(paper.getNumPages());
+        paperDTO.setKeyWords(paper.getKeyWords());
+        paperDTO.setTopics(paper.getTopics());
+        paperDTO.setNumCitations(paper.getNumCitations());
+        paperDTO.setLink(paper.getLink());
+        return paperDTO;
+    }
+
+    @Override
+    public PaperDTO getPaperById(String id) throws AcademixServiceException {
+        try {
+            Paper paper = paperMongoDAO.getPaperById(id)
+                    .orElseThrow(() -> new AcademixServiceException("Paper not found"));
+            PaperDTO paperDTO = toPaperDTO(paper);
+            return paperDTO;
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error retrieving paper: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public PaperDTO updatePaper(String id, PaperDTO paperDTO) throws AcademixServiceException {
+        try {
+            Paper paper = paperMongoDAO.updatePaper(id, paperDTO);
+            PaperDTO updatedPaperDTO = toPaperDTO(paper);
+            // Update the paper in Neo4j
+            paperNeo4jDAO.updatePaper(updatedPaperDTO);
+            
+            // Update Authors.papers
+            authorMongoDAO.updatePapers(id, updatedPaperDTO);
+            
+            return updatedPaperDTO;
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error updating paper: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void deletePaper(String id) throws AcademixServiceException {
+        try {
+            // Delete the paper from MongoDB
+            paperMongoDAO.deletePaper(id);
+            // Delete the paper from Neo4j
+            paperNeo4jDAO.deletePaper(id);
+            // Remove the paper from all authors
+            authorMongoDAO.removePapers(id);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error deleting paper: " + e.getMessage(), e);
         }
     }
 }

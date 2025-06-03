@@ -2,6 +2,7 @@ package it.unipi.lsmsdb.academix.Service.impl;
 
 import org.springframework.stereotype.Service;
 
+import it.unipi.lsmsdb.academix.DAO.MongoDB.PaperMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.VenueMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.Neo4j.VenueNeo4jDAO;
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
@@ -9,16 +10,14 @@ import it.unipi.lsmsdb.academix.DTO.VenueDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Venue;
 import it.unipi.lsmsdb.academix.Service.VenueService;
 import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
+import lombok.AllArgsConstructor;
 
 @Service
+@AllArgsConstructor
 public class VenueServiceImpl implements VenueService {
     private final VenueMongoDAO venueMongoDAO;
     private final VenueNeo4jDAO venueNeo4jDAO;
-
-    public VenueServiceImpl(VenueMongoDAO venueMongoDAO, VenueNeo4jDAO venueNeo4jDAO) {
-        this.venueMongoDAO = venueMongoDAO;
-        this.venueNeo4jDAO = venueNeo4jDAO;
-    }
+    private final PaperMongoDAO paperMongoDAO;
 
     private VenueDTO toVenueDTO(Venue venue) {
         VenueDTO venueDTO = new VenueDTO();
@@ -59,10 +58,12 @@ public class VenueServiceImpl implements VenueService {
     public VenueDTO updateVenue(String id, VenueDTO venueDTO) throws AcademixServiceException {
         try {
             // Update the venue in MongoDB
-            Venue venue = venueMongoDAO.updateVenue(venueDTO);
+            Venue venue = venueMongoDAO.updateVenue(id, venueDTO);
             VenueDTO venueUpdatedDTO = toVenueDTO(venue);
             // Update the venue in Neo4j
             venueNeo4jDAO.updateVenue(venueUpdatedDTO);
+
+            paperMongoDAO.updateVenues(id, venueUpdatedDTO.getName());
             return venueUpdatedDTO;
         } catch (DAOException e) {
             throw new AcademixServiceException("Error updating venue: " + e.getMessage(), e);
@@ -76,6 +77,8 @@ public class VenueServiceImpl implements VenueService {
             venueMongoDAO.deleteVenue(id);
             // Delete the venue from Neo4j
             venueNeo4jDAO.deleteVenue(id);
+            // Remove the venue from all papers
+            paperMongoDAO.removeVenues(id);
         } catch (DAOException e) {
             throw new AcademixServiceException("Error deleting venue: " + e.getMessage(), e);
         }

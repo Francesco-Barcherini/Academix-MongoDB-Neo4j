@@ -1,7 +1,7 @@
 package it.unipi.lsmsdb.academix.Service.impl;
 
 import java.util.ArrayList;
-
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -9,10 +9,11 @@ import org.springframework.stereotype.Service;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.AuthorMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.InstitutionMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.PaperMongoDAO;
-import it.unipi.lsmsdb.academix.DAO.MongoDB.VenueMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.Neo4j.AuthorNeo4jDAO;
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
+import it.unipi.lsmsdb.academix.DTO.EmbeddedInstitutionDTO;
+import it.unipi.lsmsdb.academix.DTO.InstitutionDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Author;
 import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedInstitution;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Institution;
@@ -31,11 +32,12 @@ public class AuthorServiceImpl implements AuthorService {
     private final InstitutionMongoDAO institutionMongoDAO;
     @Autowired
     private final PaperMongoDAO paperMongoDAO;
-    @Autowired
-    private final VenueMongoDAO venueMongoDAO;
 
     public AuthorDTO addAuthor(AuthorDTO authorDTO) throws AcademixServiceException {
         try {
+            authorDTO.setCurrentAffiliations(new ArrayList<>());
+            authorDTO.setPastAffiliations(new ArrayList<>());
+            authorDTO.setPapers(new ArrayList<>());
             // Save the author in MongoDB
             authorDTO.setId(authorMongoDAO.addAuthor(authorDTO).getId());
             // Save the author in Neo4j
@@ -47,15 +49,26 @@ public class AuthorServiceImpl implements AuthorService {
         }
     }
 
-    // TODO
+
     public AuthorDTO getAuthorById(String id) throws AcademixServiceException {
-        // try {
-        //     return authorMongoDAO.getAuthorById(id)
-        //             .orElseThrow(() -> new AcademixServiceException("Author not found"));
-        // } catch (DAOException e) {
-        //     throw new AcademixServiceException("Error retrieving author: " + e.getMessage(), e);
-        // }
-        return new AuthorDTO();
+        try {
+            Author author = authorMongoDAO.getAuthorById(id)
+                    .orElseThrow(() -> new AcademixServiceException("Author not found"));
+            AuthorDTO authorDTO = toAuthorDTO(author);
+            return authorDTO;
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error retrieving author: " + e.getMessage(), e);
+        }
+    }
+
+    private AuthorDTO toAuthorDTO(Author author) {
+        // Id, orcid, name, biography
+        AuthorDTO authorDTO = new AuthorDTO();
+        authorDTO.setId(author.getId());
+        authorDTO.setOrcid(author.getOrcid());
+        authorDTO.setName(author.getName());
+        authorDTO.setBiography(author.getBiography());
+        return authorDTO;
     }
 
     public int addAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws AcademixServiceException {
@@ -145,5 +158,50 @@ public class AuthorServiceImpl implements AuthorService {
             throw new AcademixServiceException("Error during author search: " + e.getMessage(), e);
         }
     }
-    
+
+
+    @Override
+    public AuthorDTO updateAuthor(String id, AuthorDTO authorDTO) throws AcademixServiceException {
+        try {
+            Author author = authorMongoDAO.updateAuthor(id, authorDTO);
+            AuthorDTO updatedAuthorDTO = toAuthorDTO(author);
+            // Update the author in Neo4j
+            authorNeo4jDAO.updateAuthor(id, updatedAuthorDTO);
+            
+            paperMongoDAO.updateAuthors(id, updatedAuthorDTO);
+
+            return updatedAuthorDTO;
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error updating author: " + e.getMessage(), e);
+        }
+    }
+
+
+    @Override
+    public void deleteAuthor(String id) throws AcademixServiceException {
+        try {
+            // Delete the author from MongoDB
+            authorMongoDAO.deleteAuthor(id);
+            // Delete the author from Neo4j
+            authorNeo4jDAO.deleteAuthor(id);
+            // Delete the author's papers from MongoDB
+            paperMongoDAO.removeAuthors(id);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error deleting author: " + e.getMessage(), e);
+        }
+    }
+
+
+    @Override
+    public List<EmbeddedInstitutionDTO> getAuthorAffiliations(String id) throws AcademixServiceException {
+        try {
+            List<EmbeddedInstitutionDTO> institutions = authorNeo4jDAO.getAuthorAffiliations(id);
+            if (institutions.isEmpty()) {
+                throw new AcademixServiceException("No affiliations found for author with id: " + id);
+            }
+            return institutions;
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error retrieving author affiliations: " + e.getMessage(), e);
+        }
+    }
 }

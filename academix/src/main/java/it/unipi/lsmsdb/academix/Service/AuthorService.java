@@ -1,6 +1,9 @@
 package it.unipi.lsmsdb.academix.Service;
 
+import java.util.List;
+
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
+import it.unipi.lsmsdb.academix.DTO.EmbeddedInstitutionDTO;
 import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
 
 public interface AuthorService {
@@ -9,4 +12,7 @@ public interface AuthorService {
     int addAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws AcademixServiceException;
     public org.bson.Document authorWitIndexes(String id, Integer years) throws AcademixServiceException;
     public org.bson.Document searchAuthor(String query) throws AcademixServiceException;
+    AuthorDTO updateAuthor(String id, AuthorDTO authorDTO) throws AcademixServiceException;
+    void deleteAuthor(String id) throws AcademixServiceException;
+    List<EmbeddedInstitutionDTO> getAuthorAffiliations(String id) throws AcademixServiceException;
 }

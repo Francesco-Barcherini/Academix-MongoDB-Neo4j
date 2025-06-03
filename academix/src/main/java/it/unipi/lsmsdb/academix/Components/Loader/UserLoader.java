@@ -15,9 +15,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
-import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.DTO.UserDTO;
-import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedInstitution;
 import it.unipi.lsmsdb.academix.Service.UserService;
 import lombok.AllArgsConstructor;
 

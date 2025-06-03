@@ -1,20 +1,16 @@
 package it.unipi.lsmsdb.academix.DAO.MongoDB;
 
-import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
-import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Repository;
 
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
 import it.unipi.lsmsdb.academix.DTO.UserDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.User;
-import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedPaper;
-import it.unipi.lsmsdb.academix.Model.MongoDB.Paper;
 import it.unipi.lsmsdb.academix.Repository.MongoDB.UserMongoRepository;
 import lombok.AllArgsConstructor;
 
@@ -25,9 +21,6 @@ public class UserMongoDAO {
     @Autowired
     private final UserMongoRepository repo;
     private final MongoTemplate mongoTemplate;
-
-    @Autowired
-    private final PaperMongoDAO paperMongoDAO;
 
     public User addUser(User user) throws DAOException {
         try {
@@ -58,6 +51,35 @@ public class UserMongoDAO {
             return Optional.ofNullable(mongoTemplate.findOne(query, User.class));
         } catch (Exception e) {
             throw new DAOException("Error retrieving MongoDB user: " + e.getMessage(), e);
+        }
+    }
+
+    public User updateUser(String id, UserDTO userDTO) throws DAOException {
+        
+        try {
+            User user = repo.findById(id)
+                .orElseThrow(() -> new DAOException("User not found"));
+            // private String username;
+            // private String passwordHash;
+            // private String email;
+            // private Settings settings;
+            user.setUsername(userDTO.getUsername());
+            user.setPasswordHash(userDTO.getPasswordHash());
+            user.setEmail(userDTO.getEmail());
+            user.setSettings(userDTO.getSettings());
+
+            return repo.save(user);
+        } catch (Exception e) {
+            throw new DAOException("Error updating MongoDB user: " + e.getMessage(), e);
+        }
+    }
+
+    public void deleteUser(String id) throws DAOException {
+        try {
+            repo.deleteById(id);
+
+        } catch (Exception e) {
+            throw new DAOException("Error deleting MongoDB user: " + e.getMessage(), e);
         }
     }
 

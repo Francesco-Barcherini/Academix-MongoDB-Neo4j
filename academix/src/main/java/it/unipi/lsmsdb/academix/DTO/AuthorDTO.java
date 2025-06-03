@@ -2,8 +2,6 @@ package it.unipi.lsmsdb.academix.DTO;
 
 import java.util.List;
 
-import org.springframework.data.annotation.Id;
-
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedInstitution;

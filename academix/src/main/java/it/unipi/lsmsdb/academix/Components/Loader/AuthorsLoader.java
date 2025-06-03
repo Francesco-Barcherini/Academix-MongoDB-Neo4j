@@ -1,9 +1,7 @@
 package it.unipi.lsmsdb.academix.Components.Loader;
 
 import java.io.InputStream;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;

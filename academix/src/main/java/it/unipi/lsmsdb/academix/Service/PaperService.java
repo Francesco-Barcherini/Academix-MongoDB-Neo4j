@@ -13,4 +13,7 @@ public interface PaperService {
     public org.bson.Document rankInstitutions(String topic, Integer years) throws AcademixServiceException;
     public org.bson.Document rankTopics(Integer years) throws AcademixServiceException;
     public org.bson.Document searchPaper(String query, String topic, String startDate, String endDate) throws AcademixServiceException;
+    PaperDTO getPaperById(String id) throws AcademixServiceException;
+    PaperDTO updatePaper(String id, PaperDTO paperDTO) throws AcademixServiceException;
+    void deletePaper(String id) throws AcademixServiceException;
 }

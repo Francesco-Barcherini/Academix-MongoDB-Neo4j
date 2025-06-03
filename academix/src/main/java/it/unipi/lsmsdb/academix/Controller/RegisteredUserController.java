@@ -6,8 +6,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,7 +19,7 @@ import it.unipi.lsmsdb.academix.Config.Security.CustomUserDetails;
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.DTO.ResponseWrapper;
-import it.unipi.lsmsdb.academix.Model.MongoDB.Author;
+import it.unipi.lsmsdb.academix.DTO.UserDTO;
 import it.unipi.lsmsdb.academix.Service.AuthorService;
 import it.unipi.lsmsdb.academix.Service.PaperService;
 import it.unipi.lsmsdb.academix.Service.UserService;
@@ -58,7 +61,7 @@ public class RegisteredUserController {
         }
     }
 
-    // Add new Paper :CITES Paper
+    // Add new ull("papers", new Query(Criteria.where("_id").is(id)));Paper :CITES Paper
     @PostMapping("/papers/{paperId}/cites/{citedPaperId}")
     public ResponseEntity<ResponseWrapper<Integer>> addPaperCites(@PathVariable String paperId,
             @PathVariable String citedPaperId) {
@@ -138,6 +141,95 @@ public class RegisteredUserController {
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error adding user-author relationship: " + e.getMessage(), null));
+        }
+    }
+
+    ///////////////////////////
+    /// //  CRUD OPERATIONS  //
+    ///////////////////////////
+    
+    // READ User
+    @GetMapping("/{id}")
+    public ResponseEntity<ResponseWrapper<UserDTO>> getUserById(
+        @PathVariable String id) {
+        try {
+            UserDTO user = userService.getUserById(id);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("User details:", user));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting user: " + e.getMessage(), null));
+        }
+    }
+
+    // UPDATE User
+    @PutMapping("/{id}")
+    public ResponseEntity<ResponseWrapper<UserDTO>> updateUser(@PathVariable String id, @RequestBody UserDTO userDTO) {
+        try {
+            UserDTO updatedUser = userService.updateUser(id, userDTO);
+            return ResponseEntity.ok(new ResponseWrapper<>("User updated successfully.", updatedUser));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error updating user: " + e.getMessage(), null));
+        }
+    }
+
+    // DELETE User
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ResponseWrapper<Void>> deleteUser(@PathVariable String id) {
+        try {
+            userService.deleteUser(id);
+            return ResponseEntity.ok(new ResponseWrapper<>("User deleted successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error deleting user: " + e.getMessage(), null));
+        }
+    }
+
+    // UPDATE Paper
+    @PutMapping("/papers/{id}")
+    public ResponseEntity<ResponseWrapper<PaperDTO>> updatePaper(@PathVariable String id, @RequestBody PaperDTO paperDTO) {
+        try {
+            PaperDTO updatedPaper = paperService.updatePaper(id, paperDTO);
+            return ResponseEntity.ok(new ResponseWrapper<>("Paper updated successfully.", updatedPaper));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error updating paper: " + e.getMessage(), null));
+        }
+    }
+
+    // DELETE Paper
+    @DeleteMapping("/papers/{id}")
+    public ResponseEntity<ResponseWrapper<Void>> deletePaper(@PathVariable String id) {
+        try {
+            paperService.deletePaper(id);
+            return ResponseEntity.ok(new ResponseWrapper<>("Paper deleted successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error deleting paper: " + e.getMessage(), null));
+        }
+    }
+
+    // UPDATE Author
+    @PutMapping("/authors/{id}")
+    public ResponseEntity<ResponseWrapper<AuthorDTO>> updateAuthor(@PathVariable String id, @RequestBody AuthorDTO authorDTO) {
+        try {
+            AuthorDTO updatedAuthor = authorService.updateAuthor(id, authorDTO);
+            return ResponseEntity.ok(new ResponseWrapper<>("Author updated successfully.", updatedAuthor));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error updating author: " + e.getMessage(), null));
+        }
+    }
+    // DELETE Author
+    @DeleteMapping("/authors/{id}")
+    public ResponseEntity<ResponseWrapper<Void>> deleteAuthor(@PathVariable String id) {
+        try {
+            authorService.deleteAuthor(id);
+            return ResponseEntity.ok(new ResponseWrapper<>("Author deleted successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error deleting author: " + e.getMessage(), null));
         }
     }
 }

@@ -31,9 +31,9 @@ public class VenueMongoDAO {
         }
     }
 
-    public Venue updateVenue(VenueDTO venueDTO) throws DAOException {
+    public Venue updateVenue(String id, VenueDTO venueDTO) throws DAOException {
         // Update the existing Venue object and save it to the database
-        Venue venue = repo.findById(venueDTO.getId())
+        Venue venue = repo.findById(id)
             .orElseThrow(() -> new DAOException("Venue not found"));
         venue.setName(venueDTO.getName());
         venue.setType(venueDTO.getType());

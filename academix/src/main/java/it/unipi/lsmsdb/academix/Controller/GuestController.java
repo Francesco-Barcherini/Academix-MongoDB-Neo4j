@@ -14,14 +14,17 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
+import it.unipi.lsmsdb.academix.DTO.EmbeddedInstitutionDTO;
 import it.unipi.lsmsdb.academix.DTO.InstitutionDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.DTO.ResponseWrapper;
+import it.unipi.lsmsdb.academix.DTO.UserDTO;
 import it.unipi.lsmsdb.academix.DTO.VenueDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Paper;
 import it.unipi.lsmsdb.academix.Service.AuthorService;
 import it.unipi.lsmsdb.academix.Service.InstitutionService;
 import it.unipi.lsmsdb.academix.Service.PaperService;
+import it.unipi.lsmsdb.academix.Service.UserService;
 import it.unipi.lsmsdb.academix.Service.VenueService;
 import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
 import lombok.AllArgsConstructor;
@@ -34,6 +37,7 @@ public class GuestController {
     private final AuthorService authorService;
     private final InstitutionService institutionService;
     private final VenueService venueService;
+    private final UserService userService;
 
     // Rank institutions (opt.: topic filtering, last n years filter)
     @GetMapping("/ranking/institutions")
@@ -148,6 +152,48 @@ public class GuestController {
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error getting venue: " + e.getMessage(), null));
+        }
+    }
+
+    // Add new User
+    @PostMapping("/users")
+    public ResponseEntity<ResponseWrapper<UserDTO>> addUser(@RequestBody UserDTO userDTO) {
+        try {
+            UserDTO addedUser = userService.addUser(userDTO);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(new ResponseWrapper<>("User added successfully.", addedUser));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error adding user: " + e.getMessage(), null));
+        }
+    }
+
+    // GET Paper by id
+    @GetMapping("/paper/{id}")
+    public ResponseEntity<ResponseWrapper<PaperDTO>> getPaperById(
+        @PathVariable String id) {
+        try {
+            PaperDTO paper = paperService.getPaperById(id);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Paper details:", paper));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting paper: " + e.getMessage(), null));
+        }
+    }
+
+    // GET Author's affiliations by author id
+    @GetMapping("/author/affiliations")
+    public ResponseEntity<ResponseWrapper<List<EmbeddedInstitutionDTO>>> getAuthorAffiliations(
+        @RequestParam(name = "authorId", required = true) String authorId
+    ) {
+        try {
+            List<EmbeddedInstitutionDTO> affiliations = authorService.getAuthorAffiliations(authorId);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Author affiliations:", affiliations));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting author affiliations: " + e.getMessage(), null));
         }
     }
 }

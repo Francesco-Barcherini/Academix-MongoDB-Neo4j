@@ -154,4 +154,34 @@ public class PaperNeo4jDAO {
             throw new DAOException("Error retrieving papers authors: " + e.getMessage(), e);
         }
     }
+
+    public void updatePaper(PaperDTO updatedPaperDTO) throws DAOException {
+        String cypherQuery = "MATCH (p:Paper {id: $id}) " +
+                "SET p.doi = $doi, p.title = $title, p.pubDate = $pubDate";
+
+        try {
+            neo4jClient.query(cypherQuery)
+                    .bind(updatedPaperDTO.getId()).to("id")
+                    .bind(updatedPaperDTO.getDoi()).to("doi")
+                    .bind(updatedPaperDTO.getTitle()).to("title")
+                    .bind(updatedPaperDTO.getPubDate()).to("pubDate")
+                    .run();
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error updating paper: " + e.getMessage(), e);
+        }
+    }
+
+    public void deletePaper(String id) throws DAOException {
+        String cypherQuery = "MATCH (p:Paper {id: $id}) DETACH DELETE p";
+
+        try {
+            neo4jClient.query(cypherQuery)
+                    .bind(id).to("id")
+                    .run();
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error deleting paper: " + e.getMessage(), e);
+        }
+    }
 }

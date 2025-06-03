@@ -60,13 +60,13 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // TODO: check if it works
-    @Bean
-    public String getCurrentUserId() {
-        // This method can be used to get the current user's ID from the SecurityContext
+    // // TODO: check if it works
+    // @Bean
+    // public String getCurrentUserId() {
+    //     // This method can be used to get the current user's ID from the SecurityContext
         
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
-        return userDetails.getId();
-    }
+    //     Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+    //     CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+    //     return userDetails.getId();
+    // }
 }
