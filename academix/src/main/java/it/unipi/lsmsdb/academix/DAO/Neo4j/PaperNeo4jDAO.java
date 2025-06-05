@@ -1,5 +1,6 @@
 package it.unipi.lsmsdb.academix.DAO.Neo4j;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -8,7 +9,9 @@ import org.springframework.data.neo4j.core.Neo4jClient;
 import org.springframework.stereotype.Repository;
 
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
+import it.unipi.lsmsdb.academix.DTO.AuthorPreviewDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
+import it.unipi.lsmsdb.academix.DTO.PaperPreviewDTO;
 import it.unipi.lsmsdb.academix.Model.Neo4j.Paper;
 import it.unipi.lsmsdb.academix.Repository.Neo4j.PaperNeo4jRepository;
 import lombok.AllArgsConstructor;
@@ -39,8 +42,8 @@ public class PaperNeo4jDAO {
 
     public int addPaperVenue(String paperId, String venueId) throws DAOException {
         // Create a Cypher query to create the relationship
-        String cypherQuery = "MATCH (p:Paper {id: $paperId}) " +
-        "MATCH (v:Venue {id: $venueId}) " +
+        String cypherQuery = "MATCH (p:Paper {id: $id}) " +
+        "MATCH (v:Venue {id: $id}) " +
         "MERGE (p)<-[:PUBLISHED]-(v)";
         try {
             // Execute the query
@@ -59,8 +62,8 @@ public class PaperNeo4jDAO {
 
     public int addPaperCites(String paperId, String citedPaperId) throws DAOException {
         // Create a Cypher query to create the relationship
-        String cypherQuery = "MATCH (p:Paper {id: $paperId}) " +
-        "MATCH (c:Paper {id: $citedPaperId}) " +
+        String cypherQuery = "MATCH (p:Paper {id: $id}) " +
+        "MATCH (c:Paper {id: $id}) " +
         "MERGE (p)-[:CITES]->(c)";
         try {
             // Execute the query
@@ -79,8 +82,8 @@ public class PaperNeo4jDAO {
 
     public int addPaperAuthor(String paperId, String authorId) throws DAOException {
         // Create a Cypher query to create the relationship
-        String cypherQuery = "MATCH (p:Paper {id: $paperId}) " +
-        "MATCH (a:Author {id: $authorId}) " +
+        String cypherQuery = "MATCH (p:Paper {id: $id}) " +
+        "MATCH (a:Author {id: $id}) " +
         "MERGE (a)-[:WROTE]->(p)";
         try {
             // Execute the query
@@ -97,8 +100,8 @@ public class PaperNeo4jDAO {
         }
     }
 
-    public Long getPaperCitations(String paperId) throws DAOException {
-        String cypherQuery = "MATCH (p:Paper {id: $paperId})<-[r:CITES]-(c:Paper) " +
+    public Long getNumPaperCitations(String paperId) throws DAOException {
+        String cypherQuery = "MATCH (p:Paper {id: $id})<-[r:CITES]-(c:Paper) " +
                 "RETURN COUNT(r) AS numCitations";
 
         try {
@@ -184,4 +187,114 @@ public class PaperNeo4jDAO {
             throw new DAOException("Error deleting paper: " + e.getMessage(), e);
         }
     }
+
+    public void deletePaperVenue(String paperId, String venueId) throws DAOException {
+        String cypherQuery = "MATCH (p:Paper {id: $id})<-[pub:PUBLISHED]-(v:Venue {id: $id}) " +
+                "DELETE pub";
+        try {
+            neo4jClient.query(cypherQuery)
+                    .bind(paperId).to("paperId")
+                    .bind(venueId).to("venueId")
+                    .run();
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error deleting paper-venue relationship: " + e.getMessage(), e);
+        }
+    }
+
+    public List<PaperPreviewDTO> getPaperCitations(String id) throws DAOException {
+        // Return the Union of Cited  and Citing Papers, first cited
+        String cypherQuery = 
+            "MATCH (p:Paper {id: $id})-[:CITES]->(c:Paper) " +
+            "OPTIONAL MATCH (c)<-[:CITES]-(other:Paper) " +
+            "OPTIONAL MATCH (a:Author)-[:WROTE]->(c) " +
+            "WITH c, COUNT(DISTINCT other) AS numCitations, true AS isCited, collect(DISTINCT {id: a.id, name: a.name}) AS authors " +
+            "RETURN c.id AS id, c.title AS title, c.pubDate AS pubDate, numCitations, isCited, authors " +
+
+            "UNION " +
+
+            "MATCH (p:Paper {id: $id})<-[:CITES]-(c:Paper) " +
+            "OPTIONAL MATCH (c)<-[:CITES]-(other:Paper) " +
+            "OPTIONAL MATCH (a:Author)-[:WROTE]->(c) " +
+            "WITH c, COUNT(DISTINCT other) AS numCitations, false AS isCited, collect(DISTINCT {id: a.id, name: a.name}) AS authors " +
+            "RETURN c.id AS id, c.title AS title, c.pubDate AS pubDate, numCitations, isCited, authors";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .bind(id).to("id")
+                    .fetchAs(PaperPreviewDTO.class)
+                    .mappedBy((record, row) -> {
+                        String paperId = row.get("id").asString();
+                        String title = row.get("title").asString();
+                        LocalDate pubDate = row.get("pubDate").asLocalDate();
+                        Long numCitations = row.get("numCitations").asLong();
+                        Boolean isCited = row.get("isCited").asBoolean();
+                        List<AuthorPreviewDTO> authors = row.get("authors").asList(v -> {
+                            if (v == null || v.isNull()) return null;
+                            String authorId = v.get("id").isNull() ? null : v.get("id").asString();
+                            String authorName = v.get("name").isNull() ? null : v.get("name").asString();
+                            return new AuthorPreviewDTO(authorId, authorName);
+                        });
+                        return new PaperPreviewDTO(
+                                paperId, title, pubDate, numCitations, isCited, authors
+                        );
+                    })
+                    .all()
+                    .stream()
+                    .toList();
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error retrieving paper citations: " + e.getMessage(), e);
+        }
+    }
+
+    public void deletePaperCites(String paperId, String citedPaperId) throws DAOException {
+        String cypherQuery = "MATCH (p:Paper {id: $paperId})-[c:CITES]->(cited:Paper {id: $citedPaperId}) " +
+                "DELETE c";
+        try {
+            neo4jClient.query(cypherQuery)
+                    .bind(paperId).to("paperId")
+                    .bind(citedPaperId).to("citedPaperId")
+                    .run();
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error deleting paper-cited relationship: " + e.getMessage(), e);
+        }
+    }
+
+    public List<AuthorPreviewDTO> getPaperAuthors(String id) throws DAOException {
+        String cypherQuery = "MATCH (p:Paper {id: $id})<-[:WROTE]-(a:Author) " +
+                "RETURN a.id AS id, a.name AS name";
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .bind(id).to("id")
+                    .fetchAs(AuthorPreviewDTO.class)
+                    .mappedBy((record, row) -> {
+                        String authorId = row.get("id").asString();
+                        String authorName = row.get("name").asString();
+                        return new AuthorPreviewDTO(authorId, authorName);
+                    })
+                    .all()
+                    .stream()
+                    .toList();
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error retrieving paper authors: " + e.getMessage(), e);
+        }
+    }
+
+    public void deletePaperAuthor(String paperId, String authorId) throws DAOException {
+        String cypherQuery = "MATCH (p:Paper {id: $paperId})<-[:WROTE]-(a:Author {id: $authorId}) " +
+                "DELETE a";
+        try {
+            neo4jClient.query(cypherQuery)
+                    .bind(paperId).to("paperId")
+                    .bind(authorId).to("authorId")
+                    .run();
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error deleting paper-author relationship: " + e.getMessage(), e);
+        }
+    }
+
 }

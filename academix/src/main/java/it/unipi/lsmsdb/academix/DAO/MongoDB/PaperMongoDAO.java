@@ -470,4 +470,17 @@ public class PaperMongoDAO {
             throw new DAOException("Error removing authors: " + e.getMessage(), e);
         }
     }
+
+    public void removeAuthorAffiliation(String authorId, String institutionId) throws DAOException {
+        // Remove the affiliation of the author whose id in the field Paper.authors.affiliations
+        // is equal to the institutionId passed as parameter
+        Query query = new Query(Criteria.where("authors._id").is(authorId)
+            .and("authors.affiliations._id").is(institutionId));
+        Update update = new Update().pull("authors.$.affiliations", new Query(Criteria.where("_id").is(institutionId)));
+        try {
+            mongoTemplate.updateMulti(query, update, Paper.class);
+        } catch (Exception e) {
+            throw new DAOException("Error removing author affiliation: " + e.getMessage(), e);
+        }
+    }
 }

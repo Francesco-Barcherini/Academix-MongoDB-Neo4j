@@ -2,7 +2,6 @@ package it.unipi.lsmsdb.academix.Controller;
 
 import java.util.List;
 
-import org.eclipse.collections.impl.block.function.primitive.IntegerFunctionImpl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,14 +12,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
+import it.unipi.lsmsdb.academix.DTO.AuthorPreviewDTO;
 import it.unipi.lsmsdb.academix.DTO.EmbeddedInstitutionDTO;
 import it.unipi.lsmsdb.academix.DTO.InstitutionDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
+import it.unipi.lsmsdb.academix.DTO.PaperPreviewDTO;
 import it.unipi.lsmsdb.academix.DTO.ResponseWrapper;
 import it.unipi.lsmsdb.academix.DTO.UserDTO;
 import it.unipi.lsmsdb.academix.DTO.VenueDTO;
-import it.unipi.lsmsdb.academix.Model.MongoDB.Paper;
 import it.unipi.lsmsdb.academix.Service.AuthorService;
 import it.unipi.lsmsdb.academix.Service.InstitutionService;
 import it.unipi.lsmsdb.academix.Service.PaperService;
@@ -196,4 +195,33 @@ public class GuestController {
                     .body(new ResponseWrapper<>("Error getting author affiliations: " + e.getMessage(), null));
         }
     }
+
+    // GET cited papers by paper id (List<PaperPreviewDTO>)
+    @GetMapping("/paper/{id}/citations")
+    public ResponseEntity<ResponseWrapper<List<PaperPreviewDTO>>> getPaperCitations(
+        @PathVariable String id) {
+        try {
+            List<PaperPreviewDTO> citations = paperService.getPaperCitations(id);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Cited papers:", citations));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting paper citations: " + e.getMessage(), null));
+        }
+    }
+
+    // GET Authors :WROTE Paper by paper id (List<AuthorPreviewDTO>)
+    @GetMapping("/paper/{id}/authors")
+    public ResponseEntity<ResponseWrapper<List<AuthorPreviewDTO>>> getPaperAuthors(
+        @PathVariable String id) {
+        try {
+            List<AuthorPreviewDTO> authors = paperService.getPaperAuthors(id);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Authors of the paper:", authors));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting paper authors: " + e.getMessage(), null));
+        }
+    }
+
 }

@@ -2,7 +2,9 @@ package it.unipi.lsmsdb.academix.Service;
 
 import java.util.List;
 
+import it.unipi.lsmsdb.academix.DTO.AuthorPreviewDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
+import it.unipi.lsmsdb.academix.DTO.PaperPreviewDTO;
 import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
 
 public interface PaperService {
@@ -16,4 +18,9 @@ public interface PaperService {
     PaperDTO getPaperById(String id) throws AcademixServiceException;
     PaperDTO updatePaper(String id, PaperDTO paperDTO) throws AcademixServiceException;
     void deletePaper(String id) throws AcademixServiceException;
+    void deletePaperVenue(String paperId, String venueId) throws AcademixServiceException;
+    List<PaperPreviewDTO> getPaperCitations(String id) throws AcademixServiceException;
+    void deletePaperCites(String paperId, String citedPaperId) throws AcademixServiceException;
+    List<AuthorPreviewDTO> getPaperAuthors(String id) throws AcademixServiceException;
+    void deletePaperAuthor(String paperId, String authorId) throws AcademixServiceException;
 }

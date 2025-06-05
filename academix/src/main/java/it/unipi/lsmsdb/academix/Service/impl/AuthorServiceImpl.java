@@ -13,7 +13,6 @@ import it.unipi.lsmsdb.academix.DAO.Neo4j.AuthorNeo4jDAO;
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.EmbeddedInstitutionDTO;
-import it.unipi.lsmsdb.academix.DTO.InstitutionDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Author;
 import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedInstitution;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Institution;
@@ -202,6 +201,36 @@ public class AuthorServiceImpl implements AuthorService {
             return institutions;
         } catch (DAOException e) {
             throw new AcademixServiceException("Error retrieving author affiliations: " + e.getMessage(), e);
+        }
+    }
+
+
+    @Override
+    public void updateAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent)
+            throws AcademixServiceException {
+        // move the affiliation from current to past or vice versa
+        // update the :AFFILIATED_TO.isCurrent property in Neo4j
+        try {
+            authorMongoDAO.updateAuthorAffiliation(authorId, institutionId, isCurrent);
+            authorNeo4jDAO.updateAuthorAffiliation(authorId, institutionId, isCurrent);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error updating author affiliation: " + e.getMessage(), e);
+        }
+    }
+
+
+    @Override
+    public void deleteAuthorAffiliation(String authorId, String institutionId) throws AcademixServiceException {
+        try {
+            // Delete the affiliation from MongoDB
+            authorMongoDAO.deleteAuthorAffiliation(authorId, institutionId);
+            // Delete the affiliation from Neo4j
+            authorNeo4jDAO.deleteAuthorAffiliation(authorId, institutionId);
+            // Delete Papers.authors.affiliations
+            paperMongoDAO.removeAuthorAffiliation(authorId, institutionId);
+
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error deleting author affiliation: " + e.getMessage(), e);
         }
     }
 }

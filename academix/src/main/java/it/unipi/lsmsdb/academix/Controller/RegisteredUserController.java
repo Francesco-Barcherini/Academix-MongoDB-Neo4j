@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import it.unipi.lsmsdb.academix.Config.Security.CustomUserDetails;
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
+import it.unipi.lsmsdb.academix.DTO.EmbeddedAuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.DTO.ResponseWrapper;
 import it.unipi.lsmsdb.academix.DTO.UserDTO;
@@ -61,7 +62,7 @@ public class RegisteredUserController {
         }
     }
 
-    // Add new ull("papers", new Query(Criteria.where("_id").is(id)));Paper :CITES Paper
+    // Add new Paper :CITES Paper
     @PostMapping("/papers/{paperId}/cites/{citedPaperId}")
     public ResponseEntity<ResponseWrapper<Integer>> addPaperCites(@PathVariable String paperId,
             @PathVariable String citedPaperId) {
@@ -230,6 +231,135 @@ public class RegisteredUserController {
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error deleting author: " + e.getMessage(), null));
+        }
+    }
+
+    // UPDATE :AFFILIATED_TO.isCurrent
+    @PutMapping("/authors/{authorId}/institutions/{institutionId}")
+    public ResponseEntity<ResponseWrapper<Void>> updateAuthorAffiliation(
+            @PathVariable String authorId, @PathVariable String institutionId,
+            @RequestBody Boolean isCurrent) {
+        try {
+            authorService.updateAuthorAffiliation(authorId, institutionId, isCurrent);
+            return ResponseEntity.ok(new ResponseWrapper<>("Author affiliation updated successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error updating author affiliation: " + e.getMessage(), null));
+        }
+    }
+
+    // DELETE :AFFILIATED_TO
+    @DeleteMapping("/authors/{authorId}/institutions/{institutionId}")
+    public ResponseEntity<ResponseWrapper<Void>> deleteAuthorAffiliation(
+            @PathVariable String authorId, @PathVariable String institutionId) {
+        try {
+            authorService.deleteAuthorAffiliation(authorId, institutionId);
+            return ResponseEntity.ok(new ResponseWrapper<>("Author affiliation deleted successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error deleting author affiliation: " + e.getMessage(), null));
+        }
+    }
+
+    // DELETE :PUBLISHED
+    @DeleteMapping("/papers/{paperId}/venues/{venueId}")
+    public ResponseEntity<ResponseWrapper<Void>> deletePaperVenue(@PathVariable String paperId,
+            @PathVariable String venueId) {
+        try {
+            paperService.deletePaperVenue(paperId, venueId);
+            return ResponseEntity.ok(new ResponseWrapper<>("Paper-Venue relationship deleted successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error deleting paper-venue relationship: " + e.getMessage(), null));
+        }
+    }
+
+    // READ :FOLLOWS
+    @GetMapping("/users/{userId}/authors")
+    public ResponseEntity<ResponseWrapper<List<EmbeddedAuthorDTO>>> getUserFollowedAuthors(@PathVariable String userId) {
+        try {
+            List<EmbeddedAuthorDTO> followedAuthors = userService.getFollowedAuthors(userId);
+            return ResponseEntity.ok(new ResponseWrapper<>("Followed authors retrieved successfully.", followedAuthors));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error retrieving followed authors: " + e.getMessage(), null));
+        }
+    }
+
+    // DELETE :FOLLOWS
+    @DeleteMapping("/users/{userId}/authors/{authorId}")
+    public ResponseEntity<ResponseWrapper<Void>> deleteUserFollow(@PathVariable String userId,
+            @PathVariable String authorId) {
+        try {
+            userService.deleteFollow(userId, authorId);
+            return ResponseEntity.ok(new ResponseWrapper<>("User-Author relationship deleted successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error deleting user-author relationship: " + e.getMessage(), null));
+        }
+    }
+
+    // DELETE :CITES
+    @DeleteMapping("/papers/{paperId}/cites/{citedPaperId}")
+    public ResponseEntity<ResponseWrapper<Void>> deletePaperCites(@PathVariable String paperId,
+            @PathVariable String citedPaperId) {
+        try {
+            paperService.deletePaperCites(paperId, citedPaperId);
+            return ResponseEntity.ok(new ResponseWrapper<>("Paper-Cited relationship deleted successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error deleting paper-cited relationship: " + e.getMessage(), null));
+        }
+    }
+
+    // DELETE :WROTE
+    @DeleteMapping("/papers/{paperId}/authors/{authorId}")
+    public ResponseEntity<ResponseWrapper<Void>> deletePaperAuthor(@PathVariable String paperId,
+            @PathVariable String authorId) {
+        try {
+            paperService.deletePaperAuthor(paperId, authorId);
+            return ResponseEntity.ok(new ResponseWrapper<>("Paper-Author relationship deleted successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error deleting paper-author relationship: " + e.getMessage(), null));
+        }
+    }
+
+    // POST User->AuthorId->Author (field "authorId" in UserMongo
+    @PostMapping("/users/{userId}/linkAuthor/{authorId}")
+    public ResponseEntity<ResponseWrapper<Void>> linkUserToAuthor(@PathVariable String userId,
+            @PathVariable String authorId) {
+        try {
+            userService.linkUserToAuthor(userId, authorId);
+            return ResponseEntity.ok(new ResponseWrapper<>("User linked to author successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error linking user to author: " + e.getMessage(), null));
+        }
+    }
+
+    // UPDATE User->AuthorId->Author (field "authorId" in UserMongo)
+    @PutMapping("/users/{userId}/linkAuthor/{authorId}")
+    public ResponseEntity<ResponseWrapper<Void>> updateUserLinkToAuthor(@PathVariable String userId,
+            @PathVariable String authorId) {
+        try {
+            userService.updateLinkToAuthor(userId, authorId);
+            return ResponseEntity.ok(new ResponseWrapper<>("User link to author updated successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error updating user link to author: " + e.getMessage(), null));
+        }
+    }
+
+    // DELETE User->AuthorId->Author (field "authorId" in UserMongo)
+    @DeleteMapping("/users/{userId}/linkAuthor")
+    public ResponseEntity<ResponseWrapper<Void>> unlinkUserFromAuthor(@PathVariable String userId) {
+        try {
+            userService.unlinkUserFromAuthor(userId);
+            return ResponseEntity.ok(new ResponseWrapper<>("User unlinked from author successfully.", null));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error unlinking user from author: " + e.getMessage(), null));
         }
     }
 }

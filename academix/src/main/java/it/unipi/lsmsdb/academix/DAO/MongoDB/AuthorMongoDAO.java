@@ -31,6 +31,7 @@ import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Author;
+import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedInstitution;
 import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedPaper;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Paper;
 import it.unipi.lsmsdb.academix.Repository.MongoDB.AuthorMongoRepository;
@@ -440,4 +441,79 @@ public class AuthorMongoDAO {
             throw new DAOException("Error deleting author: " + e.getMessage(), e);
         }
     }
+
+    public void updateAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws DAOException {
+        // if isCurrent and institution not in currentAffiliations: set institution in currentAffiliations and unset in PastAffiliations
+        // if !isCurent and institution not in pastAffiliations: set institution in pastAffiliations and unset in PastAffiliations
+        try {
+            Author author = getAuthorById(authorId)
+                    .orElseThrow(() -> new DAOException("Author not found"));
+            // Check if the institution is already in currentAffiliations
+            boolean existsInCurrent = author.getCurrentAffiliations().stream()
+                    .anyMatch(affiliation -> affiliation.getId().equals(institutionId));
+            // Check if the institution is already in pastAffiliations
+            boolean existsInPast = author.getPastAffiliations().stream()
+                    .anyMatch(affiliation -> affiliation.getId().equals(institutionId));
+
+            if (isCurrent) {
+                // if not exists in past exception
+                if (!existsInPast) {
+                    throw new DAOException("Institution not found in past affiliations");
+                }
+
+                // unset from past
+                // and add to current if not already present
+                // get the pastAffiliation entry
+                EmbeddedInstitution pastAffiliation = author.getPastAffiliations().stream()
+                        .filter(affiliation -> affiliation.getId().equals(institutionId))
+                        .findFirst()
+                        .orElseThrow(() -> new DAOException("Institution not found in past affiliations"));
+                // remove from pastAffiliations
+                author.getPastAffiliations().remove(pastAffiliation);
+                // add to currentAffiliations if not already present
+                if (!existsInCurrent) {
+                    author.getCurrentAffiliations().add(pastAffiliation);
+                }
+            } else {
+                // if not exists in current exception
+                if (!existsInCurrent) {
+                    throw new DAOException("Institution not found in current affiliations");
+                }
+
+                // unset from current
+                // and add to past if not already present
+                // get the currentAffiliation entry
+                EmbeddedInstitution currentAffiliation = author.getCurrentAffiliations().stream()
+                        .filter(affiliation -> affiliation.getId().equals(institutionId))
+                        .findFirst()
+                        .orElseThrow(() -> new DAOException("Institution not found in current affiliations"));
+                // remove from currentAffiliations
+                author.getCurrentAffiliations().remove(currentAffiliation);
+                // add to pastAffiliations if not already present
+                if (!existsInPast) {
+                    author.getPastAffiliations().add(currentAffiliation);
+                }
+            }
+            // Save the updated author in MongoDB
+            repo.save(author);
+        } catch (Exception e) {
+            throw new DAOException("Error updating author affiliation: " + e.getMessage(), e);
+        }
+    }
+
+	public void deleteAuthorAffiliation(String authorId, String institutionId) throws DAOException {
+		// remove either from currentAffiliations or pastAffiliations of author with id = authorId
+        Query queryCurrent = new Query(Criteria.where("currentAffiliations._id").is(institutionId).and("_id").is(authorId));
+        Update updateCurrent = new Update().pull("currentAffiliations", new Query(Criteria.where("_id").is(institutionId)));
+        Query queryPast = new Query(Criteria.where("pastAffiliations._id").is(institutionId).and("_id").is(authorId));
+        Update updatePast = new Update().pull("pastAffiliations", new Query(Criteria.where("_id").is(institutionId)));
+        try {
+            // Update the currentAffiliations array
+            mongoTemplate.updateFirst(queryCurrent, updateCurrent, Author.class);
+            // Update the pastAffiliations array
+            mongoTemplate.updateFirst(queryPast, updatePast, Author.class);
+        } catch (Exception e) {
+            throw new DAOException("Error deleting author affiliation: " + e.getMessage(), e);
+        }
+	}
 }

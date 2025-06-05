@@ -5,19 +5,12 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
-import it.unipi.lsmsdb.academix.Config.Security.CustomUserDetails;
 import it.unipi.lsmsdb.academix.Config.Security.CustomUserDetailsService;
 
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -38,8 +31,8 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable()) // ❗ Warning: Disable only for stateless APIs or development
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(new AntPathRequestMatcher("/admin/**")).hasAnyRole("ADMIN")
-                        .requestMatchers(new AntPathRequestMatcher("/api/users/**")).hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/admin/**").hasAnyRole("ADMIN")
+                        .requestMatchers("/api/users/**").hasAnyRole("USER", "ADMIN")
                         .anyRequest().permitAll())
                 .httpBasic(Customizer.withDefaults()); // or .formLogin(Customizer.withDefaults())
 
@@ -60,7 +53,7 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // // TODO: check if it works
+    // // TODO: implement a method to get the currently logged user's ID
     // @Bean
     // public String getCurrentUserId() {
     //     // This method can be used to get the current user's ID from the SecurityContext

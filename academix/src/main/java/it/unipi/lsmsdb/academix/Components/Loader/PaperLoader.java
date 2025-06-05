@@ -87,8 +87,6 @@ public class PaperLoader implements CommandLineRunner {
             }
             System.out.println("Inserted paper: " + N++ + ": " + dto.getTitle());
         }
-    
-    // TODO load paper-authors
     }
 
 }

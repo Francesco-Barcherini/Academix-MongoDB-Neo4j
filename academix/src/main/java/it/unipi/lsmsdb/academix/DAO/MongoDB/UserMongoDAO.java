@@ -83,4 +83,43 @@ public class UserMongoDAO {
         }
     }
 
+    public void linkUserToAuthor(String userId, String authorId) throws DAOException {
+        try {
+            User user = repo.findById(userId)
+                .orElseThrow(() -> new DAOException("User not found"));
+            
+            if (user.getAuthorId() != null) {
+                throw new DAOException("User already linked to an author");
+            }
+
+            user.setAuthorId(authorId);
+            repo.save(user);
+        } catch (Exception e) {
+            throw new DAOException("Error linking user to author: " + e.getMessage(), e);
+        }   
+    }
+
+    public void updateLinkToAuthor(String userId, String authorId) throws DAOException {
+        try {
+            User user = repo.findById(userId)
+                .orElseThrow(() -> new DAOException("User not found"));
+
+            user.setAuthorId(authorId);
+            repo.save(user);
+        } catch (Exception e) {
+            throw new DAOException("Error updating link to author: " + e.getMessage(), e);
+        }
+    }
+
+    public void unlinkUserFromAuthor(String userId) throws DAOException {
+    try {
+            User user = repo.findById(userId)
+                .orElseThrow(() -> new DAOException("User not found"));
+
+            user.setAuthorId(null);
+            repo.save(user);
+        } catch (Exception e) {
+            throw new DAOException("Error unlinking user from author: " + e.getMessage(), e);
+        }
+    }
 }

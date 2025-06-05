@@ -15,4 +15,6 @@ public interface AuthorService {
     AuthorDTO updateAuthor(String id, AuthorDTO authorDTO) throws AcademixServiceException;
     void deleteAuthor(String id) throws AcademixServiceException;
     List<EmbeddedInstitutionDTO> getAuthorAffiliations(String id) throws AcademixServiceException;
+    void updateAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws AcademixServiceException;
+    void deleteAuthorAffiliation(String authorId, String institutionId) throws AcademixServiceException;
 }

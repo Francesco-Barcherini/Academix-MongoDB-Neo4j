@@ -12,7 +12,10 @@ import it.unipi.lsmsdb.academix.DAO.MongoDB.PaperMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.VenueMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.Neo4j.PaperNeo4jDAO;
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
+import it.unipi.lsmsdb.academix.DTO.AuthorPreviewDTO;
+import it.unipi.lsmsdb.academix.DTO.EmbeddedVenueDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
+import it.unipi.lsmsdb.academix.DTO.PaperPreviewDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Author;
 import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedAuthor;
 import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedVenue;
@@ -91,10 +94,10 @@ public class PaperServiceImpl implements PaperService {
         }
     }
 
-    public void setPaperCitations(String paperId) throws AcademixServiceException {
+    public void setPaperNumCitations(String paperId) throws AcademixServiceException {
         try {
             // retrieve the number of citations from Neo4j
-            Long numCitations = paperNeo4jDAO.getPaperCitations(paperId);
+            Long numCitations = paperNeo4jDAO.getNumPaperCitations(paperId);
             if (numCitations == null) {
                 throw new AcademixServiceException("Paper not found in Neo4j");
             }
@@ -122,7 +125,7 @@ public class PaperServiceImpl implements PaperService {
             }
 
             // update numCitations in MongoDB
-            setPaperCitations(citedPaperId);
+            setPaperNumCitations(citedPaperId);
 
             return newRels;
 
@@ -227,6 +230,7 @@ public class PaperServiceImpl implements PaperService {
         paperDTO.setTopics(paper.getTopics());
         paperDTO.setNumCitations(paper.getNumCitations());
         paperDTO.setLink(paper.getLink());
+        paperDTO.setVenue(paper.getVenue() != null ? new EmbeddedVenueDTO(paper.getVenue().getId(), paper.getVenue().getName()) : null);
         return paperDTO;
     }
 
@@ -270,6 +274,100 @@ public class PaperServiceImpl implements PaperService {
             authorMongoDAO.removePapers(id);
         } catch (DAOException e) {
             throw new AcademixServiceException("Error deleting paper: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void deletePaperVenue(String paperId, String venueId) throws AcademixServiceException {
+        try {
+            // Check if the paper exists in MongoDB
+            Paper paper = paperMongoDAO.getPaperById(paperId)
+                    .orElseThrow(() -> new AcademixServiceException("Paper not found"));
+
+            // Remove the EmbeddedVenue from the paper
+            if (paper.getVenue() != null && paper.getVenue().getId().equals(venueId)) {
+                paper.setVenue(null);
+                paperMongoDAO.addPaper(paper); // Update the paper in MongoDB
+            }
+
+            // Remove the relationship in Neo4j
+            paperNeo4jDAO.deletePaperVenue(paperId, venueId);
+
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error deleting venue from paper: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public List<PaperPreviewDTO> getPaperCitations(String id) throws AcademixServiceException {
+    try {
+            // Retrieve the citations from Neo4j
+            List<PaperPreviewDTO> citations = paperNeo4jDAO.getPaperCitations(id);
+            if (citations == null || citations.isEmpty()) {
+                return new ArrayList<>(); // Return an empty list if no citations found
+            }
+            return citations;
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error retrieving paper citations: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void deletePaperCites(String paperId, String citedPaperId) throws AcademixServiceException {
+        // delete the relationship in Neo4j
+        // update Paper.numCitations in MongoDB
+        // update Author.papers.numCitations in MongoDB
+        try {
+            // Delete the relationship in Neo4j
+            paperNeo4jDAO.deletePaperCites(paperId, citedPaperId);
+            // Update the number of citations in MongoDB
+            setPaperNumCitations(citedPaperId);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error deleting cited paper: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public List<AuthorPreviewDTO> getPaperAuthors(String id) throws AcademixServiceException {
+    try {
+            // Retrieve the authors from Neo4j
+            List<AuthorPreviewDTO> authors = paperNeo4jDAO.getPaperAuthors(id);
+            if (authors == null || authors.isEmpty()) {
+                return new ArrayList<>(); // Return an empty list if no authors found
+            }
+            return authors;
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error retrieving paper authors: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public void deletePaperAuthor(String paperId, String authorId) throws AcademixServiceException {
+        // delete the relationship in Neo4j
+        // update Paper.authors in MongoDB (pull)
+        // update Author.papers in MongoDB (pull)
+        try {
+            // Delete the relationship in Neo4j
+            paperNeo4jDAO.deletePaperAuthor(paperId, authorId);
+
+            // Update the paper in MongoDB
+            Paper paper = paperMongoDAO.getPaperById(paperId)
+                    .orElseThrow(() -> new AcademixServiceException("Paper not found"));
+            paper.setAuthors(paper.getAuthors().stream()
+                    .filter(author -> !author.getId().equals(authorId))
+                    .toList());
+            paperMongoDAO.addPaper(paper);
+
+            // Update the author in MongoDB
+            Author author = authorMongoDAO.getAuthorById(authorId)
+                    .orElseThrow(() -> new AcademixServiceException("Author not found"));
+            author.setPapers(author.getPapers().stream()
+                    .filter(p -> !p.getId().equals(paperId))
+                    .toList());
+            authorMongoDAO.addAuthor(author);
+
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error deleting author from paper: " + e.getMessage(), e);
         }
     }
 }

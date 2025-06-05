@@ -1,6 +1,5 @@
 package it.unipi.lsmsdb.academix.DTO;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreType;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
