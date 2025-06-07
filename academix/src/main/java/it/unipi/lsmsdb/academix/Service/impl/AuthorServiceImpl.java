@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.AuthorMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.InstitutionMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.PaperMongoDAO;
+import it.unipi.lsmsdb.academix.DAO.MongoDB.UserMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.Neo4j.AuthorNeo4jDAO;
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
@@ -31,6 +32,8 @@ public class AuthorServiceImpl implements AuthorService {
     private final InstitutionMongoDAO institutionMongoDAO;
     @Autowired
     private final PaperMongoDAO paperMongoDAO;
+    @Autowired
+    private final UserMongoDAO userMongoDAO;
 
     public AuthorDTO addAuthor(AuthorDTO authorDTO) throws AcademixServiceException {
         try {
@@ -185,6 +188,8 @@ public class AuthorServiceImpl implements AuthorService {
             authorNeo4jDAO.deleteAuthor(id);
             // Delete the author's papers from MongoDB
             paperMongoDAO.removeAuthors(id);
+            // Set User.authorId to null in MongoDB
+            userMongoDAO.removeAuthorIdFromUsers(id);
         } catch (DAOException e) {
             throw new AcademixServiceException("Error deleting author: " + e.getMessage(), e);
         }

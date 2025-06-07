@@ -10,4 +10,5 @@ public interface AuthService {
     Boolean isUserLinkedToPaper(String paperId) throws AcademixServiceException;
     Boolean isLoggedUser(String userId) throws AcademixServiceException;
     Boolean isLoggedUserOrAdmin(String userId) throws AcademixServiceException;
+    Boolean isPaperAuthorOrAdmin(String paperId) throws AcademixServiceException;
 }

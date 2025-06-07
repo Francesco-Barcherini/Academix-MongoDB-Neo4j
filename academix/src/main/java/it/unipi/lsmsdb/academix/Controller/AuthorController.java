@@ -34,6 +34,13 @@ public class AuthorController {
     @PostMapping("/papers")
     public ResponseEntity<ResponseWrapper<PaperDTO>> addPaper(@RequestBody PaperDTO paperDTO) {
         try {
+            // To add a Paper you must be Author or ADMIN
+            CustomUserDetails userDetails = authService.getCurrentUserDetails();
+            if (userDetails.getAuthorId() == null && !userDetails.getIsAdmin()) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be an Author or Admin to add a paper.", null));
+            }
+
             PaperDTO addedPaper = paperService.addPaper(paperDTO);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(new ResponseWrapper<>("Paper added successfully.", addedPaper));
@@ -43,11 +50,38 @@ public class AuthorController {
         }
     }
 
+    // Add new Author :WROTE Paper
+    @PostMapping("/papers/{paperId}/authors/{authorId}")
+    public ResponseEntity<ResponseWrapper<Integer>> addPaperAuthor(@PathVariable String paperId,
+            @PathVariable String authorId,
+            @RequestBody List<String> affiliations) {
+        try {
+            // To add a Paper-Author relationship you must be ADMIN
+            // or be the User linked to the Author
+            if (!authService.isLoggedUserOrAdmin(authorId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be an Author or Admin to add a paper-author relationship.", null));
+            }
+
+            int result = paperService.addPaperAuthor(paperId, authorId, affiliations);
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(new ResponseWrapper<>("Paper-Author relationship added successfully.", result));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error adding paper-author relationship: " + e.getMessage(), null));
+        }
+    }
+
     // Add new Venue :PUBLISHED Paper
     @PostMapping("/papers/{paperId}/venues/{venueId}")
     public ResponseEntity<ResponseWrapper<Integer>> addPaperVenue(@PathVariable String paperId,
             @PathVariable String venueId) {
         try {
+            if (!authService.isPaperAuthorOrAdmin(paperId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to add a paper-venue relationship.", null));
+            }
+
             int result = paperService.addPaperVenue(paperId, venueId);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(new ResponseWrapper<>("Paper-Venue relationship added successfully.", result));
@@ -62,6 +96,11 @@ public class AuthorController {
     public ResponseEntity<ResponseWrapper<Integer>> addPaperCites(@PathVariable String paperId,
             @PathVariable String citedPaperId) {
         try {
+            if (!authService.isPaperAuthorOrAdmin(paperId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to add a paper-cited relationship.", null));
+            }
+
             int result = paperService.addPaperCites(paperId, citedPaperId);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(new ResponseWrapper<>("Paper-Cited relationship added successfully.", result));
@@ -71,27 +110,19 @@ public class AuthorController {
         }
     }
 
-    // Add new Author :WROTE Paper
-    @PostMapping("/papers/{paperId}/authors/{authorId}")
-    public ResponseEntity<ResponseWrapper<Integer>> addPaperAuthor(@PathVariable String paperId,
-            @PathVariable String authorId,
-            @RequestBody List<String> affiliations) {
-        try {
-            int result = paperService.addPaperAuthor(paperId, authorId, affiliations);
-            return ResponseEntity.status(HttpStatus.CREATED)
-                    .body(new ResponseWrapper<>("Paper-Author relationship added successfully.", result));
-        } catch (AcademixServiceException e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(new ResponseWrapper<>("Error adding paper-author relationship: " + e.getMessage(), null));
-        }
-    }
-
     // Add new Author :AFFILIATED_TO Institution
     @PostMapping("/authors/{authorId}/institutions/{institutionId}")
     public ResponseEntity<ResponseWrapper<Integer>> addAuthorAffiliation(@PathVariable String authorId,
             @PathVariable String institutionId,
             @RequestBody Boolean isCurrent) {
         try {
+            // To add an Author-Institution relationship you must be ADMIN
+            // or be the User linked to the Author
+            if (!authService.isLoggedUserOrAdmin(authorId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to add an author-institution relationship.", null));
+            }
+
             int result = authorService.addAuthorAffiliation(authorId, institutionId, isCurrent);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(new ResponseWrapper<>("Author-Institution relationship added successfully.", result));
@@ -102,10 +133,14 @@ public class AuthorController {
         }
     }
 
-        // UPDATE Paper
+    // UPDATE Paper
     @PutMapping("/papers/{id}")
     public ResponseEntity<ResponseWrapper<PaperDTO>> updatePaper(@PathVariable String id, @RequestBody PaperDTO paperDTO) {
         try {
+            if (!authService.isPaperAuthorOrAdmin(id)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to update a paper.", null));
+            }
             PaperDTO updatedPaper = paperService.updatePaper(id, paperDTO);
             return ResponseEntity.ok(new ResponseWrapper<>("Paper updated successfully.", updatedPaper));
         } catch (AcademixServiceException e) {
@@ -118,6 +153,10 @@ public class AuthorController {
     @DeleteMapping("/papers/{id}")
     public ResponseEntity<ResponseWrapper<Void>> deletePaper(@PathVariable String id) {
         try {
+            if (!authService.isPaperAuthorOrAdmin(id)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to delete a paper.", null));
+            }
             paperService.deletePaper(id);
             return ResponseEntity.ok(new ResponseWrapper<>("Paper deleted successfully.", null));
         } catch (AcademixServiceException e) {
@@ -130,6 +169,10 @@ public class AuthorController {
     @PutMapping("/authors/{id}")
     public ResponseEntity<ResponseWrapper<AuthorDTO>> updateAuthor(@PathVariable String id, @RequestBody AuthorDTO authorDTO) {
         try {
+            if (!authService.isLoggedUserOrAdmin(id)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to update an author.", null));
+            }
             AuthorDTO updatedAuthor = authorService.updateAuthor(id, authorDTO);
             return ResponseEntity.ok(new ResponseWrapper<>("Author updated successfully.", updatedAuthor));
         } catch (AcademixServiceException e) {
@@ -141,6 +184,10 @@ public class AuthorController {
     @DeleteMapping("/authors/{id}")
     public ResponseEntity<ResponseWrapper<Void>> deleteAuthor(@PathVariable String id) {
         try {
+            if (!authService.isLoggedUserOrAdmin(id)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to delete an author.", null));
+            }
             authorService.deleteAuthor(id);
             return ResponseEntity.ok(new ResponseWrapper<>("Author deleted successfully.", null));
         } catch (AcademixServiceException e) {
@@ -155,6 +202,11 @@ public class AuthorController {
             @PathVariable String authorId, @PathVariable String institutionId,
             @RequestBody Boolean isCurrent) {
         try {
+            if (!authService.isLoggedUserOrAdmin(authorId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to update an author affiliation.", null));
+            }
+
             authorService.updateAuthorAffiliation(authorId, institutionId, isCurrent);
             return ResponseEntity.ok(new ResponseWrapper<>("Author affiliation updated successfully.", null));
         } catch (AcademixServiceException e) {
@@ -168,6 +220,11 @@ public class AuthorController {
     public ResponseEntity<ResponseWrapper<Void>> deleteAuthorAffiliation(
             @PathVariable String authorId, @PathVariable String institutionId) {
         try {
+            if (!authService.isLoggedUserOrAdmin(authorId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to delete an author affiliation.", null));
+            }
+
             authorService.deleteAuthorAffiliation(authorId, institutionId);
             return ResponseEntity.ok(new ResponseWrapper<>("Author affiliation deleted successfully.", null));
         } catch (AcademixServiceException e) {
@@ -181,6 +238,10 @@ public class AuthorController {
     public ResponseEntity<ResponseWrapper<Void>> deletePaperVenue(@PathVariable String paperId,
             @PathVariable String venueId) {
         try {
+            if (!authService.isPaperAuthorOrAdmin(paperId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to delete a paper-venue relationship.", null));
+            }
             paperService.deletePaperVenue(paperId, venueId);
             return ResponseEntity.ok(new ResponseWrapper<>("Paper-Venue relationship deleted successfully.", null));
         } catch (AcademixServiceException e) {
@@ -189,11 +250,15 @@ public class AuthorController {
         }
     }
 
-        // DELETE :CITES
+    // DELETE :CITES
     @DeleteMapping("/papers/{paperId}/cites/{citedPaperId}")
     public ResponseEntity<ResponseWrapper<Void>> deletePaperCites(@PathVariable String paperId,
             @PathVariable String citedPaperId) {
         try {
+            if (!authService.isPaperAuthorOrAdmin(paperId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to delete a paper-cited relationship.", null));
+            }
             paperService.deletePaperCites(paperId, citedPaperId);
             return ResponseEntity.ok(new ResponseWrapper<>("Paper-Cited relationship deleted successfully.", null));
         } catch (AcademixServiceException e) {
@@ -207,6 +272,14 @@ public class AuthorController {
     public ResponseEntity<ResponseWrapper<Void>> deletePaperAuthor(@PathVariable String paperId,
             @PathVariable String authorId) {
         try {
+            if (!authService.isLoggedUserOrAdmin(authorId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to delete a paper-author relationship.", null));
+            }
+            if (!authService.isPaperAuthorOrAdmin(paperId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You must be the Author or Admin to delete a paper-author relationship.", null));
+            }
             paperService.deletePaperAuthor(paperId, authorId);
             return ResponseEntity.ok(new ResponseWrapper<>("Paper-Author relationship deleted successfully.", null));
         } catch (AcademixServiceException e) {
