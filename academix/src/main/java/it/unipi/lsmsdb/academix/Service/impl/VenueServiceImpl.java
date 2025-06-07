@@ -1,6 +1,11 @@
 package it.unipi.lsmsdb.academix.Service.impl;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.ClientSession;
 
 import it.unipi.lsmsdb.academix.DAO.MongoDB.PaperMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.VenueMongoDAO;
@@ -15,9 +20,11 @@ import lombok.AllArgsConstructor;
 @Service
 @AllArgsConstructor
 public class VenueServiceImpl implements VenueService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(VenueServiceImpl.class);
     private final VenueMongoDAO venueMongoDAO;
     private final VenueNeo4jDAO venueNeo4jDAO;
     private final PaperMongoDAO paperMongoDAO;
+    private final MongoClient mongoClient;
 
     private VenueDTO toVenueDTO(Venue venue) {
         VenueDTO venueDTO = new VenueDTO();
@@ -31,15 +38,28 @@ public class VenueServiceImpl implements VenueService {
 
     @Override
     public VenueDTO addVenue(VenueDTO venueDTO) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
+
             // Save the venue in MongoDB
             Venue venue = venueMongoDAO.addVenue(venueDTO);
             
             VenueDTO venueCreatedDTO = toVenueDTO(venue);
             venueNeo4jDAO.addVenue(venueCreatedDTO);
+            neo4j = true;
+            session.commitTransaction();
+
             return venueCreatedDTO;
         } catch (DAOException e) {
+            // neo4j has saved the venue -> log inconsistency
+            if (neo4j)
+                LOGGER.error("Venue {} was added to Neo4j but not to MongoDB. Please check the data consistency.", venueDTO.getName());
+            session.abortTransaction();
             throw new AcademixServiceException("Error adding venue: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
@@ -56,31 +76,54 @@ public class VenueServiceImpl implements VenueService {
 
     @Override
     public VenueDTO updateVenue(String id, VenueDTO venueDTO) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
+
             // Update the venue in MongoDB
             Venue venue = venueMongoDAO.updateVenue(id, venueDTO);
             VenueDTO venueUpdatedDTO = toVenueDTO(venue);
+            paperMongoDAO.updateVenues(id, venueUpdatedDTO.getName());
             // Update the venue in Neo4j
             venueNeo4jDAO.updateVenue(venueUpdatedDTO);
+            neo4j = true;
+            session.commitTransaction();
 
-            paperMongoDAO.updateVenues(id, venueUpdatedDTO.getName());
             return venueUpdatedDTO;
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Venue {} was updated in Neo4j but not in MongoDB. Please check the data consistency.", venueDTO.getName());
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error updating venue: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
     @Override
     public void deleteVenue(String id) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             // Delete the venue from MongoDB
             venueMongoDAO.deleteVenue(id);
-            // Delete the venue from Neo4j
-            venueNeo4jDAO.deleteVenue(id);
             // Remove the venue from all papers
             paperMongoDAO.removeVenues(id);
+            // Delete the venue from Neo4j
+            venueNeo4jDAO.deleteVenue(id);
+            neo4j = true;
+            session.commitTransaction();
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Venue with ID {} was deleted from Neo4j but not from MongoDB. Please check the data consistency.", id);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error deleting venue: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 }

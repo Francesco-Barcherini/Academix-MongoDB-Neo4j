@@ -1,6 +1,11 @@
 package it.unipi.lsmsdb.academix.Service.impl;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+
+import com.mongodb.client.ClientSession;
+import com.mongodb.client.MongoClient;
 
 import it.unipi.lsmsdb.academix.DAO.MongoDB.AuthorMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.InstitutionMongoDAO;
@@ -16,12 +21,13 @@ import lombok.AllArgsConstructor;
 @Service
 @AllArgsConstructor
 public class InstitutionServiceImpl implements InstitutionService {
-
+    private static final Logger LOGGER = LoggerFactory.getLogger(InstitutionServiceImpl.class);
     private final InstitutionMongoDAO institutionMongoDAO;
     private final InsititutionNeo4jDAO institutionNeo4jDAO;
     
     private final PaperMongoDAO paperMongoDAO;
     private final AuthorMongoDAO authorMongoDAO;
+    private final MongoClient mongoClient;
 
     private InstitutionDTO toInstitutionDTO(Institution institution) {
         InstitutionDTO institutionDTO = new InstitutionDTO();
@@ -33,14 +39,25 @@ public class InstitutionServiceImpl implements InstitutionService {
 
     @Override
     public InstitutionDTO addInstitution(InstitutionDTO institutionDTO) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             Institution institution = institutionMongoDAO.addInstitution(institutionDTO);
             
             InstitutionDTO institutionCreatedDTO = toInstitutionDTO(institution);
             institutionNeo4jDAO.addInstitution(institutionCreatedDTO);
+            neo4j = true;
+            session.commitTransaction();
             return institutionCreatedDTO;
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Institution {} was added to Neo4j but not to MongoDB. Please check the data consistency.", institutionDTO.getName());
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error adding institution: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
@@ -57,10 +74,12 @@ public class InstitutionServiceImpl implements InstitutionService {
 
     @Override
     public InstitutionDTO updateInstitution(String id, InstitutionDTO institutionDTO) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             Institution institution = institutionMongoDAO.updateInstitution(id, institutionDTO);
             InstitutionDTO institutionUpdatedDTO = toInstitutionDTO(institution);
-            institutionNeo4jDAO.updateInstitution(institutionUpdatedDTO);
             
             // Update Papers.authors.affiliations in MongoDB
             paperMongoDAO.updateAuthorsAffiliations(id, institutionDTO.getName());
@@ -68,17 +87,29 @@ public class InstitutionServiceImpl implements InstitutionService {
             // Update Authors.affiliations in MongoDB
             authorMongoDAO.updateAffiliations(id, institutionDTO.getName());
 
+            institutionNeo4jDAO.updateInstitution(institutionUpdatedDTO);
+            neo4j = true;
+            session.commitTransaction();
+
             return institutionUpdatedDTO;
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Institution {} was updated in Neo4j but not in MongoDB. Please check the data consistency.", institutionDTO.getName());
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error updating institution: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
     @Override
     public void deleteInstitution(String id) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             institutionMongoDAO.deleteInstitution(id);
-            institutionNeo4jDAO.deleteInstitution(id);
 
             // Remove institution from Papers.authors.affiliations in MongoDB
             paperMongoDAO.removeAuthorsAffiliations(id);
@@ -87,8 +118,19 @@ public class InstitutionServiceImpl implements InstitutionService {
             authorMongoDAO.removeAffiliations(id);
 
 
+            institutionNeo4jDAO.deleteInstitution(id);
+            neo4j = true;
+            session.commitTransaction();
+
+
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Institution {} was deleted in Neo4j but not in MongoDB. Please check the data consistency.", id);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error deleting institution: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 }

@@ -3,8 +3,13 @@ package it.unipi.lsmsdb.academix.Service.impl;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.mongodb.client.ClientSession;
+import com.mongodb.client.MongoClient;
 
 import it.unipi.lsmsdb.academix.DAO.MongoDB.UserMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.Neo4j.UserNeo4jDAO;
@@ -21,13 +26,19 @@ import lombok.AllArgsConstructor;
 @Service
 @AllArgsConstructor
 public class UserServiceImpl implements UserService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(UserServiceImpl.class);
     @Autowired
     private final UserMongoDAO userMongoDAO;
     @Autowired
     private final UserNeo4jDAO userNeo4jDAO;
+    @Autowired
+    private final MongoClient mongoClient;
 
     public UserDTO addUser(UserDTO userDTO) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             // Save the user in MongoDB
             userDTO.setAuthorId(null); // Ensure authorId is null for new users
             userDTO.setIsAdmin(false); // Default to non-admin
@@ -36,15 +47,22 @@ public class UserServiceImpl implements UserService {
             userDTO.setId(userMongoDAO.addUser(userDTO).getId());
             // Save the user in Neo4j
             userNeo4jDAO.addUser(userDTO);
+            neo4j = true;
+            session.commitTransaction();
 
             return userDTO;
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("User {} was added to Neo4j but not to MongoDB. Please check the data consistency.", userDTO.getUsername());
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error saving author: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
     public int addFollow(String userId, String authorId) throws AcademixServiceException {
-        System.out.println("DEBUG: addFollow called with userId: " + userId + ", authorId: " + authorId);
         try {
             int newRels = userNeo4jDAO.addFollow(userId, authorId);
             return newRels;
@@ -102,25 +120,47 @@ public class UserServiceImpl implements UserService {
     }
 
     public UserDTO updateUser(String id, UserDTO userDTO) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             User user = userMongoDAO.updateUser(id, userDTO);
             UserDTO updatedUserDTO = toUserDTO(user);
             // Update the user in Neo4j
             userNeo4jDAO.updateUser(updatedUserDTO);
+            neo4j = true;
+            session.commitTransaction();
             return updatedUserDTO;
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("User {} was updated in Neo4j but not in MongoDB. Please check the data consistency.", userDTO.getUsername());
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error updating user: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
     
     public void deleteUser(String id) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             // Delete the user from MongoDB
             userMongoDAO.deleteUser(id);
             // Delete the user from Neo4j
             userNeo4jDAO.deleteUser(id);
+            neo4j = true;
+            session.commitTransaction();
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("User with ID {} was deleted in Neo4j but not in MongoDB. Please check the data consistency.", id);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error deleting user: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
