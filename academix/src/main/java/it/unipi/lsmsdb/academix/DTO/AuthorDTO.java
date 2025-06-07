@@ -2,6 +2,7 @@ package it.unipi.lsmsdb.academix.DTO;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import it.unipi.lsmsdb.academix.Model.MongoDB.EmbeddedInstitution;
@@ -13,6 +14,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class AuthorDTO extends BaseDTO {
     @JsonProperty("_id")
     private String id;
