@@ -4133,10 +4133,6 @@
     ],
     "pastAffiliations": [
       {
-        "_id": "60121389",
-        "name": null
-      },
-      {
         "_id": "60007997",
         "name": "Weill Cornell Medicine"
       },
@@ -6332,10 +6328,6 @@
         "name": "Clemson University"
       },
       {
-        "_id": "60118451",
-        "name": null
-      },
-      {
         "_id": "60000745",
         "name": "University of Illinois Urbana-Champaign"
       },
@@ -8139,10 +8131,6 @@
         "name": "UCLA Samueli School of Engineering"
       },
       {
-        "_id": "60021378",
-        "name": null
-      },
-      {
         "_id": "60027550",
         "name": "University of California, Los Angeles"
       }
@@ -9607,10 +9595,6 @@
         "name": "Genetics Institute"
       },
       {
-        "_id": "60117406",
-        "name": null
-      },
-      {
         "_id": "60004354",
         "name": "Iowa State University"
       },
@@ -10154,10 +10138,6 @@
       {
         "_id": "60007363",
         "name": "Northwestern University"
-      },
-      {
-        "_id": "60118453",
-        "name": null
       }
     ],
     "biography": null,
@@ -19430,10 +19410,6 @@
       {
         "_id": "60119091",
         "name": "UAB Department of Neurology"
-      },
-      {
-        "_id": "60119096",
-        "name": null
       }
     ],
     "biography": null,
@@ -23206,10 +23182,6 @@
         "name": "Sorbonne Universit\u00e9"
       },
       {
-        "_id": "60004111",
-        "name": null
-      },
-      {
         "_id": "60000291",
         "name": "Klinikum der Universit\u00e4t M\u00fcnchen"
       },
@@ -23476,10 +23448,6 @@
       {
         "_id": "100374022",
         "name": "HMS"
-      },
-      {
-        "_id": "60121557",
-        "name": null
       },
       {
         "_id": "60012708",
@@ -24387,10 +24355,6 @@
       {
         "_id": "60000587",
         "name": "Sentara Heart Hospital"
-      },
-      {
-        "_id": "60027129",
-        "name": null
       },
       {
         "_id": "60025497",
@@ -30947,10 +30911,6 @@
         "name": "Imperial College London"
       },
       {
-        "_id": "60121668",
-        "name": null
-      },
-      {
         "_id": "60002306",
         "name": "University of Calgary"
       },
@@ -31809,10 +31769,6 @@
       {
         "_id": "123212305",
         "name": "Integrative Microbiology Research Centre"
-      },
-      {
-        "_id": "60095091",
-        "name": null
       },
       {
         "_id": "118696170",
@@ -36683,10 +36639,6 @@
       {
         "_id": "60016060",
         "name": "Universit\u00e4t Augsburg"
-      },
-      {
-        "_id": "132337755",
-        "name": null
       }
     ],
     "pastAffiliations": [
@@ -38173,10 +38125,6 @@
       {
         "_id": "60030612",
         "name": "University of California, San Diego"
-      },
-      {
-        "_id": "60121501",
-        "name": null
       }
     ],
     "biography": null,
@@ -40232,10 +40180,6 @@
       {
         "_id": "60017604",
         "name": "Siberian Branch, Russian Academy of Sciences"
-      },
-      {
-        "_id": "60008009",
-        "name": null
       },
       {
         "_id": "60025310",
@@ -53739,12 +53683,7 @@
     "_id": "14826116800",
     "orcid": "0000-0001-5278-5952",
     "name": "Marie Tosolini",
-    "currentAffiliations": [
-      {
-        "_id": "116239930",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60210174",
@@ -58487,10 +58426,6 @@
       {
         "_id": "60023691",
         "name": "University of California, San Francisco"
-      },
-      {
-        "_id": "60121672",
-        "name": null
       },
       {
         "_id": "60030835",
@@ -63689,10 +63624,6 @@
       {
         "_id": "107656185",
         "name": "Centre O. Lambret"
-      },
-      {
-        "_id": "60009445",
-        "name": null
       },
       {
         "_id": "60021567",
@@ -76254,10 +76185,6 @@
         "name": "Instituto Brasileiro de Geografia e Estatistica"
       },
       {
-        "_id": "117229475",
-        "name": null
-      },
-      {
         "_id": "115217407",
         "name": "Secret. de Vigil.Saude"
       },
@@ -88283,10 +88210,6 @@
       {
         "_id": "60030569",
         "name": "Max Planck Institute for Intelligent Systems"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       }
     ],
     "biography": null,
@@ -88795,10 +88718,6 @@
       {
         "_id": "60011761",
         "name": "BBN Technologies"
-      },
-      {
-        "_id": "60004111",
-        "name": null
       },
       {
         "_id": "60001602",
@@ -99548,10 +99467,6 @@
         "name": "University of Kentucky College of Medicine"
       },
       {
-        "_id": "60020445",
-        "name": null
-      },
-      {
         "_id": "60026901",
         "name": "University of Colorado Hospital Denver"
       }
@@ -106091,10 +106006,6 @@
       {
         "_id": "60030612",
         "name": "University of California, San Diego"
-      },
-      {
-        "_id": "60121501",
-        "name": null
       }
     ],
     "biography": null,
@@ -121169,10 +121080,6 @@
         "name": "Biomedical Statistics"
       },
       {
-        "_id": "101140933",
-        "name": null
-      },
-      {
         "_id": "117738573",
         "name": "Sandoz Belgium"
       },
@@ -121267,10 +121174,6 @@
       {
         "_id": "60071784",
         "name": "Royal Hospital"
-      },
-      {
-        "_id": "60094055",
-        "name": null
       },
       {
         "_id": "108113015",
@@ -143766,10 +143669,6 @@
         "name": "Alfred P. Sloan Foundation"
       },
       {
-        "_id": "60021378",
-        "name": null
-      },
-      {
         "_id": "60117872",
         "name": "The James Franck Institute"
       }
@@ -144195,10 +144094,6 @@
       {
         "_id": "60030398",
         "name": "Temple University"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60003269",
@@ -146005,10 +145900,6 @@
         "name": "CITST"
       },
       {
-        "_id": "120865260",
-        "name": null
-      },
-      {
         "_id": "130033727",
         "name": "Centrul IT Pentru Stiinta Si Tehnologie SRL (CITST)"
       },
@@ -146395,10 +146286,6 @@
       {
         "_id": "60077571",
         "name": "GCA Corporation"
-      },
-      {
-        "_id": "60029738",
-        "name": null
       },
       {
         "_id": "100393345",
@@ -149454,12 +149341,7 @@
         "name": "Centro Nacional de Investigaciones Agropecuarias"
       }
     ],
-    "pastAffiliations": [
-      {
-        "_id": "60069128",
-        "name": null
-      }
-    ],
+    "pastAffiliations": [],
     "biography": null,
     "papers": [
       {
@@ -153480,10 +153362,6 @@
       {
         "_id": "60008088",
         "name": "Universidade de S\u00e3o Paulo"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "101506002",
@@ -158808,10 +158686,6 @@
       {
         "_id": "113913926",
         "name": "FoldLESs S.r.l."
-      },
-      {
-        "_id": "60019615",
-        "name": null
       },
       {
         "_id": "60008476",
@@ -165793,10 +165667,6 @@
         "name": "University of Pittsburgh School of Medicine"
       },
       {
-        "_id": "60024178",
-        "name": null
-      },
-      {
         "_id": "115126329",
         "name": "Center for Pharmacogenetics and Department of Pharmaceutical Sciences"
       },
@@ -168655,10 +168525,6 @@
       {
         "_id": "60016733",
         "name": "Oregon Health & Science University"
-      },
-      {
-        "_id": "132333025",
-        "name": null
       },
       {
         "_id": "109007926",
@@ -172791,10 +172657,6 @@
       {
         "_id": "60013959",
         "name": "University of Florida"
-      },
-      {
-        "_id": "60006263",
-        "name": null
       },
       {
         "_id": "60002339",
@@ -185884,10 +185746,6 @@
         "name": "Architecture et R\u00e9activit\u00e9 de L'ARN"
       },
       {
-        "_id": "117247156",
-        "name": null
-      },
-      {
         "_id": "60027245",
         "name": "Universit\u00e9 Toulouse III - Paul Sabatier"
       },
@@ -187342,10 +187200,6 @@
       {
         "_id": "60000940",
         "name": "Warneford Hospital"
-      },
-      {
-        "_id": "115264375",
-        "name": null
       },
       {
         "_id": "60021947",
@@ -190256,10 +190110,6 @@
       {
         "_id": "60022756",
         "name": "Washington University School of Medicine in St. Louis"
-      },
-      {
-        "_id": "112924726",
-        "name": null
       },
       {
         "_id": "60018614",
@@ -202661,10 +202511,6 @@
         "name": "Abt. fur Klinische Hamostaseologie und Transfusionsmedizin"
       },
       {
-        "_id": "60120200",
-        "name": null
-      },
-      {
         "_id": "101923267",
         "name": "Klinische Hamostaseologie und Transfusionmedizin"
       },
@@ -205288,10 +205134,6 @@
       {
         "_id": "60117987",
         "name": "Delft University of Technology"
-      },
-      {
-        "_id": "60117986",
-        "name": null
       },
       {
         "_id": "60007823",
@@ -217919,10 +217761,6 @@
     ],
     "pastAffiliations": [
       {
-        "_id": "121612274",
-        "name": null
-      },
-      {
         "_id": "101370050",
         "name": "Research and Development"
       },
@@ -224184,10 +224022,6 @@
         "name": "N.S.W. Institute of Technology"
       },
       {
-        "_id": "60000096",
-        "name": null
-      },
-      {
         "_id": "106400526",
         "name": "Faculty of Medicine"
       },
@@ -228027,12 +227861,7 @@
     "_id": "25638161700",
     "orcid": null,
     "name": "Robert D. Clark",
-    "currentAffiliations": [
-      {
-        "_id": "100498251",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60010875",
@@ -234226,10 +234055,6 @@
       {
         "_id": "60014966",
         "name": "Peking University"
-      },
-      {
-        "_id": "60117911",
-        "name": null
       },
       {
         "_id": "118591767",
@@ -242670,10 +242495,6 @@
         "name": "Washington University School of Medicine in St. Louis"
       },
       {
-        "_id": "60016667",
-        "name": null
-      },
-      {
         "_id": "60273994",
         "name": "Alvin J. Siteman Cancer Center"
       }
@@ -242928,10 +242749,6 @@
       {
         "_id": "60123796",
         "name": "Universit\u00e9 Paris Cit\u00e9"
-      },
-      {
-        "_id": "117260185",
-        "name": null
       },
       {
         "_id": "60024805",
@@ -257351,10 +257168,6 @@
         "name": "Environmental Epidemiology Unit"
       },
       {
-        "_id": "60117771",
-        "name": null
-      },
-      {
         "_id": "60029950",
         "name": "UCL Medical School"
       },
@@ -260523,10 +260336,6 @@
         "name": "Yale Cancer Center"
       },
       {
-        "_id": "60001052",
-        "name": null
-      },
-      {
         "_id": "60029411",
         "name": "Istituto di Ricerche Farmacologiche Mario Negri"
       },
@@ -262913,10 +262722,6 @@
       {
         "_id": "60056249",
         "name": "Lunds Tekniska H\u00f6gskola"
-      },
-      {
-        "_id": "60119746",
-        "name": null
       },
       {
         "_id": "60014077",
@@ -272204,10 +272009,6 @@
       {
         "_id": "60000905",
         "name": "Inserm"
-      },
-      {
-        "_id": "60117764",
-        "name": null
       }
     ],
     "biography": null,
@@ -285803,10 +285604,6 @@
         "name": "Univ. L."
       },
       {
-        "_id": "60008724",
-        "name": null
-      },
-      {
         "_id": "60138417",
         "name": "Hospital of the University of Pennsylvania"
       },
@@ -298434,10 +298231,6 @@
         "name": "International Society of Psychiatric Genetics"
       },
       {
-        "_id": "60020555",
-        "name": null
-      },
-      {
         "_id": "60029278",
         "name": "The University of Chicago"
       },
@@ -305962,10 +305755,6 @@
       {
         "_id": "60025209",
         "name": "Northrop Grumman corporation"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "106117661",
@@ -322378,10 +322167,6 @@
         "name": "University of M\u00fcnster"
       },
       {
-        "_id": "60118812",
-        "name": null
-      },
-      {
         "_id": "60005465",
         "name": "University of Electronic Science and Technology of China"
       },
@@ -327773,10 +327558,6 @@
       }
     ],
     "pastAffiliations": [
-      {
-        "_id": "60019499",
-        "name": null
-      },
       {
         "_id": "60092441",
         "name": "The First Hospital of Xian Jiaotong University"
@@ -344801,10 +344582,6 @@
         "name": "Clinical Pharmacology Branch"
       },
       {
-        "_id": "60121686",
-        "name": null
-      },
-      {
         "_id": "60000209",
         "name": "UConn Health"
       },
@@ -345835,10 +345612,6 @@
       {
         "_id": "60025272",
         "name": "The University of Tokyo"
-      },
-      {
-        "_id": "117522052",
-        "name": null
       },
       {
         "_id": "60037683",
@@ -351841,10 +351614,6 @@
         "name": "Institute of Genetics and Developmental Biology Chinese Academy of Sciences"
       },
       {
-        "_id": "60119067",
-        "name": null
-      },
-      {
         "_id": "60031970",
         "name": "UCSF School of Medicine"
       },
@@ -354531,10 +354300,6 @@
       {
         "_id": "60023691",
         "name": "University of California, San Francisco"
-      },
-      {
-        "_id": "117259619",
-        "name": null
       },
       {
         "_id": "60010307",
@@ -358577,10 +358342,6 @@
         "name": "Vrije Universiteit Amsterdam"
       },
       {
-        "_id": "60009797",
-        "name": null
-      },
-      {
         "_id": "100847960",
         "name": "Multiple Sclerosis Clinical Research Group"
       },
@@ -361979,10 +361740,6 @@
       {
         "_id": "60030398",
         "name": "Temple University"
-      },
-      {
-        "_id": "60012270",
-        "name": null
       },
       {
         "_id": "60123796",
@@ -374181,10 +373938,6 @@
         "name": "Werfen"
       },
       {
-        "_id": "60004111",
-        "name": null
-      },
-      {
         "_id": "60172647",
         "name": "Birmingham Medical School"
       },
@@ -377841,10 +377594,6 @@
         "name": "Institut Universitaire de France"
       },
       {
-        "_id": "129843058",
-        "name": null
-      },
-      {
         "_id": "129168614",
         "name": "Institut du Cancer Paris CARPEM"
       },
@@ -378949,10 +378698,6 @@
         "name": "Faculty of Life Sciences & Medicine"
       },
       {
-        "_id": "60009797",
-        "name": null
-      },
-      {
         "_id": "60002746",
         "name": "Harvard Medical School"
       },
@@ -379567,10 +379312,6 @@
       {
         "_id": "60021722",
         "name": "Southampton General Hospital"
-      },
-      {
-        "_id": "60025287",
-        "name": null
       },
       {
         "_id": "60012511",
@@ -380351,10 +380092,6 @@
       {
         "_id": "60110684",
         "name": "Research Centre for Medical Genetics"
-      },
-      {
-        "_id": "117161087",
-        "name": null
       },
       {
         "_id": "60069082",
@@ -382838,10 +382575,6 @@
       {
         "_id": "122259950",
         "name": "Gen\u00e8ve)"
-      },
-      {
-        "_id": "122246883",
-        "name": null
       },
       {
         "_id": "60103073",
@@ -389890,10 +389623,6 @@
       {
         "_id": "60023403",
         "name": "Rutgers Robert Wood Johnson Medical School at New Brunswick"
-      },
-      {
-        "_id": "60120389",
-        "name": null
       },
       {
         "_id": "100852389",
@@ -397796,10 +397525,6 @@
         "name": "Gujarat University, Ahmedabad"
       },
       {
-        "_id": "60058192",
-        "name": null
-      },
-      {
         "_id": "60120580",
         "name": "Universit\u00e9 de Maroua"
       },
@@ -399812,10 +399537,6 @@
         "name": "Gifu Pharmaceutical University"
       },
       {
-        "_id": "117260930",
-        "name": null
-      },
-      {
         "_id": "60138435",
         "name": "Tokyo Metropolitan Neurological Hospital"
       },
@@ -400402,10 +400123,6 @@
       {
         "_id": "60033465",
         "name": "Policlinico Monteluce"
-      },
-      {
-        "_id": "123304460",
-        "name": null
       },
       {
         "_id": "60068590",
@@ -402297,10 +402014,6 @@
       {
         "_id": "60011993",
         "name": "Newcastle General Hospital"
-      },
-      {
-        "_id": "60009797",
-        "name": null
       },
       {
         "_id": "60017488",
@@ -404589,10 +404302,6 @@
       {
         "_id": "60028590",
         "name": "Saint Louis University"
-      },
-      {
-        "_id": "60002306",
-        "name": null
       },
       {
         "_id": "60021918",
@@ -409635,10 +409344,6 @@
         "name": "Cardiff University"
       },
       {
-        "_id": "60009797",
-        "name": null
-      },
-      {
         "_id": "100332453",
         "name": "Wessex Regional Genetics Laboratory"
       },
@@ -414431,10 +414136,6 @@
         "name": "Faculty of Life Sciences & Medicine"
       },
       {
-        "_id": "60004111",
-        "name": null
-      },
-      {
         "_id": "113998132",
         "name": "School of Biomedical Engineering and Imaging Sciences"
       },
@@ -416481,10 +416182,6 @@
       {
         "_id": "60032057",
         "name": "Universidad Nacional de La Plata"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60024941",
@@ -419959,10 +419656,6 @@
     ],
     "pastAffiliations": [
       {
-        "_id": "60006577",
-        "name": null
-      },
-      {
         "_id": "60016259",
         "name": "Hackensack University Medical Center"
       },
@@ -422277,10 +421970,6 @@
       {
         "_id": "60021120",
         "name": "Kumamoto University"
-      },
-      {
-        "_id": "113684944",
-        "name": null
       },
       {
         "_id": "60013473",
@@ -427687,10 +427376,6 @@
         "name": "The Medical Research Council Laboratory of Molecular Biology"
       },
       {
-        "_id": "60121501",
-        "name": null
-      },
-      {
         "_id": "60009470",
         "name": "Howard Hughes Medical Institute"
       },
@@ -430845,10 +430530,6 @@
       {
         "_id": "60006221",
         "name": "Brookhaven National Laboratory"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "105180288",
@@ -438614,10 +438295,6 @@
         "name": "The Ohio State University"
       },
       {
-        "_id": "60020565",
-        "name": null
-      },
-      {
         "_id": "60003409",
         "name": "CureSearch for Children's Cancer"
       },
@@ -438816,10 +438493,6 @@
       {
         "_id": "60028784",
         "name": "The Christie NHS Foundation Trust"
-      },
-      {
-        "_id": "60112466",
-        "name": null
       },
       {
         "_id": "115068563",
@@ -441974,10 +441647,6 @@
         "name": "Lomonosov Moscow State University"
       },
       {
-        "_id": "60070857",
-        "name": null
-      },
-      {
         "_id": "60012138",
         "name": "Mendeleev University of Chemical Technology of Russia"
       },
@@ -444964,10 +444633,6 @@
       {
         "_id": "60023695",
         "name": "U.S. Department of Veterans Affairs"
-      },
-      {
-        "_id": "120448516",
-        "name": null
       },
       {
         "_id": "60025488",
@@ -448104,10 +447769,6 @@
       {
         "_id": "60170346",
         "name": "Osaka Medical and Pharmaceutical University"
-      },
-      {
-        "_id": "60017161",
-        "name": null
       },
       {
         "_id": "124362452",
@@ -459800,10 +459461,6 @@
         "name": "The University of British Columbia"
       },
       {
-        "_id": "60021378",
-        "name": null
-      },
-      {
         "_id": "60017563",
         "name": "Weizmann Institute of Science Israel"
       },
@@ -466624,10 +466281,6 @@
         "name": "Chiba Children's Hospital"
       },
       {
-        "_id": "117154715",
-        "name": null
-      },
-      {
         "_id": "60030788",
         "name": "Hiroshima University"
       },
@@ -468010,10 +467663,6 @@
       {
         "_id": "60022880",
         "name": "Fairchild Semiconductor Corporation"
-      },
-      {
-        "_id": "115597294",
-        "name": null
       },
       {
         "_id": "60008417",
@@ -470192,10 +469841,6 @@
         "name": "Neurology"
       },
       {
-        "_id": "60118549",
-        "name": null
-      },
-      {
         "_id": "60005247",
         "name": "David Geffen School of Medicine at UCLA"
       },
@@ -471470,10 +471115,6 @@
       {
         "_id": "121212769",
         "name": "Center of Rehabilitation Outcomes Research"
-      },
-      {
-        "_id": "117226471",
-        "name": null
       },
       {
         "_id": "121263665",
@@ -480333,10 +479974,6 @@
         "name": "Veterans Affairs Salt Lake City Health Care System"
       },
       {
-        "_id": "120448516",
-        "name": null
-      },
-      {
         "_id": "60029230",
         "name": "Heersink School of Medicine"
       },
@@ -484075,10 +483712,6 @@
         "name": "Universiteit Twente"
       },
       {
-        "_id": "60117934",
-        "name": null
-      },
-      {
         "_id": "120629080",
         "name": "Physical Chemistry and Soft Matter"
       },
@@ -486052,10 +485685,6 @@
       {
         "_id": "60028717",
         "name": "Ludwig-Maximilians-Universit\u00e4t M\u00fcnchen"
-      },
-      {
-        "_id": "117508224",
-        "name": null
       },
       {
         "_id": "101632671",
@@ -503605,10 +503234,6 @@
     ],
     "pastAffiliations": [
       {
-        "_id": "60004111",
-        "name": null
-      },
-      {
         "_id": "60177635",
         "name": "Faculty of Life Sciences & Medicine"
       },
@@ -512268,10 +511893,6 @@
         "name": "Sein\u00e4joki"
       },
       {
-        "_id": "132340843",
-        "name": null
-      },
-      {
         "_id": "60004582",
         "name": "King Abdulaziz University"
       },
@@ -515184,10 +514805,6 @@
       {
         "_id": "60024895",
         "name": "BOKU University"
-      },
-      {
-        "_id": "60118453",
-        "name": null
       },
       {
         "_id": "60022946",
@@ -520030,10 +519647,6 @@
         "name": "Department of Computer Science and Engineering"
       },
       {
-        "_id": "60121672",
-        "name": null
-      },
-      {
         "_id": "60001708",
         "name": "Shiley Eye Institute"
       },
@@ -522458,10 +522071,6 @@
         "name": "Section of Pulmonary"
       },
       {
-        "_id": "117453739",
-        "name": null
-      },
-      {
         "_id": "60018701",
         "name": "School of Public Health"
       },
@@ -523470,10 +523079,6 @@
         "name": "Friedrich-Alexander-Universit\u00e4t Erlangen-N\u00fcrnberg"
       },
       {
-        "_id": "60021763",
-        "name": null
-      },
-      {
         "_id": "117857310",
         "name": "Experimental and Clinical Research Center at the Max-Delbrueck-Centrum Berlin and"
       },
@@ -524210,10 +523815,6 @@
         "name": "Royal Perth Hospital"
       },
       {
-        "_id": "60028591",
-        "name": null
-      },
-      {
         "_id": "60017488",
         "name": "Addenbrooke's Hospital"
       },
@@ -524712,10 +524313,6 @@
       {
         "_id": "60004718",
         "name": "Universit\u00e9 de Gen\u00e8ve"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60027023",
@@ -533990,10 +533587,6 @@
         "name": "University of Pennsylvania"
       },
       {
-        "_id": "117702178",
-        "name": null
-      },
-      {
         "_id": "60017374",
         "name": "Instituto de Investigaci\u00f3n M\u00e9dica Mercedes y Mart\u00edn Ferreyra"
       },
@@ -536286,10 +535879,6 @@
         "name": "Research Foundation"
       },
       {
-        "_id": "117435373",
-        "name": null
-      },
-      {
         "_id": "60024746",
         "name": "University of Rochester Medical Center"
       },
@@ -536640,10 +536229,6 @@
       {
         "_id": "60014077",
         "name": "Sk\u00e5nes Universitetssjukhus"
-      },
-      {
-        "_id": "60118587",
-        "name": null
       },
       {
         "_id": "60018674",
@@ -538200,10 +537785,6 @@
       {
         "_id": "60009253",
         "name": "IBM Research - Almaden"
-      },
-      {
-        "_id": "60121438",
-        "name": null
       },
       {
         "_id": "60023407",
@@ -540403,10 +539984,6 @@
       {
         "_id": "115568999",
         "name": "Materials and Molecular Research Division"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "115988728",
@@ -546053,10 +545630,6 @@
         "name": "The University of Sydney"
       },
       {
-        "_id": "60004111",
-        "name": null
-      },
-      {
         "_id": "60024854",
         "name": "Institute of Medical and Veterinary Science Australia"
       },
@@ -550328,10 +549901,6 @@
         "name": "Assistant Department head at the Naval Center for Combat and Operational Stress Control"
       },
       {
-        "_id": "60006037",
-        "name": null
-      },
-      {
         "_id": "60023670",
         "name": "Bureau of Medicine and Surgery"
       },
@@ -554398,10 +553967,6 @@
       {
         "_id": "60011520",
         "name": "King's College London"
-      },
-      {
-        "_id": "60118640",
-        "name": null
       }
     ],
     "biography": null,
@@ -559165,10 +558730,6 @@
         "name": "AOU San Giovanni Battista"
       },
       {
-        "_id": "60121686",
-        "name": null
-      },
-      {
         "_id": "60005091",
         "name": "Azienda Sanitaria Ospedaliera Molinette San Giovanni Battista Di Torino"
       },
@@ -560580,10 +560141,6 @@
       {
         "_id": "60027550",
         "name": "University of California, Los Angeles"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60032083",
@@ -563217,10 +562774,6 @@
       {
         "_id": "60021568",
         "name": "McGovern Medical School"
-      },
-      {
-        "_id": "60000305",
-        "name": null
       }
     ],
     "biography": null,
@@ -574720,12 +574273,7 @@
     "_id": "36662856700",
     "orcid": null,
     "name": "Lien H. Phun",
-    "currentAffiliations": [
-      {
-        "_id": "60271837",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60019647",
@@ -594177,10 +593725,6 @@
         "name": "European Geriatric Medicine Society (EUGMS)"
       },
       {
-        "_id": "132332971",
-        "name": null
-      },
-      {
         "_id": "101430364",
         "name": "Geriatric Unit"
       },
@@ -594902,10 +594446,6 @@
       {
         "_id": "113465592",
         "name": "Singapore-Berkeley Research Initiative for Sustainable Energy"
-      },
-      {
-        "_id": "60118936",
-        "name": null
       },
       {
         "_id": "60110006",
@@ -600066,10 +599606,6 @@
         "name": "Centre for Eye Research Australia"
       },
       {
-        "_id": "60019331",
-        "name": null
-      },
-      {
         "_id": "60083272",
         "name": "Vision Cooperative Research Centre, Australia"
       },
@@ -602850,10 +602386,6 @@
       {
         "_id": "60007898",
         "name": "Amrita Institute of Medical Sciences India"
-      },
-      {
-        "_id": "60121662",
-        "name": null
       },
       {
         "_id": "60029516",
@@ -625882,10 +625414,6 @@
         "name": "National Institute for Science and Technology for Health Technology Assessment"
       },
       {
-        "_id": "117453367",
-        "name": null
-      },
-      {
         "_id": "112932787",
         "name": "Instituto de Avalia\u00e7\u00e3o de Tecnologia em Sa\u00fade"
       },
@@ -627818,12 +627346,7 @@
     "_id": "54382095100",
     "orcid": null,
     "name": "Peter B.R. Nisbet-Jones",
-    "currentAffiliations": [
-      {
-        "_id": "132340707",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "129970449",
@@ -636274,10 +635797,6 @@
       {
         "_id": "60015481",
         "name": "University of Washington"
-      },
-      {
-        "_id": "60068577",
-        "name": null
       },
       {
         "_id": "60017344",
@@ -646787,10 +646306,6 @@
         "name": "R\u00e9duire, R\u00e9utiliser, Valoriser les Ressources des Eaux R\u00e9siduaires"
       },
       {
-        "_id": "60019839",
-        "name": null
-      },
-      {
         "_id": "60112086",
         "name": "Physiopathologie Animale et bioTh\u00e9rapie du Muscle et du Syst\u00e8me Nerveux (PanTher)"
       },
@@ -654212,10 +653727,6 @@
         "name": "Institut f\u00fcr anorganische und analytische Chemie"
       },
       {
-        "_id": "60121685",
-        "name": null
-      },
-      {
         "_id": "60008134",
         "name": "CNRS Centre National de la Recherche Scientifique"
       },
@@ -655558,10 +655069,6 @@
       {
         "_id": "60003700",
         "name": "Scuola di Scienze Mediche e Farmaceutiche, Universit\u00e0 Degli Studi di Genova"
-      },
-      {
-        "_id": "60020086",
-        "name": null
       },
       {
         "_id": "106275589",
@@ -673091,10 +672598,6 @@
         "name": "Juntendo Hospital"
       },
       {
-        "_id": "117522052",
-        "name": null
-      },
-      {
         "_id": "60138467",
         "name": "QST Hospital"
       },
@@ -685594,10 +685097,6 @@
     ],
     "pastAffiliations": [
       {
-        "_id": "115538276",
-        "name": null
-      },
-      {
         "_id": "60006297",
         "name": "University of Pennsylvania"
       },
@@ -686323,10 +685822,6 @@
       {
         "_id": "60005723",
         "name": "Childrens National Health System"
-      },
-      {
-        "_id": "60016667",
-        "name": null
       },
       {
         "_id": "60030835",
@@ -695468,10 +694963,6 @@
         "name": "Laboratoire des Sciences du Climat et de l'Environnement"
       },
       {
-        "_id": "132333282",
-        "name": null
-      },
-      {
         "_id": "60025278",
         "name": "Tsinghua University"
       },
@@ -701264,10 +700755,6 @@
       {
         "_id": "60020416",
         "name": "Hammersmith Hospital"
-      },
-      {
-        "_id": "60120605",
-        "name": null
       },
       {
         "_id": "60032350",
@@ -714266,10 +713753,6 @@
       {
         "_id": "60026851",
         "name": "University of Oxford"
-      },
-      {
-        "_id": "60021955",
-        "name": null
       }
     ],
     "biography": null,
@@ -722394,10 +721877,6 @@
         "name": "National University of Singapore"
       },
       {
-        "_id": "60009797",
-        "name": null
-      },
-      {
         "_id": "106777982",
         "name": "Sakaguchi Laboratory of Developmental Biology"
       },
@@ -726308,10 +725787,6 @@
         "name": "ViroClinics BV"
       },
       {
-        "_id": "117160867",
-        "name": null
-      },
-      {
         "_id": "116142574",
         "name": "RIZ"
       },
@@ -727462,10 +726937,6 @@
       {
         "_id": "60007367",
         "name": "McGill University Health Centre, Allan Memorial Institute"
-      },
-      {
-        "_id": "60121548",
-        "name": null
       },
       {
         "_id": "60011520",
@@ -732578,10 +732049,6 @@
         "name": "Juntendo University School of Medicine"
       },
       {
-        "_id": "117522052",
-        "name": null
-      },
-      {
         "_id": "60106716",
         "name": "Philips Healthcare Nederland"
       },
@@ -732708,10 +732175,6 @@
       {
         "_id": "60000060",
         "name": "Lehigh University"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60031855",
@@ -747470,12 +746933,7 @@
     "_id": "55607180200",
     "orcid": "0000-0002-1428-7976",
     "name": "Paola Fuentes-Claramonte",
-    "currentAffiliations": [
-      {
-        "_id": "113826128",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60104561",
@@ -754061,10 +753519,6 @@
         "name": "Steering Committee"
       },
       {
-        "_id": "115623902",
-        "name": null
-      },
-      {
         "_id": "115161554",
         "name": "Data and Safety Monitoring Board (DSMB)"
       },
@@ -756160,10 +755614,6 @@
       {
         "_id": "106445973",
         "name": "H\u00f4pital pour enfants Necker"
-      },
-      {
-        "_id": "117622315",
-        "name": null
       },
       {
         "_id": "101824111",
@@ -765739,10 +765189,6 @@
         "name": "Stony Brook University"
       },
       {
-        "_id": "60026473",
-        "name": null
-      },
-      {
         "_id": "60014232",
         "name": "VA Medical Center"
       },
@@ -773423,10 +772869,6 @@
         "name": "Neurological Clinic"
       },
       {
-        "_id": "60103459",
-        "name": null
-      },
-      {
         "_id": "60076712",
         "name": "Bundeswehrkrankenhaus Ulm"
       },
@@ -774835,10 +774277,6 @@
       {
         "_id": "60106381",
         "name": "McMaster University, Faculty of Science"
-      },
-      {
-        "_id": "117120404",
-        "name": null
       },
       {
         "_id": "60119360",
@@ -777077,10 +776515,6 @@
         "name": "Toxicology Assessment Division"
       },
       {
-        "_id": "117440102",
-        "name": null
-      },
-      {
         "_id": "115006528",
         "name": "Toxicity Assessment Division"
       },
@@ -777935,12 +777369,7 @@
     "_id": "55725608500",
     "orcid": null,
     "name": "Shin ichiro Sato",
-    "currentAffiliations": [
-      {
-        "_id": "116538341",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60138469",
@@ -785945,10 +785374,6 @@
       {
         "_id": "60104134",
         "name": "Khalifa University of Science and Technology"
-      },
-      {
-        "_id": "60031307",
-        "name": null
       },
       {
         "_id": "60122463",
@@ -807339,10 +806764,6 @@
         "name": "University of Tehran"
       },
       {
-        "_id": "60120280",
-        "name": null
-      },
-      {
         "_id": "60123787",
         "name": "Immunology, Asthma and Allergy Research Institute"
       }
@@ -807728,10 +807149,6 @@
       {
         "_id": "115168144",
         "name": "Brain and Spinal Injury Research Center"
-      },
-      {
-        "_id": "60120280",
-        "name": null
       },
       {
         "_id": "60159706",
@@ -821333,10 +820750,6 @@
       {
         "_id": "60032398",
         "name": "University of Jyv\u00e4skyl\u00e4"
-      },
-      {
-        "_id": "60121685",
-        "name": null
       }
     ],
     "biography": null,
@@ -822831,10 +822244,6 @@
       {
         "_id": "126239880",
         "name": "LLC"
-      },
-      {
-        "_id": "118524946",
-        "name": null
       },
       {
         "_id": "60025038",
@@ -829154,10 +828563,6 @@
       {
         "_id": "60095095",
         "name": "School of Physical and Mathematical Sciences"
-      },
-      {
-        "_id": "60121662",
-        "name": null
       },
       {
         "_id": "60030183",
@@ -849246,10 +848651,6 @@
       {
         "_id": "60024876",
         "name": "Humanitas Research Hospital"
-      },
-      {
-        "_id": "117545187",
-        "name": null
       },
       {
         "_id": "100474517",
@@ -879783,10 +879184,6 @@
         "name": "CNRS Centre National de la Recherche Scientifique"
       },
       {
-        "_id": "60003729",
-        "name": null
-      },
-      {
         "_id": "60083820",
         "name": "L'Institut Agro Montpellier"
       },
@@ -882880,10 +882277,6 @@
       {
         "_id": "60006222",
         "name": "Newcastle University"
-      },
-      {
-        "_id": "60119067",
-        "name": null
       },
       {
         "_id": "60031970",
@@ -905605,10 +904998,6 @@
         "name": "China Medical Board"
       },
       {
-        "_id": "132340604",
-        "name": null
-      },
-      {
         "_id": "60021568",
         "name": "McGovern Medical School"
       },
@@ -906529,10 +905918,6 @@
       {
         "_id": "60015875",
         "name": "University of Aberdeen"
-      },
-      {
-        "_id": "60017488",
-        "name": null
       },
       {
         "_id": "60010337",
@@ -908399,12 +907784,7 @@
         "name": "Ulster University"
       }
     ],
-    "pastAffiliations": [
-      {
-        "_id": "60105517",
-        "name": null
-      }
-    ],
+    "pastAffiliations": [],
     "biography": null,
     "papers": [
       {
@@ -908939,10 +908319,6 @@
       {
         "_id": "60022148",
         "name": "University College London"
-      },
-      {
-        "_id": "60020086",
-        "name": null
       },
       {
         "_id": "60032694",
@@ -909903,10 +909279,6 @@
       {
         "_id": "60004156",
         "name": "Wageningen University & Research"
-      },
-      {
-        "_id": "113054487",
-        "name": null
       },
       {
         "_id": "122996101",
@@ -911146,10 +910518,6 @@
       {
         "_id": "130688752",
         "name": "Knowledge City"
-      },
-      {
-        "_id": "122307121",
-        "name": null
       },
       {
         "_id": "60021843",
@@ -928375,12 +927743,7 @@
     "_id": "56513578300",
     "orcid": null,
     "name": "Arman M.D. Qamar",
-    "currentAffiliations": [
-      {
-        "_id": "132340601",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60103003",
@@ -928649,10 +928012,6 @@
       {
         "_id": "104961164",
         "name": "National Center for Safety Evaluation of Traditional Chinese Medicine"
-      },
-      {
-        "_id": "117393253",
-        "name": null
       }
     ],
     "biography": null,
@@ -941641,10 +941000,6 @@
         "name": "Zhejiang-California International NanoSystems Institute"
       },
       {
-        "_id": "60117836",
-        "name": null
-      },
-      {
         "_id": "101031236",
         "name": "ORFID Corporation"
       },
@@ -944863,10 +944218,6 @@
     ],
     "pastAffiliations": [
       {
-        "_id": "60015615",
-        "name": null
-      },
-      {
         "_id": "60022195",
         "name": "Massachusetts Institute of Technology"
       }
@@ -948078,10 +947429,6 @@
       {
         "_id": "115922410",
         "name": "Departamento de Biolog\u00eda Celular y Fisiolog\u00eda"
-      },
-      {
-        "_id": "117155989",
-        "name": null
       },
       {
         "_id": "60013259",
@@ -963336,10 +962683,6 @@
         "name": "Diabetes Research Centre Tamil Nadu"
       },
       {
-        "_id": "60119377",
-        "name": null
-      },
-      {
         "_id": "60021464",
         "name": "Peninsula Medical School, Universities of Exeter and Plymouth"
       },
@@ -969773,10 +969116,6 @@
         "name": "University Hospital Lewisham"
       },
       {
-        "_id": "60004111",
-        "name": null
-      },
-      {
         "_id": "60000305",
         "name": "Case Western Reserve University"
       },
@@ -970439,10 +969778,6 @@
       {
         "_id": "60014754",
         "name": "UC San Diego School of Medicine"
-      },
-      {
-        "_id": "60121686",
-        "name": null
       },
       {
         "_id": "60024063",
@@ -977251,10 +976586,6 @@
         "name": "The University of Adelaide"
       },
       {
-        "_id": "60118048",
-        "name": null
-      },
-      {
         "_id": "60007541",
         "name": "Pritzker School of Medicine"
       }
@@ -978928,10 +978259,6 @@
         "name": "Boston University Medical Center"
       },
       {
-        "_id": "60119136",
-        "name": null
-      },
-      {
         "_id": "60003526",
         "name": "Boston Medical Center"
       },
@@ -979321,10 +978648,6 @@
       {
         "_id": "131200518",
         "name": "Ruyuan Nanling Haoshanhaoshui Cordyceps Co. Ltd."
-      },
-      {
-        "_id": "126384373",
-        "name": null
       },
       {
         "_id": "126343564",
@@ -995295,10 +994618,6 @@
       {
         "_id": "60024076",
         "name": "Highland General Hospital"
-      },
-      {
-        "_id": "60030612",
-        "name": null
       }
     ],
     "biography": null,
@@ -997887,10 +997206,6 @@
         "name": "National Development Research Institute"
       },
       {
-        "_id": "60020555",
-        "name": null
-      },
-      {
         "_id": "101985502",
         "name": "Betii Israel Medical Center"
       },
@@ -1000440,10 +999755,6 @@
       {
         "_id": "60104289",
         "name": "Universit\u00e9 de Lorraine"
-      },
-      {
-        "_id": "60002553",
-        "name": null
       },
       {
         "_id": "108267097",
@@ -1030399,10 +1029710,6 @@
     ],
     "pastAffiliations": [
       {
-        "_id": "128738034",
-        "name": null
-      },
-      {
         "_id": "128738181",
         "name": "Centre Leonard De Vinci"
       },
@@ -1033308,10 +1032615,6 @@
       {
         "_id": "60012486",
         "name": "Hospital Universitari Vall d'Hebron"
-      },
-      {
-        "_id": "60121672",
-        "name": null
       },
       {
         "_id": "60011805",
@@ -1040108,10 +1039411,6 @@
       {
         "_id": "115922516",
         "name": "Euan MacDonald Centre for Motor Neurone Disease Research"
-      },
-      {
-        "_id": "117253119",
-        "name": null
       },
       {
         "_id": "116667726",
@@ -1059163,10 +1058462,6 @@
         "name": "Centre for the Developing Brain"
       },
       {
-        "_id": "60004111",
-        "name": null
-      },
-      {
         "_id": "60015150",
         "name": "Imperial College London"
       }
@@ -1061747,12 +1061042,7 @@
     "_id": "57192274419",
     "orcid": "0000-0002-3458-8450",
     "name": "Marek Grzelczak",
-    "currentAffiliations": [
-      {
-        "_id": "101271040",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60017954",
@@ -1078556,10 +1077846,6 @@
       {
         "_id": "60019598",
         "name": "Institute of Astronomy"
-      },
-      {
-        "_id": "60118769",
-        "name": null
       }
     ],
     "biography": null,
@@ -1079850,10 +1079136,6 @@
       {
         "_id": "60020599",
         "name": "Universiteit Twente"
-      },
-      {
-        "_id": "117439373",
-        "name": null
       },
       {
         "_id": "60015183",
@@ -1100151,10 +1099433,6 @@
       {
         "_id": "60121260",
         "name": "Departement Chronische Ziekten, Metabolisme en Veroudering"
-      },
-      {
-        "_id": "60031069",
-        "name": null
       }
     ],
     "biography": null,
@@ -1101940,10 +1101218,6 @@
         "name": "Rutgers University\u2013New Brunswick"
       },
       {
-        "_id": "60120110",
-        "name": null
-      },
-      {
         "_id": "60018486",
         "name": "Institute of Automation Chinese Academy of Sciences"
       }
@@ -1103510,10 +1102784,6 @@
         "name": "Leiden Academy of Vitality and Ageing"
       },
       {
-        "_id": "117393302",
-        "name": null
-      },
-      {
         "_id": "112995963",
         "name": "Leyden Academy for Vitality and Aging"
       },
@@ -1104580,10 +1103850,6 @@
       {
         "_id": "60012022",
         "name": "Mansoura University"
-      },
-      {
-        "_id": "60120846",
-        "name": null
       },
       {
         "_id": "122262164",
@@ -1107543,10 +1106809,6 @@
       {
         "_id": "60177635",
         "name": "Faculty of Life Sciences & Medicine"
-      },
-      {
-        "_id": "60004111",
-        "name": null
       },
       {
         "_id": "60204104",
@@ -1119309,10 +1118571,6 @@
         "name": "Medical Research Council"
       },
       {
-        "_id": "60009797",
-        "name": null
-      },
-      {
         "_id": "117460770",
         "name": "Mrc Human Movement and Balance Unit"
       },
@@ -1119711,10 +1118969,6 @@
       {
         "_id": "110180690",
         "name": "Azienda Ospedaliera Universitaria Policlinico Vittorio Emanuele"
-      },
-      {
-        "_id": "117439591",
-        "name": null
       },
       {
         "_id": "60021361",
@@ -1122081,10 +1121335,6 @@
       {
         "_id": "60002746",
         "name": "Harvard Medical School"
-      },
-      {
-        "_id": "60119136",
-        "name": null
       },
       {
         "_id": "60007006",
@@ -1129013,10 +1128263,6 @@
       {
         "_id": "60007161",
         "name": "American Cancer Society"
-      },
-      {
-        "_id": "117465300",
-        "name": null
       },
       {
         "_id": "60028652",
@@ -1182273,12 +1181519,7 @@
     "_id": "57202698032",
     "orcid": null,
     "name": "Takashi Nakajima",
-    "currentAffiliations": [
-      {
-        "_id": "100406195",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60197887",
@@ -1190879,10 +1190120,6 @@
         "name": "National Institute of Mental Health"
       },
       {
-        "_id": "60121115",
-        "name": null
-      },
-      {
         "_id": "60143896",
         "name": "Division of Chemistry and Chemical Engineering"
       }
@@ -1192608,10 +1191845,6 @@
       {
         "_id": "60012317",
         "name": "University of Oregon"
-      },
-      {
-        "_id": "60118794",
-        "name": null
       },
       {
         "_id": "60011264",
@@ -1194879,10 +1194112,6 @@
       {
         "_id": "60285751",
         "name": "Instituto de Medicina Experimental"
-      },
-      {
-        "_id": "117190908",
-        "name": null
       },
       {
         "_id": "60000096",
@@ -1199058,10 +1198287,6 @@
       {
         "_id": "60020650",
         "name": "University of Bristol"
-      },
-      {
-        "_id": "60009797",
-        "name": null
       },
       {
         "_id": "60017238",
@@ -1208853,10 +1208078,6 @@
         "name": "Johns Hopkins Medical Institutions"
       },
       {
-        "_id": "60119136",
-        "name": null
-      },
-      {
         "_id": "60029929",
         "name": "Massachusetts General Hospital"
       }
@@ -1210533,10 +1209754,6 @@
       {
         "_id": "60025038",
         "name": "University of California, Berkeley"
-      },
-      {
-        "_id": "60121343",
-        "name": null
       },
       {
         "_id": "119267739",
@@ -1214419,10 +1213636,6 @@
       {
         "_id": "60032980",
         "name": "Buck Institute for Research on Aging"
-      },
-      {
-        "_id": "117494982",
-        "name": null
       },
       {
         "_id": "60004532",
@@ -1219154,10 +1218367,6 @@
       {
         "_id": "60000905",
         "name": "Inserm"
-      },
-      {
-        "_id": "60068577",
-        "name": null
       },
       {
         "_id": "60016908",
@@ -1226971,10 +1226180,6 @@
         "name": "Universit\u00e0 degli Studi di Siena"
       },
       {
-        "_id": "60121200",
-        "name": null
-      },
-      {
         "_id": "100492032",
         "name": "Laboratory for Neurobiology and Gene Therapy"
       },
@@ -1230196,12 +1229401,7 @@
     "_id": "57204296403",
     "orcid": null,
     "name": "Julien Bogousslavsky",
-    "currentAffiliations": [
-      {
-        "_id": "114944481",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "119674469",
@@ -1231653,10 +1230853,6 @@
       {
         "_id": "60008870",
         "name": "Tel Aviv Sourasky Medical Center"
-      },
-      {
-        "_id": "60006263",
-        "name": null
       }
     ],
     "biography": null,
@@ -1243476,10 +1242672,6 @@
         "name": "3Shape TRIOS A/S"
       },
       {
-        "_id": "121612274",
-        "name": null
-      },
-      {
         "_id": "60013332",
         "name": "Det Sundhedsvidenskabelige Fakultet"
       },
@@ -1253829,10 +1253021,6 @@
         "name": "Soreq Nuclear Research Center"
       },
       {
-        "_id": "60021378",
-        "name": null
-      },
-      {
         "_id": "60029241",
         "name": "University of California, Santa Barbara"
       },
@@ -1254059,10 +1253247,6 @@
       {
         "_id": "60072955",
         "name": "Laboratoire de Neurosciences Cognitives & Imagerie C\u00e9r\u00e9brale"
-      },
-      {
-        "_id": "60021567",
-        "name": null
       },
       {
         "_id": "106710223",
@@ -1259036,10 +1258220,6 @@
       {
         "_id": "60007567",
         "name": "University of Florida College of Medicine"
-      },
-      {
-        "_id": "60006263",
-        "name": null
       },
       {
         "_id": "60104705",
@@ -1283999,10 +1283179,6 @@
         "name": "Institut Rayonnement-Mati\u00e8re de Saclay"
       },
       {
-        "_id": "60007816",
-        "name": null
-      },
-      {
         "_id": "60025778",
         "name": "University of Michigan, Ann Arbor"
       },
@@ -1291074,10 +1290250,6 @@
       {
         "_id": "60005248",
         "name": "Johns Hopkins University"
-      },
-      {
-        "_id": "60028970",
-        "name": null
       },
       {
         "_id": "60017662",
@@ -1300246,10 +1299418,6 @@
       {
         "_id": "60117722",
         "name": "Moscow Healthcare Department"
-      },
-      {
-        "_id": "127624609",
-        "name": null
       },
       {
         "_id": "127970837",
@@ -1318116,10 +1317284,6 @@
         "name": "King's College London"
       },
       {
-        "_id": "60004111",
-        "name": null
-      },
-      {
         "_id": "60109217",
         "name": "King's Health Partners"
       },
@@ -1321198,10 +1320362,6 @@
         "name": "Southeast University"
       },
       {
-        "_id": "132335811",
-        "name": null
-      },
-      {
         "_id": "132304737",
         "name": "Center on Smart and Connected Health Technologies"
       },
@@ -1323710,10 +1322870,6 @@
         "name": "Johns Hopkins University"
       },
       {
-        "_id": "60028492",
-        "name": null
-      },
-      {
         "_id": "60005036",
         "name": "Universit\u00e4tsklinikum Hamburg-Eppendorf"
       },
@@ -1323850,12 +1323006,7 @@
     "_id": "57212853616",
     "orcid": null,
     "name": "C. Maria Kim",
-    "currentAffiliations": [
-      {
-        "_id": "60028084",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60010365",
@@ -1325209,10 +1324360,6 @@
       {
         "_id": "60011993",
         "name": "Newcastle General Hospital"
-      },
-      {
-        "_id": "60018644",
-        "name": null
       },
       {
         "_id": "100313289",
@@ -1328734,10 +1327881,6 @@
       {
         "_id": "60002388",
         "name": "Albert Einstein College of Medicine"
-      },
-      {
-        "_id": "121550383",
-        "name": null
       },
       {
         "_id": "125874376",
@@ -1341694,10 +1340837,6 @@
         "name": "Universidad del Pais Vasco"
       },
       {
-        "_id": "117626903",
-        "name": null
-      },
-      {
         "_id": "106537196",
         "name": "Saint John of God Research and Teaching Foundation"
       },
@@ -1347608,10 +1346747,6 @@
     ],
     "pastAffiliations": [
       {
-        "_id": "130351207",
-        "name": null
-      },
-      {
         "_id": "60014754",
         "name": "UC San Diego School of Medicine"
       },
@@ -1348055,10 +1347190,6 @@
       }
     ],
     "pastAffiliations": [
-      {
-        "_id": "132338126",
-        "name": null
-      },
       {
         "_id": "60021221",
         "name": "University of Botswana"
@@ -1371861,10 +1370992,6 @@
         "name": "School of Electrical and Electronic Engineering"
       },
       {
-        "_id": "60031307",
-        "name": null
-      },
-      {
         "_id": "60030561",
         "name": "A-Star, Data Storage Institute"
       },
@@ -1381377,10 +1380504,6 @@
       {
         "_id": "60117167",
         "name": "Royal Society of Medicine, London"
-      },
-      {
-        "_id": "60004111",
-        "name": null
       },
       {
         "_id": "60175990",
@@ -1414466,10 +1413589,6 @@
         "name": "School of Physical and Mathematical Sciences"
       },
       {
-        "_id": "60118812",
-        "name": null
-      },
-      {
         "_id": "60030637",
         "name": "Max Planck Institute for Polymer Research"
       },
@@ -1435264,10 +1434383,6 @@
         "name": "University of Oxford"
       },
       {
-        "_id": "60004111",
-        "name": null
-      },
-      {
         "_id": "60006222",
         "name": "Newcastle University"
       },
@@ -1454355,12 +1453470,7 @@
         "name": "Universidad de Sevilla"
       }
     ],
-    "pastAffiliations": [
-      {
-        "_id": "106709054",
-        "name": null
-      }
-    ],
+    "pastAffiliations": [],
     "biography": null,
     "papers": [
       {
@@ -1456423,10 +1455533,6 @@
       {
         "_id": "60025709",
         "name": "The University of Sydney"
-      },
-      {
-        "_id": "60005643",
-        "name": null
       },
       {
         "_id": "60011192",
@@ -1468881,10 +1467987,6 @@
     "orcid": null,
     "name": "Mohammed Ahmed Sadeq",
     "currentAffiliations": [
-      {
-        "_id": "132341189",
-        "name": null
-      },
       {
         "_id": "60273009",
         "name": "College of Medicine"
@@ -1514416,10 +1513518,6 @@
       {
         "_id": "60012594",
         "name": "Tianjin University of Traditional Chinese Medicine"
-      },
-      {
-        "_id": "117480200",
-        "name": null
       }
     ],
     "biography": null,
@@ -1517686,10 +1516784,6 @@
       {
         "_id": "60030162",
         "name": "Columbia University"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "100460248",
@@ -1524908,10 +1524002,6 @@
       }
     ],
     "pastAffiliations": [
-      {
-        "_id": "60004111",
-        "name": null
-      },
       {
         "_id": "60271961",
         "name": "Peng Cheng Laboratory"
@@ -1544816,10 +1543906,6 @@
     ],
     "pastAffiliations": [
       {
-        "_id": "115289499",
-        "name": null
-      },
-      {
         "_id": "60019865",
         "name": "National Jalma Institute of Leprosy and other Mycobacterial Diseases India"
       }
@@ -1546165,10 +1545251,6 @@
       {
         "_id": "113137104",
         "name": "Northern Tr\u00f8ndelag Trust"
-      },
-      {
-        "_id": "117321674",
-        "name": null
       },
       {
         "_id": "60108588",
@@ -1554601,10 +1553683,6 @@
         "name": "The Advanced Photon Source"
       },
       {
-        "_id": "60118453",
-        "name": null
-      },
-      {
         "_id": "60151558",
         "name": "College of Computer, Mathematical, & Natural Sciences"
       },
@@ -1555528,10 +1554606,6 @@
       {
         "_id": "60030952",
         "name": "Johns Hopkins Bayview Medical Center"
-      },
-      {
-        "_id": "60006183",
-        "name": null
       },
       {
         "_id": "60280405",
@@ -1561410,12 +1560484,7 @@
     "_id": "6505788456",
     "orcid": "0000-0003-0729-530X",
     "name": "Olga Rounova",
-    "currentAffiliations": [
-      {
-        "_id": "106211960",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60245223",
@@ -1571641,10 +1570710,6 @@
         "name": "SABIC Technology & Innovation"
       },
       {
-        "_id": "60117882",
-        "name": null
-      },
-      {
         "_id": "117232558",
         "name": "SABIC Technology and Innovation STC-Geleen"
       },
@@ -1573004,10 +1572069,6 @@
       {
         "_id": "60001157",
         "name": "Amsterdam UMC - University of Amsterdam"
-      },
-      {
-        "_id": "60000077",
-        "name": null
       },
       {
         "_id": "107573659",
@@ -1576733,10 +1575794,6 @@
       {
         "_id": "112883435",
         "name": "Az. Ospedaliera Villa Sofia-CTO"
-      },
-      {
-        "_id": "60017697",
-        "name": null
       }
     ],
     "biography": null,
@@ -1579259,10 +1578316,6 @@
       {
         "_id": "60027550",
         "name": "University of California, Los Angeles"
-      },
-      {
-        "_id": "60010588",
-        "name": null
       }
     ],
     "biography": null,
@@ -1582219,10 +1581272,6 @@
       {
         "_id": "100410266",
         "name": "Medical Center"
-      },
-      {
-        "_id": "117439316",
-        "name": null
       }
     ],
     "biography": null,
@@ -1582893,10 +1581942,6 @@
         "name": "Profactor GmbH"
       },
       {
-        "_id": "60007823",
-        "name": null
-      },
-      {
         "_id": "60008134",
         "name": "CNRS Centre National de la Recherche Scientifique"
       },
@@ -1583429,10 +1582474,6 @@
       {
         "_id": "60111763",
         "name": "L'Institut de Recherche du Centre Universitaire de Sant\u00e9 McGill"
-      },
-      {
-        "_id": "117465873",
-        "name": null
       },
       {
         "_id": "60013227",
@@ -1589673,10 +1588714,6 @@
       {
         "_id": "60013372",
         "name": "The University of Texas at Austin"
-      },
-      {
-        "_id": "60121685",
-        "name": null
       },
       {
         "_id": "60031229",
@@ -1620692,10 +1619729,6 @@
         "name": "Barts and The London School of Medicine and Dentistry"
       },
       {
-        "_id": "60012662",
-        "name": null
-      },
-      {
         "_id": "60012754",
         "name": "Cancer Research UK"
       },
@@ -1623431,10 +1622464,6 @@
         "name": "Universitair Medisch Centrum Groningen"
       },
       {
-        "_id": "117439316",
-        "name": null
-      },
-      {
         "_id": "105548182",
         "name": "Interventional Molecular Imaging Laboratory"
       },
@@ -1625759,10 +1624788,6 @@
         "name": "Masaryk University"
       },
       {
-        "_id": "60117630",
-        "name": null
-      },
-      {
         "_id": "60030318",
         "name": "Universit\u00e0 degli Studi di Milano"
       },
@@ -1626337,10 +1625362,6 @@
       {
         "_id": "60021918",
         "name": "University of Virginia"
-      },
-      {
-        "_id": "60016147",
-        "name": null
       },
       {
         "_id": "60004700",
@@ -1638149,10 +1637170,6 @@
         "name": "Section Gerontology and Geriatrics"
       },
       {
-        "_id": "117393302",
-        "name": null
-      },
-      {
         "_id": "112673768",
         "name": "Netherlands Consortium for Healthy Aging (NCHA)"
       },
@@ -1647638,10 +1646655,6 @@
         "name": "Cardiac Rehabilitation Program"
       },
       {
-        "_id": "107942114",
-        "name": null
-      },
-      {
         "_id": "60004372",
         "name": "Arizona State University Polytechnic Campus"
       },
@@ -1648484,10 +1647497,6 @@
       {
         "_id": "118209161",
         "name": "Bromatology and Biological Defense Army Laboratory"
-      },
-      {
-        "_id": "117504250",
-        "name": null
       },
       {
         "_id": "60042547",
@@ -1660722,10 +1659731,6 @@
         "name": "University of Pittsburgh School of Medicine"
       },
       {
-        "_id": "60121686",
-        "name": null
-      },
-      {
         "_id": "60032838",
         "name": "Stanford University School of Medicine"
       },
@@ -1667722,10 +1666727,6 @@
         "name": "CHU de Qu\u00e9bec-Universit\u00e9 Laval"
       },
       {
-        "_id": "60004348",
-        "name": null
-      },
-      {
         "_id": "120655079",
         "name": "Faculdade de Farm\u00e1cia"
       },
@@ -1670532,10 +1669533,6 @@
         "name": "King's College London"
       },
       {
-        "_id": "60009797",
-        "name": null
-      },
-      {
         "_id": "60030640",
         "name": "Institut Curie"
       },
@@ -1670786,10 +1669783,6 @@
       {
         "_id": "60102127",
         "name": "Aix Marseille Universit\u00e9"
-      },
-      {
-        "_id": "101996174",
-        "name": null
       },
       {
         "_id": "106446940",
@@ -1673046,10 +1672039,6 @@
       }
     ],
     "pastAffiliations": [
-      {
-        "_id": "60004111",
-        "name": null
-      },
       {
         "_id": "60015150",
         "name": "Imperial College London"
@@ -1698012,10 +1697001,6 @@
         "name": "University of Toronto Faculty of Medicine"
       },
       {
-        "_id": "60027817",
-        "name": null
-      },
-      {
         "_id": "60030319",
         "name": "The Hospital for Sick Children"
       },
@@ -1708745,10 +1707730,6 @@
         "name": "Universidad de Navarra"
       },
       {
-        "_id": "60028144",
-        "name": null
-      },
-      {
         "_id": "100464722",
         "name": "Clinica Universitaria"
       }
@@ -1709739,10 +1708720,6 @@
       {
         "_id": "101917945",
         "name": "O.N. Diagnostics"
-      },
-      {
-        "_id": "118524946",
-        "name": null
       },
       {
         "_id": "60025038",
@@ -1713659,10 +1712636,6 @@
       {
         "_id": "60000291",
         "name": "Klinikum der Universit\u00e4t M\u00fcnchen"
-      },
-      {
-        "_id": "105249348",
-        "name": null
       },
       {
         "_id": "60025641",
@@ -1737729,10 +1736702,6 @@
         "name": "North Dakota State University"
       },
       {
-        "_id": "117225578",
-        "name": null
-      },
-      {
         "_id": "60030318",
         "name": "Universit\u00e0 degli Studi di Milano"
       },
@@ -1752104,10 +1751073,6 @@
         "name": "Massachusetts Institute of Technology"
       },
       {
-        "_id": "117453283",
-        "name": null
-      },
-      {
         "_id": "60030796",
         "name": "Pfizer Global Research and Development"
       },
@@ -1761213,10 +1760178,6 @@
         "name": "Auckland University of Technology"
       },
       {
-        "_id": "115264375",
-        "name": null
-      },
-      {
         "_id": "60001422",
         "name": "Sorbonne Universit\u00e9"
       },
@@ -1762819,10 +1761780,6 @@
       {
         "_id": "60003409",
         "name": "CureSearch for Children's Cancer"
-      },
-      {
-        "_id": "117473543",
-        "name": null
       },
       {
         "_id": "60002717",
@@ -1772127,10 +1771084,6 @@
         "name": "\u00c9cole Normale Sup\u00e9rieure"
       },
       {
-        "_id": "60003729",
-        "name": null
-      },
-      {
         "_id": "60003892",
         "name": "Arizona State University"
       },
@@ -1779990,10 +1778943,6 @@
         "name": "School of Materials Science and Engineering"
       },
       {
-        "_id": "60031307",
-        "name": null
-      },
-      {
         "_id": "60019496",
         "name": "Qingdao University of Science and Technology"
       },
@@ -1782354,10 +1781303,6 @@
         "name": "I.T.S College of Pharmacy"
       },
       {
-        "_id": "117260183",
-        "name": null
-      },
-      {
         "_id": "60004582",
         "name": "King Abdulaziz University"
       }
@@ -1783935,10 +1782880,6 @@
       {
         "_id": "60117987",
         "name": "Delft University of Technology"
-      },
-      {
-        "_id": "60117986",
-        "name": null
       },
       {
         "_id": "60007823",
@@ -1800171,10 +1799112,6 @@
         "name": "Peter Maccallum Cancer Centre"
       },
       {
-        "_id": "60017488",
-        "name": null
-      },
-      {
         "_id": "60022148",
         "name": "University College London"
       },
@@ -1806326,10 +1805263,6 @@
         "name": "Instituci\u00f3 Catalana de Recerca i Estudis Avan\u00e7ats"
       },
       {
-        "_id": "113098140",
-        "name": null
-      },
-      {
         "_id": "60222043",
         "name": "Fundaci\u00f3 Hospital Sant Joan de D\u00e9u de Martorell"
       },
@@ -1811098,10 +1810031,6 @@
         "name": "RIKEN Center for Brain Science"
       },
       {
-        "_id": "60121501",
-        "name": null
-      },
-      {
         "_id": "60030612",
         "name": "University of California, San Diego"
       },
@@ -1814201,10 +1813130,6 @@
         "name": "The Ohio State University"
       },
       {
-        "_id": "60004111",
-        "name": null
-      },
-      {
         "_id": "60030162",
         "name": "Columbia University"
       },
@@ -1816647,10 +1815572,6 @@
       {
         "_id": "122660652",
         "name": "Hospital La Paz"
-      },
-      {
-        "_id": "60026796",
-        "name": null
       }
     ],
     "biography": null,
@@ -1818523,10 +1817444,6 @@
       {
         "_id": "60113732",
         "name": "INFANT Research Centre"
-      },
-      {
-        "_id": "117494957",
-        "name": null
       },
       {
         "_id": "60026553",
@@ -1835189,10 +1834106,6 @@
         "name": "Wageningen University & Research"
       },
       {
-        "_id": "117439441",
-        "name": null
-      },
-      {
         "_id": "60002483",
         "name": "Universiteit van Amsterdam"
       },
@@ -1838607,10 +1837520,6 @@
       {
         "_id": "60014077",
         "name": "Sk\u00e5nes Universitetssjukhus"
-      },
-      {
-        "_id": "60009797",
-        "name": null
       },
       {
         "_id": "60031101",
@@ -1843028,10 +1841937,6 @@
         "name": "Universidade Federal da Para\u00edba"
       },
       {
-        "_id": "60013980",
-        "name": null
-      },
-      {
         "_id": "60008088",
         "name": "Universidade de S\u00e3o Paulo"
       },
@@ -1845643,10 +1844548,6 @@
         "name": "Universit\u00e0 degli Studi di Milano"
       },
       {
-        "_id": "60019615",
-        "name": null
-      },
-      {
         "_id": "60017041",
         "name": "Niels Bohr Institutet"
       },
@@ -1846365,10 +1845266,6 @@
       {
         "_id": "60005286",
         "name": "Rice University"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60013346",
@@ -1851756,10 +1850653,6 @@
       {
         "_id": "60026553",
         "name": "University of Melbourne"
-      },
-      {
-        "_id": "60103296",
-        "name": null
       }
     ],
     "biography": null,
@@ -1853602,10 +1852495,6 @@
         "name": "Tomsk State University of Control Systems and Radioelectronics"
       },
       {
-        "_id": "60008009",
-        "name": null
-      },
-      {
         "_id": "60017604",
         "name": "Siberian Branch, Russian Academy of Sciences"
       },
@@ -1854195,10 +1853084,6 @@
       {
         "_id": "121101808",
         "name": "Universit\u00e9 de Washington (\u00c9tats-Unis)"
-      },
-      {
-        "_id": "124256321",
-        "name": null
       },
       {
         "_id": "60002787",
@@ -1855425,10 +1854310,6 @@
         "name": "Centre for Addiction and Mental Health"
       },
       {
-        "_id": "60118914",
-        "name": null
-      },
-      {
         "_id": "60016849",
         "name": "University of Toronto"
       },
@@ -1856645,10 +1855526,6 @@
         "name": "Division of Urologic Surgery"
       },
       {
-        "_id": "60006263",
-        "name": null
-      },
-      {
         "_id": "60003443",
         "name": "Johns Hopkins Medical Institutions"
       },
@@ -1857245,12 +1856122,7 @@
     "_id": "7003582969",
     "orcid": null,
     "name": "Andries Kalsbeek",
-    "currentAffiliations": [
-      {
-        "_id": "101297925",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60027919",
@@ -1860209,10 +1859081,6 @@
         "name": "School psychology"
       },
       {
-        "_id": "117676809",
-        "name": null
-      },
-      {
         "_id": "60150208",
         "name": "Franklin College of Arts and Sciences"
       },
@@ -1862601,10 +1861469,6 @@
       {
         "_id": "60022386",
         "name": "Framingham Heart Study"
-      },
-      {
-        "_id": "117529040",
-        "name": null
       },
       {
         "_id": "112369711",
@@ -1869449,10 +1868313,6 @@
         "name": "J.J.M.Z."
       },
       {
-        "_id": "117626989",
-        "name": null
-      },
-      {
         "_id": "60070178",
         "name": "Emma Kinderziekenhuis"
       },
@@ -1869791,10 +1868651,6 @@
       {
         "_id": "112960119",
         "name": "Medical Image Analysis Center"
-      },
-      {
-        "_id": "60000655",
-        "name": null
       },
       {
         "_id": "60015935",
@@ -1874385,10 +1873241,6 @@
         "name": "Tartu \u00dclikooli Kliinikum"
       },
       {
-        "_id": "60016774",
-        "name": null
-      },
-      {
         "_id": "60014232",
         "name": "VA Medical Center"
       },
@@ -1876408,10 +1875260,6 @@
       }
     ],
     "pastAffiliations": [
-      {
-        "_id": "106709054",
-        "name": null
-      },
       {
         "_id": "60025797",
         "name": "Universidad de Sevilla, Escuela T\u00e9cnica Superior de Ingenier\u00eda"
@@ -1878490,10 +1877338,6 @@
       {
         "_id": "60122693",
         "name": "Institut des Maladies M\u00e9taboliques et Cardiovasculaires"
-      },
-      {
-        "_id": "60009797",
-        "name": null
       },
       {
         "_id": "60021923",
@@ -1883098,10 +1881942,6 @@
         "name": "TUM Fakult\u00e4t f\u00fcr Medizin"
       },
       {
-        "_id": "132337755",
-        "name": null
-      },
-      {
         "_id": "60028717",
         "name": "Ludwig-Maximilians-Universit\u00e4t M\u00fcnchen"
       },
@@ -1885960,10 +1884800,6 @@
       {
         "_id": "60056209",
         "name": "Institute of Macromolecular Chemistry of the Academy of Sciences of the Czech Republic"
-      },
-      {
-        "_id": "113054487",
-        "name": null
       }
     ],
     "biography": null,
@@ -1893035,10 +1891871,6 @@
       {
         "_id": "60021199",
         "name": "Consiglio Nazionale delle Ricerche"
-      },
-      {
-        "_id": "60107930",
-        "name": null
       },
       {
         "_id": "100321540",
@@ -1903034,10 +1901866,6 @@
     "name": "Agn\u00e8s Chapel",
     "currentAffiliations": [
       {
-        "_id": "60011447",
-        "name": null
-      },
-      {
         "_id": "60104653",
         "name": "Universit\u00e9 Grenoble Alpes"
       },
@@ -1906038,10 +1904866,6 @@
       {
         "_id": "101198043",
         "name": "Info. and Decision-Making Laboratory"
-      },
-      {
-        "_id": "117676809",
-        "name": null
       },
       {
         "_id": "60026827",
@@ -1910106,10 +1908930,6 @@
         "name": "University of Kansas"
       },
       {
-        "_id": "60010588",
-        "name": null
-      },
-      {
         "_id": "60027165",
         "name": "University of Rochester"
       },
@@ -1911100,10 +1909920,6 @@
       {
         "_id": "60007200",
         "name": "Michigan Medicine"
-      },
-      {
-        "_id": "106442889",
-        "name": null
       },
       {
         "_id": "60012786",
@@ -1917491,10 +1916307,6 @@
         "name": "Permanente Medical Group"
       },
       {
-        "_id": "122766161",
-        "name": null
-      },
-      {
         "_id": "107383094",
         "name": "Division of General Internal Medicine"
       },
@@ -1918941,10 +1917753,6 @@
       {
         "_id": "60013243",
         "name": "EMGO Institute for Health and Care Research"
-      },
-      {
-        "_id": "100358697",
-        "name": null
       },
       {
         "_id": "60108010",
@@ -1920925,10 +1919733,6 @@
       {
         "_id": "60020147",
         "name": "Washington DC VA Medical Center"
-      },
-      {
-        "_id": "60020555",
-        "name": null
       }
     ],
     "biography": null,
@@ -1922473,10 +1921277,6 @@
       {
         "_id": "60003269",
         "name": "Princeton University"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       }
     ],
     "biography": null,
@@ -1929874,10 +1928674,6 @@
         "name": "University of North Dakota"
       },
       {
-        "_id": "60121458",
-        "name": null
-      },
-      {
         "_id": "60014439",
         "name": "University of California, Davis"
       },
@@ -1937233,10 +1936029,6 @@
         "name": "Niigata University"
       },
       {
-        "_id": "132335890",
-        "name": null
-      },
-      {
         "_id": "60176069",
         "name": "Niigata University Medical & Dental Hospital"
       },
@@ -1940283,10 +1939075,6 @@
       {
         "_id": "60015615",
         "name": "Stanford Healthcare"
-      },
-      {
-        "_id": "60121501",
-        "name": null
       },
       {
         "_id": "60030612",
@@ -1947021,10 +1945809,6 @@
         "name": "Departments of Medicine"
       },
       {
-        "_id": "60002306",
-        "name": null
-      },
-      {
         "_id": "60002634",
         "name": "University of Oxford Medical Sciences Division"
       },
@@ -1948860,10 +1947644,6 @@
       }
     ],
     "pastAffiliations": [
-      {
-        "_id": "60031513",
-        "name": null
-      },
       {
         "_id": "60003381",
         "name": "Hitachi, Ltd."
@@ -1971073,10 +1969853,6 @@
         "name": "The University of New Mexico"
       },
       {
-        "_id": "60014232",
-        "name": null
-      },
-      {
         "_id": "60023691",
         "name": "University of California, San Francisco"
       },
@@ -1977202,10 +1975978,6 @@
         "name": "a First Department of Ophthalmology"
       },
       {
-        "_id": "117465592",
-        "name": null
-      },
-      {
         "_id": "60013207",
         "name": "Papageorgiou General Hospital"
       },
@@ -1978068,10 +1976840,6 @@
       {
         "_id": "126703840",
         "name": "Medicines for Malaria Venture (MMV) Icc Building Entrance G"
-      },
-      {
-        "_id": "122778440",
-        "name": null
       },
       {
         "_id": "101504358",
@@ -1994368,10 +1993136,6 @@
         "name": "Stt. Univ. of New Jersey"
       },
       {
-        "_id": "123289340",
-        "name": null
-      },
-      {
         "_id": "100586209",
         "name": "Enhanced Performance Technologies, Inc."
       },
@@ -1997986,10 +1996750,6 @@
       {
         "_id": "60110693",
         "name": "Universit\u00e9 C\u00f4te d'Azur"
-      },
-      {
-        "_id": "60019598",
-        "name": null
       },
       {
         "_id": "60003261",
@@ -2003074,10 +2001834,6 @@
       {
         "_id": "60080175",
         "name": "University of Bergen, Faculty of Dentistry"
-      },
-      {
-        "_id": "60033150",
-        "name": null
       },
       {
         "_id": "60000794",
@@ -2009242,10 +2007998,6 @@
         "name": "Universit\u00e0 degli Studi di Milano"
       },
       {
-        "_id": "60031069",
-        "name": null
-      },
-      {
         "_id": "60029533",
         "name": "College of Medicine"
       },
@@ -2012253,10 +2011005,6 @@
         "name": "Sorbonne Universit\u00e9"
       },
       {
-        "_id": "117679287",
-        "name": null
-      },
-      {
         "_id": "60030742",
         "name": "Hopital Broussais"
       }
@@ -2012355,10 +2011103,6 @@
       {
         "_id": "60026553",
         "name": "University of Melbourne"
-      },
-      {
-        "_id": "60088313",
-        "name": null
       },
       {
         "_id": "60003711",
@@ -2015476,10 +2014220,6 @@
         "name": "Centre m\u00e9dical Ziggurat"
       },
       {
-        "_id": "117218452",
-        "name": null
-      },
-      {
         "_id": "60001576",
         "name": "Universitat de Barcelona"
       },
@@ -2016974,10 +2015714,6 @@
       {
         "_id": "60006989",
         "name": "Pfizer Inc."
-      },
-      {
-        "_id": "117545403",
-        "name": null
       },
       {
         "_id": "60017059",
@@ -2018914,10 +2017650,6 @@
       {
         "_id": "100511519",
         "name": "Lab. Inform. Clin. Stat. Apl."
-      },
-      {
-        "_id": "60009797",
-        "name": null
       },
       {
         "_id": "60029535",
@@ -2035216,10 +2033948,6 @@
         "name": "UAB Department of Obstetrics and Gynecology"
       },
       {
-        "_id": "60120174",
-        "name": null
-      },
-      {
         "_id": "60025111",
         "name": "The University of North Carolina at Chapel Hill"
       },
@@ -2037598,10 +2036326,6 @@
       }
     ],
     "pastAffiliations": [
-      {
-        "_id": "132335952",
-        "name": null
-      },
       {
         "_id": "126562456",
         "name": "Departments of Biological Regulation"
@@ -2040482,12 +2039206,7 @@
     "_id": "7004979199",
     "orcid": null,
     "name": "Teun Boekhout",
-    "currentAffiliations": [
-      {
-        "_id": "119696871",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "131444165",
@@ -2041220,10 +2039939,6 @@
       {
         "_id": "60010269",
         "name": "The Medical Research Council Laboratory of Molecular Biology"
-      },
-      {
-        "_id": "60028377",
-        "name": null
       },
       {
         "_id": "60015879",
@@ -2051082,10 +2049797,6 @@
         "name": "Merck & Co., Inc."
       },
       {
-        "_id": "60010850",
-        "name": null
-      },
-      {
         "_id": "60027086",
         "name": "The University of Alabama at Birmingham"
       },
@@ -2058895,10 +2057606,6 @@
         "name": "NIHR Guy's and St Thomas' Biomedical Research Centre"
       },
       {
-        "_id": "60009797",
-        "name": null
-      },
-      {
         "_id": "60004111",
         "name": "St Thomas' Hospital"
       },
@@ -2061105,10 +2059812,6 @@
       {
         "_id": "60029070",
         "name": "Istituto di Medicina Clinica, Padova"
-      },
-      {
-        "_id": "60120605",
-        "name": null
       },
       {
         "_id": "130421960",
@@ -2068597,10 +2067300,6 @@
         "name": "Centrum Voor Metabole Botziekten"
       },
       {
-        "_id": "60028591",
-        "name": null
-      },
-      {
         "_id": "60005558",
         "name": "Mayo Clinic"
       },
@@ -2071639,10 +2070338,6 @@
       {
         "_id": "60017994",
         "name": "Yale School of Medicine"
-      },
-      {
-        "_id": "60120846",
-        "name": null
       },
       {
         "_id": "60105961",
@@ -2081392,10 +2080087,6 @@
         "name": "Beaumont Hospital"
       },
       {
-        "_id": "117260185",
-        "name": null
-      },
-      {
         "_id": "60024805",
         "name": "Universit\u00e4tsklinikum Freiburg"
       },
@@ -2089524,10 +2088215,6 @@
         "name": "University of California, Berkeley"
       },
       {
-        "_id": "60021378",
-        "name": null
-      },
-      {
         "_id": "105246593",
         "name": "British Columbia Centre of Excellence for Women's Health"
       },
@@ -2090338,10 +2089025,6 @@
       {
         "_id": "100366747",
         "name": "Syreon Corporation"
-      },
-      {
-        "_id": "60004493",
-        "name": null
       },
       {
         "_id": "60000077",
@@ -2100692,10 +2099375,6 @@
         "name": "Population Research Center, The University of Chicago"
       },
       {
-        "_id": "60117804",
-        "name": null
-      },
-      {
         "_id": "100670089",
         "name": "Northeast Med. Oncology Associates"
       },
@@ -2100986,10 +2099665,6 @@
       {
         "_id": "128673567",
         "name": "Baptist Medical Center Jacksonville"
-      },
-      {
-        "_id": "129703251",
-        "name": null
       },
       {
         "_id": "132359840",
@@ -2101704,10 +2100379,6 @@
         "name": "Emory University"
       },
       {
-        "_id": "117154947",
-        "name": null
-      },
-      {
         "_id": "60019674",
         "name": "Boston University"
       },
@@ -2101826,10 +2100497,6 @@
       {
         "_id": "60000928",
         "name": "Emory University"
-      },
-      {
-        "_id": "117453739",
-        "name": null
       },
       {
         "_id": "60028421",
@@ -2102506,10 +2101173,6 @@
       {
         "_id": "60082500",
         "name": "State Key Laboratory of Physical Chemistry of Solid Surfaces"
-      },
-      {
-        "_id": "114686396",
-        "name": null
       },
       {
         "_id": "60073468",
@@ -2105008,10 +2103671,6 @@
         "name": "HKG"
       },
       {
-        "_id": "120850314",
-        "name": null
-      },
-      {
         "_id": "124435755",
         "name": "Science Park"
       },
@@ -2107152,10 +2105811,6 @@
         "name": "Imperial College London"
       },
       {
-        "_id": "60021378",
-        "name": null
-      },
-      {
         "_id": "60023256",
         "name": "Politecnico di Milano"
       },
@@ -2107703,10 +2106358,6 @@
         "name": "Institut Claudius Regaud"
       },
       {
-        "_id": "60008134",
-        "name": null
-      },
-      {
         "_id": "100420385",
         "name": "Institut Louis Bugnard"
       },
@@ -2107855,10 +2106506,6 @@
         "name": "Institut Oc\u00e9anographique de Paris"
       },
       {
-        "_id": "123304655",
-        "name": null
-      },
-      {
         "_id": "60001881",
         "name": "The University of Sheffield"
       },
@@ -2107961,10 +2106608,6 @@
       {
         "_id": "60001989",
         "name": "USDA Agricultural Research Service"
-      },
-      {
-        "_id": "60121557",
-        "name": null
       },
       {
         "_id": "60031641",
@@ -2108133,10 +2106776,6 @@
       {
         "_id": "60032114",
         "name": "Erasmus MC"
-      },
-      {
-        "_id": "60013948",
-        "name": null
       },
       {
         "_id": "124872577",
@@ -2111037,12 +2109676,7 @@
     "_id": "7005456155",
     "orcid": null,
     "name": "Kinya Otsu",
-    "currentAffiliations": [
-      {
-        "_id": "60016372",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60011520",
@@ -2119212,10 +2117846,6 @@
         "name": "Medical Services"
       },
       {
-        "_id": "60014232",
-        "name": null
-      },
-      {
         "_id": "60017162",
         "name": "NYC Health + Hospitals/Bellevue"
       },
@@ -2122951,10 +2121581,6 @@
       }
     ],
     "pastAffiliations": [
-      {
-        "_id": "60004111",
-        "name": null
-      },
       {
         "_id": "60110201",
         "name": "The Florey"
@@ -2132503,10 +2131129,6 @@
         "name": "C/ ALBERT EINSTEIN 15 OFICINA 105"
       },
       {
-        "_id": "106221184",
-        "name": null
-      },
-      {
         "_id": "60110316",
         "name": "Facultad de Ciencias Exactas, Universidad Nacional de La Plata"
       },
@@ -2139003,10 +2137625,6 @@
         "name": "The University of Texas at Dallas"
       },
       {
-        "_id": "117277681",
-        "name": null
-      },
-      {
         "_id": "60015150",
         "name": "Imperial College London"
       },
@@ -2143580,10 +2142198,6 @@
         "name": "Micron"
       },
       {
-        "_id": "60103307",
-        "name": null
-      },
-      {
         "_id": "60155621",
         "name": "College of Arts and Sciences"
       },
@@ -2144805,10 +2143419,6 @@
       {
         "_id": "60004354",
         "name": "Iowa State University"
-      },
-      {
-        "_id": "114913005",
-        "name": null
       },
       {
         "_id": "60014277",
@@ -2146821,10 +2145431,6 @@
       {
         "_id": "60012192",
         "name": "Aberdeen Maternity Hospital"
-      },
-      {
-        "_id": "60119998",
-        "name": null
       },
       {
         "_id": "100368857",
@@ -2148881,10 +2147487,6 @@
       {
         "_id": "60022659",
         "name": "University of Connecticut"
-      },
-      {
-        "_id": "60014089",
-        "name": null
       },
       {
         "_id": "60105921",
@@ -2151493,10 +2150095,6 @@
       {
         "_id": "101075280",
         "name": "Low Temperature Plasma Dep"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       }
     ],
     "biography": null,
@@ -2152705,10 +2151303,6 @@
       {
         "_id": "60016782",
         "name": "Brigham and Women's Hospital"
-      },
-      {
-        "_id": "60006989",
-        "name": null
       },
       {
         "_id": "60014711",
@@ -2160519,10 +2159113,6 @@
         "name": "Psychology"
       },
       {
-        "_id": "117521795",
-        "name": null
-      },
-      {
         "_id": "60119729",
         "name": "Rutgers University Behavioral Health Care"
       },
@@ -2163299,10 +2161889,6 @@
         "name": "Laboratory of Experimental Immunology"
       },
       {
-        "_id": "123304460",
-        "name": null
-      },
-      {
         "_id": "101898771",
         "name": "Center for Human Genetics"
       }
@@ -2163725,10 +2162311,6 @@
       {
         "_id": "60009434",
         "name": "European Organisation for Research and Treatment of Cancer"
-      },
-      {
-        "_id": "123304460",
-        "name": null
       },
       {
         "_id": "60012662",
@@ -2170477,10 +2169059,6 @@
       {
         "_id": "60003500",
         "name": "The Ohio State University"
-      },
-      {
-        "_id": "60027086",
-        "name": null
       },
       {
         "_id": "60024063",
@@ -2180100,10 +2178678,6 @@
         "name": "Guy's and St Thomas' NHS Foundation Trust"
       },
       {
-        "_id": "60065751",
-        "name": null
-      },
-      {
         "_id": "60000408",
         "name": "S\u00f6dersjukhuset"
       },
@@ -2184706,10 +2183280,6 @@
       {
         "_id": "101590051",
         "name": "Clinical Chemistry and Laboratory Medicine"
-      },
-      {
-        "_id": "117556596",
-        "name": null
       },
       {
         "_id": "60006314",
@@ -2195027,10 +2193597,6 @@
         "name": "National Heart, Lung, and Blood Institute (NHLBI)"
       },
       {
-        "_id": "60014714",
-        "name": null
-      },
-      {
         "_id": "60025666",
         "name": "Indian Council of Medical Research"
       },
@@ -2195675,10 +2194241,6 @@
         "name": "University of California, Berkeley"
       },
       {
-        "_id": "60021378",
-        "name": null
-      },
-      {
         "_id": "60009804",
         "name": "Tuskegee University"
       },
@@ -2196057,10 +2194619,6 @@
       {
         "_id": "60078684",
         "name": "A. James Clark School of Engineering"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "100435350",
@@ -2196448,10 +2195006,6 @@
       {
         "_id": "60009117",
         "name": "Children's Hospital of Michigan"
-      },
-      {
-        "_id": "117495921",
-        "name": null
       },
       {
         "_id": "60015930",
@@ -2203400,10 +2201954,6 @@
       {
         "_id": "60015205",
         "name": "The Netherlands Cancer Institute"
-      },
-      {
-        "_id": "60070775",
-        "name": null
       }
     ],
     "biography": null,
@@ -2206016,10 +2204566,6 @@
       {
         "_id": "60022890",
         "name": "Drexel University College of Medicine"
-      },
-      {
-        "_id": "60025778",
-        "name": null
       }
     ],
     "biography": null,
@@ -2212203,10 +2210749,6 @@
       {
         "_id": "60029616",
         "name": "Aarhus Universitet"
-      },
-      {
-        "_id": "60107715",
-        "name": null
       },
       {
         "_id": "60023208",
@@ -2221225,10 +2219767,6 @@
         "name": "University of Virginia School of Medicine"
       },
       {
-        "_id": "60120605",
-        "name": null
-      },
-      {
         "_id": "60107456",
         "name": "Johns Hopkins Aramco Healthcare"
       },
@@ -2223400,10 +2221938,6 @@
       }
     ],
     "pastAffiliations": [
-      {
-        "_id": "114595150",
-        "name": null
-      },
       {
         "_id": "60002746",
         "name": "Harvard Medical School"
@@ -2232296,10 +2230830,6 @@
         "name": "Surgery Brain Research Institutes"
       },
       {
-        "_id": "122992611",
-        "name": null
-      },
-      {
         "_id": "60017018",
         "name": "St. Michael's Hospital, Toronto"
       },
@@ -2237667,10 +2236197,6 @@
         "name": "Laboratory of Experimental Medicine"
       },
       {
-        "_id": "117485093",
-        "name": null
-      },
-      {
         "_id": "105898830",
         "name": "Laboratoire de M\u00e9decine Exp\u00e9rimentale"
       },
@@ -2240367,10 +2238893,6 @@
         "name": "Universit\u00e0 degli Studi di Firenze, Facolt\u00e0 di Medicina e Chirurgia"
       },
       {
-        "_id": "60119998",
-        "name": null
-      },
-      {
         "_id": "113809291",
         "name": "The European Male Aging Study Group"
       },
@@ -2240697,10 +2239219,6 @@
       {
         "_id": "60025685",
         "name": "Eli Lilly and Company"
-      },
-      {
-        "_id": "60001513",
-        "name": null
       },
       {
         "_id": "60029622",
@@ -2248775,10 +2247293,6 @@
         "name": "Universit\u00e9 du Qu\u00e9bec \u00e0 Trois-Rivi\u00e8res"
       },
       {
-        "_id": "60008724",
-        "name": null
-      },
-      {
         "_id": "60025111",
         "name": "The University of North Carolina at Chapel Hill"
       },
@@ -2249926,10 +2248440,6 @@
         "name": "Ochanomizu University"
       },
       {
-        "_id": "60021378",
-        "name": null
-      },
-      {
         "_id": "60020599",
         "name": "Universiteit Twente"
       }
@@ -2250140,10 +2248650,6 @@
       {
         "_id": "60018922",
         "name": "Children's Hospital and Regional Medical Center"
-      },
-      {
-        "_id": "60121539",
-        "name": null
       },
       {
         "_id": "60004898",
@@ -2252866,10 +2251372,6 @@
         "name": "Michigan Medicine"
       },
       {
-        "_id": "60010611",
-        "name": null
-      },
-      {
         "_id": "60027086",
         "name": "The University of Alabama at Birmingham"
       },
@@ -2255092,10 +2253594,6 @@
       {
         "_id": "60106792",
         "name": "IMMUNOLOGY from CONCEPT and EXPERIMENTS to TRANSLATION"
-      },
-      {
-        "_id": "60008134",
-        "name": null
       },
       {
         "_id": "114636246",
@@ -2258878,10 +2257376,6 @@
         "name": "IGH Institut de G\u00e9n\u00e9tique Humaine"
       },
       {
-        "_id": "60008134",
-        "name": null
-      },
-      {
         "_id": "60022368",
         "name": "Centre de Recherche en Biologie Cellulaire de Montpellier"
       },
@@ -2259988,10 +2258482,6 @@
       {
         "_id": "100413253",
         "name": "Centre Fran\u00e7ois Magendie"
-      },
-      {
-        "_id": "100938794",
-        "name": null
       },
       {
         "_id": "60025575",
@@ -2272939,10 +2271429,6 @@
         "name": "Universitetet i Oslo"
       },
       {
-        "_id": "60121548",
-        "name": null
-      },
-      {
         "_id": "60006297",
         "name": "University of Pennsylvania"
       },
@@ -2276014,10 +2274500,6 @@
         "name": "Uniklinik RWTH Aachen"
       },
       {
-        "_id": "60120200",
-        "name": null
-      },
-      {
         "_id": "60029278",
         "name": "The University of Chicago"
       }
@@ -2276140,10 +2274622,6 @@
       {
         "_id": "60026851",
         "name": "University of Oxford"
-      },
-      {
-        "_id": "60121115",
-        "name": null
       },
       {
         "_id": "60004810",
@@ -2279866,10 +2278344,6 @@
         "name": "Sanofi S.A."
       },
       {
-        "_id": "60022785",
-        "name": null
-      },
-      {
         "_id": "60030588",
         "name": "Kyoto Prefectural University of Medicine"
       },
@@ -2281692,10 +2280166,6 @@
       {
         "_id": "100355207",
         "name": "Middelfart Hospital"
-      },
-      {
-        "_id": "117287906",
-        "name": null
       },
       {
         "_id": "60009783",
@@ -2291851,10 +2290321,6 @@
       {
         "_id": "60022148",
         "name": "University College London"
-      },
-      {
-        "_id": "60121539",
-        "name": null
       },
       {
         "_id": "60023814",
@@ -2302634,10 +2301100,6 @@
     ],
     "pastAffiliations": [
       {
-        "_id": "60016458",
-        "name": null
-      },
-      {
         "_id": "60003858",
         "name": "Uppsala Universitet"
       },
@@ -2306326,10 +2304788,6 @@
         "name": "University of Washington School of Medicine"
       },
       {
-        "_id": "122893282",
-        "name": null
-      },
-      {
         "_id": "60010261",
         "name": "Washington University in St. Louis"
       },
@@ -2309393,10 +2307851,6 @@
         "name": "U. Genet. Molec. Murine Inst. P."
       },
       {
-        "_id": "60032631",
-        "name": null
-      },
-      {
         "_id": "60006105",
         "name": "G\u00e9n\u00e9thon"
       },
@@ -2310839,10 +2309293,6 @@
       {
         "_id": "60113147",
         "name": "Duke University Medical Center"
-      },
-      {
-        "_id": "60008724",
-        "name": null
       },
       {
         "_id": "60031581",
@@ -2313899,10 +2312349,6 @@
       {
         "_id": "60031101",
         "name": "University of Cambridge"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60026851",
@@ -2320942,10 +2319388,6 @@
       {
         "_id": "60006463",
         "name": "Nathan S. Kline Institute for Psychiatric Research"
-      },
-      {
-        "_id": "60121539",
-        "name": null
       }
     ],
     "biography": null,
@@ -2323028,10 +2321470,6 @@
         "name": "H\u00f4pital Lariboisiere AP-HP"
       },
       {
-        "_id": "60010850",
-        "name": null
-      },
-      {
         "_id": "101374002",
         "name": "Service de M\u00e9decine Interne"
       },
@@ -2323593,10 +2322031,6 @@
       {
         "_id": "101954140",
         "name": "Section of Pulmonary and Critical Care Medicine"
-      },
-      {
-        "_id": "60118092",
-        "name": null
       },
       {
         "_id": "60007541",
@@ -2326002,10 +2324436,6 @@
         "name": "Rhodes University"
       },
       {
-        "_id": "60120544",
-        "name": null
-      },
-      {
         "_id": "60004410",
         "name": "ENSCL \u00c9cole National Sup\u00e9rieure de Chimie de Lille"
       },
@@ -2327052,10 +2325482,6 @@
       {
         "_id": "60006297",
         "name": "University of Pennsylvania"
-      },
-      {
-        "_id": "117473504",
-        "name": null
       },
       {
         "_id": "60009507",
@@ -2331312,10 +2329738,6 @@
       {
         "_id": "60002200",
         "name": "Ospedale Luigi Sacco - Polo Universitario"
-      },
-      {
-        "_id": "132335770",
-        "name": null
       },
       {
         "_id": "60025780",
@@ -2341062,10 +2339484,6 @@
         "name": "Mellen Center for Multiple Sclerosis Treatment and Research"
       },
       {
-        "_id": "60009797",
-        "name": null
-      },
-      {
         "_id": "101488362",
         "name": "Meilen Ctr. Multiple Sclerosis T."
       },
@@ -2343772,10 +2342190,6 @@
       {
         "_id": "60023695",
         "name": "U.S. Department of Veterans Affairs"
-      },
-      {
-        "_id": "120448516",
-        "name": null
       },
       {
         "_id": "128163598",
@@ -2349911,10 +2348325,6 @@
       {
         "_id": "60121383",
         "name": "Department of Mechanical Engineering"
-      },
-      {
-        "_id": "118524946",
-        "name": null
       },
       {
         "_id": "119684821",
@@ -2357370,10 +2355780,6 @@
       {
         "_id": "60022486",
         "name": "Princess Margaret Hospital for Children"
-      },
-      {
-        "_id": "60031930",
-        "name": null
       },
       {
         "_id": "60002634",
@@ -2365194,10 +2363600,6 @@
         "name": "Technische Universit\u00e4t Berlin"
       },
       {
-        "_id": "60106500",
-        "name": null
-      },
-      {
         "_id": "60006793",
         "name": "Universidad de Oviedo"
       },
@@ -2367306,10 +2365708,6 @@
         "name": "SAIC-Frederick"
       },
       {
-        "_id": "60121262",
-        "name": null
-      },
-      {
         "_id": "60032114",
         "name": "Erasmus MC"
       },
@@ -2369264,10 +2367662,6 @@
       {
         "_id": "60105660",
         "name": "Merck Sharp & Dohme, Netherlands"
-      },
-      {
-        "_id": "123304358",
-        "name": null
       }
     ],
     "biography": null,
@@ -2370901,10 +2369295,6 @@
       }
     ],
     "pastAffiliations": [
-      {
-        "_id": "60121548",
-        "name": null
-      },
       {
         "_id": "60079887",
         "name": "VA San Diego Healthcare System"
@@ -2374406,12 +2372796,7 @@
     "_id": "7101634220",
     "orcid": null,
     "name": "Christopher L. Gillberg",
-    "currentAffiliations": [
-      {
-        "_id": "113209787",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60027675",
@@ -2377344,10 +2375729,6 @@
       {
         "_id": "60007776",
         "name": "Cornell University"
-      },
-      {
-        "_id": "118981379",
-        "name": null
       },
       {
         "_id": "60027191",
@@ -2387043,10 +2385424,6 @@
         "name": "Eberhard Karls Universit\u00e4t T\u00fcbingen"
       },
       {
-        "_id": "60119998",
-        "name": null
-      },
-      {
         "_id": "60175990",
         "name": "Imperial College London School of Medicine"
       },
@@ -2388455,10 +2386832,6 @@
         "name": "Center for Integration of Medicine and Innovative Technology"
       },
       {
-        "_id": "60014982",
-        "name": null
-      },
-      {
         "_id": "60030521",
         "name": "Boston Children's Hospital"
       },
@@ -2389310,12 +2387683,7 @@
     "_id": "7101754765",
     "orcid": null,
     "name": "Harold E. Varmus",
-    "currentAffiliations": [
-      {
-        "_id": "1030251",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60007997",
@@ -2393149,10 +2391517,6 @@
         "name": "From the Departments of Internal Medicine and"
       },
       {
-        "_id": "117260165",
-        "name": null
-      },
-      {
         "_id": "60018917",
         "name": "The Brody School of Medicine"
       },
@@ -2395689,10 +2394053,6 @@
         "name": "Addenbrooke's Hospital"
       },
       {
-        "_id": "60009587",
-        "name": null
-      },
-      {
         "_id": "60008042",
         "name": "Universit\u00e4t Leipzig"
       },
@@ -2397319,10 +2395679,6 @@
       {
         "_id": "60010574",
         "name": "Hewlett Packard Laboratories"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60031828",
@@ -2401947,10 +2400303,6 @@
       {
         "_id": "60001440",
         "name": "Forsyth Institute"
-      },
-      {
-        "_id": "132340267",
-        "name": null
       },
       {
         "_id": "118681135",
@@ -2407817,10 +2406169,6 @@
         "name": "Harvard Medical School"
       },
       {
-        "_id": "60119094",
-        "name": null
-      },
-      {
         "_id": "112893287",
         "name": "Alzheimer's Disease Research Unit"
       },
@@ -2408683,10 +2407031,6 @@
       {
         "_id": "60118455",
         "name": "NTU College of Engineering"
-      },
-      {
-        "_id": "60118453",
-        "name": null
       },
       {
         "_id": "60003771",
@@ -2415361,10 +2413705,6 @@
       {
         "_id": "60003500",
         "name": "The Ohio State University"
-      },
-      {
-        "_id": "60107715",
-        "name": null
       },
       {
         "_id": "60015481",
@@ -2437030,10 +2435370,6 @@
         "name": "Universidad Europea and Research Institute of Hospital 12 de Octubre ('i+12')"
       },
       {
-        "_id": "117496397",
-        "name": null
-      },
-      {
         "_id": "60015197",
         "name": "Universit\u00e0 degli Studi di Pavia"
       },
@@ -2437220,10 +2435556,6 @@
       {
         "_id": "60027565",
         "name": "Columbia University Irving Medical Center"
-      },
-      {
-        "_id": "117628697",
-        "name": null
       },
       {
         "_id": "60016908",
@@ -2454874,10 +2453206,6 @@
         "name": "The Cima Universidad de Navarra"
       },
       {
-        "_id": "60008980",
-        "name": null
-      },
-      {
         "_id": "60031866",
         "name": "VA Puget Sound Health Care System"
       },
@@ -2457357,10 +2455685,6 @@
         "name": "United Kingdom"
       },
       {
-        "_id": "117030341",
-        "name": null
-      },
-      {
         "_id": "123007298",
         "name": "Microbial Pathogenesis Group"
       },
@@ -2457655,10 +2455979,6 @@
       {
         "_id": "60000221",
         "name": "University of Colorado Boulder"
-      },
-      {
-        "_id": "60018654",
-        "name": null
       }
     ],
     "biography": null,
@@ -2461231,10 +2459551,6 @@
         "name": "Division of Gastroenterology and Hepatology"
       },
       {
-        "_id": "60121260",
-        "name": null
-      },
-      {
         "_id": "60025063",
         "name": "KU Leuven"
       },
@@ -2462167,10 +2460483,6 @@
         "name": "Scottish Environment Protection Agency"
       },
       {
-        "_id": "60117771",
-        "name": null
-      },
-      {
         "_id": "60012070",
         "name": "University of Leeds"
       },
@@ -2462821,10 +2461133,6 @@
       {
         "_id": "60015543",
         "name": "University of Pittsburgh"
-      },
-      {
-        "_id": "117556543",
-        "name": null
       },
       {
         "_id": "60006297",
@@ -2463876,10 +2462184,6 @@
       {
         "_id": "60005099",
         "name": "UK Albert B. Chandler Hospital"
-      },
-      {
-        "_id": "117477586",
-        "name": null
       },
       {
         "_id": "60025173",
@@ -2468418,10 +2466722,6 @@
         "name": "ConfometRx, Inc."
       },
       {
-        "_id": "117626943",
-        "name": null
-      },
-      {
         "_id": "60017344",
         "name": "Panum Institute"
       },
@@ -2471413,10 +2469713,6 @@
         "name": "NIDA Addiction Research Center"
       },
       {
-        "_id": "60121686",
-        "name": null
-      },
-      {
         "_id": "60000209",
         "name": "UConn Health"
       },
@@ -2471879,10 +2470175,6 @@
       {
         "_id": "60016667",
         "name": "Barnes-Jewish Hospital"
-      },
-      {
-        "_id": "60004111",
-        "name": null
       },
       {
         "_id": "60029931",
@@ -2473127,10 +2471419,6 @@
       {
         "_id": "60014439",
         "name": "University of California, Davis"
-      },
-      {
-        "_id": "60020555",
-        "name": null
       },
       {
         "_id": "60014751",
@@ -2492952,10 +2491240,6 @@
         "name": "University of Florida College of Medicine"
       },
       {
-        "_id": "60033146",
-        "name": null
-      },
-      {
         "_id": "60026415",
         "name": "Stony Brook University"
       },
@@ -2512129,10 +2510413,6 @@
         "name": "University of California, Berkeley"
       },
       {
-        "_id": "60026655",
-        "name": null
-      },
-      {
         "_id": "60001117",
         "name": "Johns Hopkins University School of Medicine"
       },
@@ -2516439,10 +2514719,6 @@
         "name": "Southampton General Hospital"
       },
       {
-        "_id": "117439373",
-        "name": null
-      },
-      {
         "_id": "60022148",
         "name": "University College London"
       },
@@ -2519645,10 +2517921,6 @@
       {
         "_id": "60028628",
         "name": "Northeastern University"
-      },
-      {
-        "_id": "121246436",
-        "name": null
       },
       {
         "_id": "126156234",
@@ -2522925,10 +2521197,6 @@
       {
         "_id": "60006173",
         "name": "University of Missouri"
-      },
-      {
-        "_id": "60006263",
-        "name": null
       },
       {
         "_id": "60030440",
@@ -2526591,10 +2524859,6 @@
       {
         "_id": "60025898",
         "name": "Sir Charles Gairdner Hospital"
-      },
-      {
-        "_id": "60007590",
-        "name": null
       },
       {
         "_id": "60016481",
@@ -2533116,10 +2531380,6 @@
       {
         "_id": "60012486",
         "name": "Hospital Universitari Vall d'Hebron"
-      },
-      {
-        "_id": "60264473",
-        "name": null
       },
       {
         "_id": "121790439",
@@ -2541837,10 +2540097,6 @@
         "name": "University of Montreal"
       },
       {
-        "_id": "117439689",
-        "name": null
-      },
-      {
         "_id": "60024541",
         "name": "NYU Grossman School of Medicine"
       },
@@ -2543245,10 +2541501,6 @@
         "name": "Neuropsychiatry Section"
       },
       {
-        "_id": "117453303",
-        "name": null
-      },
-      {
         "_id": "60016653",
         "name": "Rheinisch-Westf\u00e4lische Technische Hochschule Aachen"
       },
@@ -2543575,10 +2541827,6 @@
       {
         "_id": "100910025",
         "name": "Neuropsychiatry Section"
-      },
-      {
-        "_id": "117453303",
-        "name": null
       },
       {
         "_id": "60012311",
@@ -2548501,10 +2546749,6 @@
         "name": "European Journal of Preventive Cardiology"
       },
       {
-        "_id": "117260249",
-        "name": null
-      },
-      {
         "_id": "60014578",
         "name": "Royal Netherlands Academy of Arts and Sciences - KNAW"
       },
@@ -2550615,10 +2548859,6 @@
       {
         "_id": "60016175",
         "name": "National Institute of Mental Health and Neuro Sciences"
-      },
-      {
-        "_id": "60121686",
-        "name": null
       },
       {
         "_id": "60012018",
@@ -2555566,10 +2553806,6 @@
       {
         "_id": "60028297",
         "name": "National Geographic Society"
-      },
-      {
-        "_id": "115204097",
-        "name": null
       },
       {
         "_id": "131879237",
@@ -2560978,10 +2559214,6 @@
       {
         "_id": "60078337",
         "name": "Robert Bosch Krankenhaus Stuttgart"
-      },
-      {
-        "_id": "60004111",
-        "name": null
       },
       {
         "_id": "60029622",
@@ -2568950,10 +2567182,6 @@
         "name": "Newcastle University"
       },
       {
-        "_id": "60119067",
-        "name": null
-      },
-      {
         "_id": "60031970",
         "name": "UCSF School of Medicine"
       },
@@ -2573411,10 +2571639,6 @@
       {
         "_id": "60171764",
         "name": "Bristol Medical School"
-      },
-      {
-        "_id": "60025287",
-        "name": null
       },
       {
         "_id": "60170432",
@@ -2582471,10 +2580695,6 @@
       {
         "_id": "60016726",
         "name": "School of Medical Sciences"
-      },
-      {
-        "_id": "60025287",
-        "name": null
       },
       {
         "_id": "60026851",
@@ -2605224,10 +2603444,6 @@
         "name": "University of Texas Health Science Center at Houston"
       },
       {
-        "_id": "60006263",
-        "name": null
-      },
-      {
         "_id": "60002441",
         "name": "Baylor College of Medicine"
       },
@@ -2605770,10 +2603986,6 @@
       {
         "_id": "60150063",
         "name": "College of Science"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60154476",
@@ -2616846,10 +2615058,6 @@
         "name": "CSIC-UAM - Centro de Biolog\u00eda Molecular Severo Ochoa (CBM)"
       },
       {
-        "_id": "60030162",
-        "name": null
-      },
-      {
         "_id": "127170959",
         "name": "Centro de Biologia Molecular"
       }
@@ -2624990,10 +2623198,6 @@
         "name": "Riken Harima Institute"
       },
       {
-        "_id": "60031513",
-        "name": null
-      },
-      {
         "_id": "60013511",
         "name": "Swammerdam Institute for Life Sciences"
       },
@@ -2628074,10 +2626278,6 @@
       {
         "_id": "60016667",
         "name": "Barnes-Jewish Hospital"
-      },
-      {
-        "_id": "60006263",
-        "name": null
       },
       {
         "_id": "60029607",
@@ -2635934,10 +2634134,6 @@
         "name": "UCL Medical School"
       },
       {
-        "_id": "132333084",
-        "name": null
-      },
-      {
         "_id": "60111140",
         "name": "Public Health England"
       },
@@ -2637250,10 +2635446,6 @@
       {
         "_id": "60028229",
         "name": "Universit\u00e4t Hamburg"
-      },
-      {
-        "_id": "117508224",
-        "name": null
       },
       {
         "_id": "116409476",
@@ -2642316,10 +2640508,6 @@
       {
         "_id": "60021212",
         "name": "The Sidney Kimmel Comprehensive Cancer Center"
-      },
-      {
-        "_id": "117504929",
-        "name": null
       },
       {
         "_id": "60006475",
@@ -2653037,10 +2651225,6 @@
         "name": "Nanjing Agricultural University"
       },
       {
-        "_id": "117453491",
-        "name": null
-      },
-      {
         "_id": "60029943",
         "name": "Henan Normal University"
       },
@@ -2658529,10 +2656713,6 @@
         "name": "Pohang University of Science and Technology"
       },
       {
-        "_id": "60021378",
-        "name": null
-      },
-      {
         "_id": "60073775",
         "name": "Martin Marietta Corporation"
       },
@@ -2661818,10 +2659998,6 @@
       {
         "_id": "128428738",
         "name": "Primary Care Research and Development"
-      },
-      {
-        "_id": "60015627",
-        "name": null
       },
       {
         "_id": "120667021",
@@ -2665719,10 +2663895,6 @@
         "name": "Virginia Commonwealth University"
       },
       {
-        "_id": "60021378",
-        "name": null
-      },
-      {
         "_id": "60000928",
         "name": "Emory University"
       },
@@ -2667924,10 +2666096,6 @@
       {
         "_id": "60011520",
         "name": "King's College London"
-      },
-      {
-        "_id": "60009797",
-        "name": null
       }
     ],
     "biography": null,
@@ -2671591,10 +2669759,6 @@
         "name": "Radboud Universiteit"
       },
       {
-        "_id": "60119067",
-        "name": null
-      },
-      {
         "_id": "60025997",
         "name": "Keio University"
       },
@@ -2672412,10 +2670576,6 @@
       {
         "_id": "60026680",
         "name": "NUS Yong Loo Lin School of Medicine"
-      },
-      {
-        "_id": "60118453",
-        "name": null
       },
       {
         "_id": "127780702",
@@ -2677385,10 +2675545,6 @@
         "name": "UNC Gillings School of Global Public Health"
       },
       {
-        "_id": "60072750",
-        "name": null
-      },
-      {
         "_id": "60025709",
         "name": "The University of Sydney"
       },
@@ -2682093,10 +2680249,6 @@
         "name": "Pritzker School of Medicine"
       },
       {
-        "_id": "60118092",
-        "name": null
-      },
-      {
         "_id": "110135746",
         "name": "Complementary and Integrative Medicine Program"
       },
@@ -2686310,10 +2684462,6 @@
       {
         "_id": "60279983",
         "name": "Department of Mechanical and Materials Engineering"
-      },
-      {
-        "_id": "60119088",
-        "name": null
       },
       {
         "_id": "131793217",
@@ -2691903,10 +2690051,6 @@
         "name": "Massachusetts General Hospital"
       },
       {
-        "_id": "60027086",
-        "name": null
-      },
-      {
         "_id": "60029278",
         "name": "The University of Chicago"
       },
@@ -2693016,10 +2691160,6 @@
       {
         "_id": "60010110",
         "name": "Universit\u00e0 degli Studi di Sassari"
-      },
-      {
-        "_id": "60020086",
-        "name": null
       },
       {
         "_id": "60014652",
@@ -2704836,10 +2702976,6 @@
         "name": "Rockefeller University"
       },
       {
-        "_id": "117467497",
-        "name": null
-      },
-      {
         "_id": "60006577",
         "name": "National Institutes of Health (NIH)"
       },
@@ -2705346,10 +2703482,6 @@
       {
         "_id": "60006164",
         "name": "Los Alamos National Laboratory"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60009253",
@@ -2707779,10 +2705911,6 @@
         "name": "John Radcliffe Hospital"
       },
       {
-        "_id": "60004111",
-        "name": null
-      },
-      {
         "_id": "60006222",
         "name": "Newcastle University"
       },
@@ -2709473,10 +2707601,6 @@
       {
         "_id": "60007249",
         "name": "Universidade do Porto"
-      },
-      {
-        "_id": "106431675",
-        "name": null
       },
       {
         "_id": "60023143",
@@ -2715005,10 +2713129,6 @@
         "name": "Nagoya University Graduate School of Medicine"
       },
       {
-        "_id": "117393246",
-        "name": null
-      },
-      {
         "_id": "60003498",
         "name": "Kumamoto University School of Medicine"
       },
@@ -2718592,10 +2716712,6 @@
         "name": "Universit\u00e0 Vita-Salute San Raffaele"
       },
       {
-        "_id": "113098140",
-        "name": null
-      },
-      {
         "_id": "60009982",
         "name": "Harvard University"
       },
@@ -2719856,10 +2717972,6 @@
         "name": "National Science Foudation"
       },
       {
-        "_id": "60000401",
-        "name": null
-      },
-      {
         "_id": "112665847",
         "name": "University Center for Atmospheric Research"
       },
@@ -2721114,10 +2719226,6 @@
       {
         "_id": "60029526",
         "name": "University of California, Riverside"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60030718",
@@ -2724220,10 +2722328,6 @@
         "name": "University of Warwick"
       },
       {
-        "_id": "60118453",
-        "name": null
-      },
-      {
         "_id": "60025038",
         "name": "University of California, Berkeley"
       },
@@ -2725402,10 +2723506,6 @@
       {
         "_id": "60020736",
         "name": "National Hospital for Neurology and Neurosurgery"
-      },
-      {
-        "_id": "60009797",
-        "name": null
       },
       {
         "_id": "100487485",
@@ -2729459,10 +2727559,6 @@
       {
         "_id": "60005634",
         "name": "MedImmune, Inc."
-      },
-      {
-        "_id": "116589841",
-        "name": null
       },
       {
         "_id": "60027053",
@@ -2739129,10 +2737225,6 @@
         "name": "Hotchkiss Brain Institute"
       },
       {
-        "_id": "117154807",
-        "name": null
-      },
-      {
         "_id": "60007267",
         "name": "Geisel School of Medicine at Dartmouth"
       },
@@ -2744020,10 +2742112,6 @@
         "name": "CENS"
       },
       {
-        "_id": "60021378",
-        "name": null
-      },
-      {
         "_id": "101457303",
         "name": "Institut d'Astrophysique"
       }
@@ -2745234,10 +2743322,6 @@
         "name": "China University of Geosciences"
       },
       {
-        "_id": "60118967",
-        "name": null
-      },
-      {
         "_id": "60118992",
         "name": "CNRS-International-NTU-Thales Research Alliance (CINTRA)"
       },
@@ -2745352,10 +2743436,6 @@
       {
         "_id": "60015022",
         "name": "Geriatric Research Education and Clinical Center"
-      },
-      {
-        "_id": "60119125",
-        "name": null
       },
       {
         "_id": "117794593",
@@ -2755302,10 +2753382,6 @@
         "name": "Queen Mary University of London"
       },
       {
-        "_id": "60009797",
-        "name": null
-      },
-      {
         "_id": "113068201",
         "name": "Multiple Sclerosis NMR Research Group"
       },
@@ -2760953,10 +2759029,6 @@
         "name": "The City University of New York"
       },
       {
-        "_id": "117556947",
-        "name": null
-      },
-      {
         "_id": "115108624",
         "name": "1 Department of Pediatrics and"
       },
@@ -2761298,10 +2759370,6 @@
       {
         "_id": "60008592",
         "name": "Hong Kong University of Science and Technology"
-      },
-      {
-        "_id": "60006263",
-        "name": null
       },
       {
         "_id": "60089931",
@@ -2761996,10 +2760064,6 @@
         "name": "University of Minnesota Twin Cities"
       },
       {
-        "_id": "122893531",
-        "name": null
-      },
-      {
         "_id": "60028932",
         "name": "Health Sciences at the University of Minnesota"
       },
@@ -2762068,12 +2760132,7 @@
     "_id": "7403049015",
     "orcid": null,
     "name": "Deyan He",
-    "currentAffiliations": [
-      {
-        "_id": "1013263",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60028265",
@@ -2762745,10 +2760804,6 @@
       {
         "_id": "60022183",
         "name": "King Chulalongkorn Memorial Hospital"
-      },
-      {
-        "_id": "117501695",
-        "name": null
       },
       {
         "_id": "115489110",
@@ -2767725,10 +2765780,6 @@
       {
         "_id": "60011001",
         "name": "Kyoto University"
-      },
-      {
-        "_id": "60030236",
-        "name": null
       },
       {
         "_id": "114662672",
@@ -2779611,10 +2777662,6 @@
         "name": "Universitetet i Oslo"
       },
       {
-        "_id": "60121548",
-        "name": null
-      },
-      {
         "_id": "60014232",
         "name": "VA Medical Center"
       },
@@ -2781024,10 +2779071,6 @@
       {
         "_id": "60278898",
         "name": "School of Communications and Information Engineering"
-      },
-      {
-        "_id": "60106769",
-        "name": null
       },
       {
         "_id": "60017592",
@@ -2789718,10 +2787761,6 @@
         "name": "King's College Hospital"
       },
       {
-        "_id": "117154947",
-        "name": null
-      },
-      {
         "_id": "60022046",
         "name": "Manchester Metropolitan University"
       },
@@ -2790531,10 +2788570,6 @@
       {
         "_id": "60108318",
         "name": "NYU Tandon School of Engineering"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60082678",
@@ -2799199,12 +2797234,7 @@
     "_id": "7404409564",
     "orcid": null,
     "name": "Matthias Simon",
-    "currentAffiliations": [
-      {
-        "_id": "118197069",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60015595",
@@ -2805395,10 +2803425,6 @@
       {
         "_id": "60008966",
         "name": "C.S. Mott Children's Hospital"
-      },
-      {
-        "_id": "117355702",
-        "name": null
       },
       {
         "_id": "60030631",
@@ -2818235,10 +2816261,6 @@
         "name": "Johns Hopkins University School of Medicine"
       },
       {
-        "_id": "60016993",
-        "name": null
-      },
-      {
         "_id": "118122807",
         "name": "Evidence-Based Healthcare"
       },
@@ -2826634,10 +2824656,6 @@
       {
         "_id": "117737910",
         "name": "Xerox Palo Alto Research Center Palo Alto"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60117872",
@@ -2854061,10 +2852079,6 @@
     ],
     "pastAffiliations": [
       {
-        "_id": "114743854",
-        "name": null
-      },
-      {
         "_id": "60025278",
         "name": "Tsinghua University"
       },
@@ -2859384,10 +2857398,6 @@
         "name": "Zeenat Qureshi Stroke Institute"
       },
       {
-        "_id": "117545373",
-        "name": null
-      },
-      {
         "_id": "60077414",
         "name": "The University of Toledo Medical Center"
       },
@@ -2859517,10 +2857527,6 @@
       {
         "_id": "60278571",
         "name": "National Institute for Health and Care Research"
-      },
-      {
-        "_id": "60016390",
-        "name": null
       }
     ],
     "biography": null,
@@ -2863817,10 +2861823,6 @@
         "name": "University of Cambridge"
       },
       {
-        "_id": "60120009",
-        "name": null
-      },
-      {
         "_id": "60012754",
         "name": "Cancer Research UK"
       },
@@ -2866159,12 +2864161,7 @@
     "_id": "8548678900",
     "orcid": "0000-0001-8766-6224",
     "name": "Wiesje M. Van Der Flier",
-    "currentAffiliations": [
-      {
-        "_id": "115633939",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60008734",
@@ -2878447,10 +2876444,6 @@
         "name": "Xinjiang University"
       },
       {
-        "_id": "60068577",
-        "name": null
-      },
-      {
         "_id": "60029380",
         "name": "Inner Mongolia University China"
       },
@@ -2878811,12 +2876804,7 @@
     "_id": "8670808400",
     "orcid": "0000-0002-0868-4692",
     "name": "V. Ortiz-Somovilla",
-    "currentAffiliations": [
-      {
-        "_id": "132333716",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60085098",
@@ -2880006,12 +2877994,7 @@
     "_id": "8683414900",
     "orcid": "0000-0002-3669-9154",
     "name": "Dongsang Kim",
-    "currentAffiliations": [
-      {
-        "_id": "127924308",
-        "name": null
-      }
-    ],
+    "currentAffiliations": [],
     "pastAffiliations": [
       {
         "_id": "60023471",
@@ -2890211,10 +2888194,6 @@
         "name": "St. Joseph's Healthcare Hamilton"
       },
       {
-        "_id": "60002306",
-        "name": null
-      },
-      {
         "_id": "101045822",
         "name": "Hamilton"
       },
@@ -2890789,10 +2888768,6 @@
       {
         "_id": "101649092",
         "name": "RCP Trainees Committee"
-      },
-      {
-        "_id": "60008873",
-        "name": null
       },
       {
         "_id": "60010985",
@@ -2892749,10 +2890724,6 @@
         "name": "Department of Radiology, The University of Chicago"
       },
       {
-        "_id": "60118048",
-        "name": null
-      },
-      {
         "_id": "60007541",
         "name": "Pritzker School of Medicine"
       },
@@ -2894599,10 +2892570,6 @@
       {
         "_id": "60029311",
         "name": "University of Southern California"
-      },
-      {
-        "_id": "60021378",
-        "name": null
       },
       {
         "_id": "60025038",
@@ -2900754,10 +2898721,6 @@
         "name": "Medicine"
       },
       {
-        "_id": "117529060",
-        "name": null
-      },
-      {
         "_id": "60009907",
         "name": "H\u00f4pital Saint-Antoine"
       },
@@ -2901981,10 +2899944,6 @@
       {
         "_id": "60102561",
         "name": "University of Pennsylvania School of Nursing"
-      },
-      {
-        "_id": "117473543",
-        "name": null
       }
     ],
     "biography": null,
