@@ -1,6 +1,8 @@
 package it.unipi.lsmsdb.academix.Service;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.EmbeddedInstitutionDTO;
@@ -17,4 +19,5 @@ public interface AuthorService {
     List<EmbeddedInstitutionDTO> getAuthorAffiliations(String id) throws AcademixServiceException;
     void updateAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws AcademixServiceException;
     void deleteAuthorAffiliation(String authorId, String institutionId) throws AcademixServiceException;
+    Collection<Map<String, Object>> distance(String start, String end) throws AcademixServiceException;
 }

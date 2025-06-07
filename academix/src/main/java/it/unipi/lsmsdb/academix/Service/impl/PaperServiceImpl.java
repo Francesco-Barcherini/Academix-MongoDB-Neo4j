@@ -1,6 +1,8 @@
 package it.unipi.lsmsdb.academix.Service.impl;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Map;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -455,6 +457,22 @@ public class PaperServiceImpl implements PaperService {
             throw new AcademixServiceException("Error deleting author from paper: " + e.getMessage(), e);
         } finally {
             session.close();
+        }
+    }
+
+    public Collection<Map<String, Object>> suggestPaper(String paper) throws AcademixServiceException {
+        try {
+            return paperNeo4jDAO.suggestPaper(paper);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
+        }
+    }
+
+    public Collection<Map<String, Object>> suggestPaperPersonalized(String paper, String user) throws AcademixServiceException {
+        try {
+            return paperNeo4jDAO.suggestPaperPersonalized(paper, user);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
         }
     }
 }

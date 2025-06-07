@@ -1,5 +1,8 @@
 package it.unipi.lsmsdb.academix.Service.impl;
 
+import java.util.Collection;
+import java.util.Map;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -131,6 +134,24 @@ public class InstitutionServiceImpl implements InstitutionService {
             throw new AcademixServiceException("Error deleting institution: " + e.getMessage(), e);
         } finally {
             session.close();
+        }
+    }
+
+    @Override
+    public Collection<Map<String, Object>> institutionCollaborations(String institution) throws AcademixServiceException {
+        try {
+            return institutionNeo4jDAO.institutionCollaborations(institution);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public Collection<Map<String, Object>> institutionVenues(String institution) throws AcademixServiceException {
+        try {
+            return institutionNeo4jDAO.institutionVenues(institution);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
         }
     }
 }

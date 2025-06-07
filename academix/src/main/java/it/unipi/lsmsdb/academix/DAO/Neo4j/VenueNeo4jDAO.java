@@ -1,5 +1,8 @@
 package it.unipi.lsmsdb.academix.DAO.Neo4j;
 
+import java.util.Collection;
+import java.util.Map;
+
 import org.springframework.data.neo4j.core.Neo4jClient;
 import org.springframework.stereotype.Repository;
 
@@ -51,6 +54,25 @@ public class VenueNeo4jDAO {
                     .run();
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    public Collection<Map<String, Object>> venueInstitutions(String venue) throws DAOException {
+        String cypherQuery = 
+            "MATCH (:Venue {id: $venue})-[:PUBLISHED]->(p:Paper)<-[:WROTE]-(:Author)-[:AFFILIATED_TO {isCurrent: true}]->(i:Institution) " +
+            "WITH DISTINCT p, i " +
+            "RETURN i.name AS name, i.id AS id, count(*) AS publications " +
+            "ORDER BY publications DESC";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .bind(venue).to("venue")
+                    .fetch()
+                    .all();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error computing institutions: " + e.getMessage(), e);
         }
     }
 }

@@ -1,7 +1,9 @@
 package it.unipi.lsmsdb.academix.Service.impl;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -310,6 +312,15 @@ public class AuthorServiceImpl implements AuthorService {
             throw new AcademixServiceException("Error deleting author affiliation: " + e.getMessage(), e);
         } finally {
             session.close();
+        }
+    }
+
+    @Override
+    public Collection<Map<String, Object>> distance(String start, String end) throws AcademixServiceException {
+        try {
+            return authorNeo4jDAO.distance(start, end);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
         }
     }
 }

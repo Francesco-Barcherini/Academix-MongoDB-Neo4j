@@ -1,6 +1,8 @@
 package it.unipi.lsmsdb.academix.Controller;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -103,6 +105,82 @@ public class GuestController {
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error getting author: " + e.getMessage(), null));
+        }
+    }
+
+    // Paper suggestions
+    @GetMapping("/suggestion/paper")
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> searchPaper(
+        @RequestParam(name = "paper", required = true) String paper
+    ) {
+        try {
+            Collection<Map<String, Object>> a = paperService.suggestPaper(paper);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Suggested papers: ", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error computing suggestions: " + e.getMessage(), null));
+        }
+    }
+
+    // Number of collaborations of a given institution with other institutions
+    @GetMapping("/institution/collaborations")
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> institutionCollaborations(
+        @RequestParam(name = "institution", required = true) String institution
+    ) {
+        try {
+            Collection<Map<String, Object>> a = institutionService.institutionCollaborations(institution);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Collaborations: ", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error computing collaborations: " + e.getMessage(), null));
+        }
+    }
+
+    // Number of publications of a given institution on the various venues
+    @GetMapping("/institution/venues")
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> institutionVenues(
+        @RequestParam(name = "institution", required = true) String institution
+    ) {
+        try {
+            Collection<Map<String, Object>> a = institutionService.institutionVenues(institution);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Venues: ", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error computing venues: " + e.getMessage(), null));
+        }
+    }
+
+    // Number of publications on a given venue by the various institutions
+    @GetMapping("/venue/institutions")
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> venueInstitutions(
+        @RequestParam(name = "venue", required = true) String venue
+    ) {
+        try {
+            Collection<Map<String, Object>> a = venueService.venueInstitutions(venue);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Institutions: ", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error computing institutions: " + e.getMessage(), null));
+        }
+    }
+
+    // Number of publications on a given venue by the various institutions
+    @GetMapping("/author/distance")
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> venueInstitutions(
+        @RequestParam(name = "start", required = true) String start,
+        @RequestParam(name = "end", required = true) String end
+    ) {
+        try {
+            Collection<Map<String, Object>> a = authorService.distance(start, end);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Collaboration distance: ", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error computing collaboration distance: " + e.getMessage(), null));
         }
     }
 

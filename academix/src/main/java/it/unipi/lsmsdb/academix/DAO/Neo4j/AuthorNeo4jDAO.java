@@ -1,6 +1,8 @@
 package it.unipi.lsmsdb.academix.DAO.Neo4j;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.data.neo4j.core.Neo4jClient;
 import org.springframework.stereotype.Repository;
@@ -142,6 +144,27 @@ public class AuthorNeo4jDAO {
         } catch (Exception e) {
             e.printStackTrace();
             throw new DAOException("Error checking if author is linked to paper in Neo4j: " + e.getMessage(), e);
+        }
+    }
+    
+    public Collection<Map<String, Object>> distance(String start, String end) throws DAOException {
+        String cypherQuery = 
+            "MATCH path = SHORTEST 1 (:Author {id: $start})-[:WROTE]-+(:Author {id: $end}) " +
+            "RETURN length(path)/2 AS distance, COLLECT { " +
+            "    MATCH (A:Author) WHERE A IN nodes(path) " +
+            "    RETURN A.name " +
+            "} AS path";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .bind(start).to("start")
+                    .bind(end).to("end")
+                    .fetch()
+                    .all();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error computing distance: " + e.getMessage(), e);
         }
     }
 }
