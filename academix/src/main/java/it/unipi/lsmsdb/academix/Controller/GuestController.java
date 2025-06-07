@@ -168,7 +168,7 @@ public class GuestController {
         }
     }
 
-    // Number of publications on a given venue by the various institutions
+    // Collaboration distance between two authors
     @GetMapping("/author/distance")
     public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> venueInstitutions(
         @RequestParam(name = "start", required = true) String start,
@@ -233,7 +233,7 @@ public class GuestController {
     }
 
     // Add new User
-    @PostMapping("/users")
+    @PostMapping("/user")
     public ResponseEntity<ResponseWrapper<UserDTO>> addUser(@RequestBody UserDTO userDTO) {
         try {
             UserDTO addedUser = userService.addUser(userDTO);
@@ -260,12 +260,12 @@ public class GuestController {
     }
 
     // GET Author's affiliations by author id
-    @GetMapping("/author/affiliations")
+    @GetMapping("/author/{id}/affiliations")
     public ResponseEntity<ResponseWrapper<List<EmbeddedInstitutionDTO>>> getAuthorAffiliations(
-        @RequestParam(name = "authorId", required = true) String authorId
+        @PathVariable String id
     ) {
         try {
-            List<EmbeddedInstitutionDTO> affiliations = authorService.getAuthorAffiliations(authorId);
+            List<EmbeddedInstitutionDTO> affiliations = authorService.getAuthorAffiliations(id);
             return ResponseEntity.status(HttpStatus.FOUND)
                     .body(new ResponseWrapper<>("Author affiliations:", affiliations));
         } catch (AcademixServiceException e) {
