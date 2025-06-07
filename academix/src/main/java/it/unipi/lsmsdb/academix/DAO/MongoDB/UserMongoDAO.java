@@ -83,6 +83,11 @@ public class UserMongoDAO {
         }
     }
 
+    private Boolean isAuthorAlreadyLinked(String authorId) {
+        Query query = new Query(Criteria.where("authorId").is(authorId));
+        return mongoTemplate.exists(query, User.class);
+    }
+
     public void linkUserToAuthor(String userId, String authorId) throws DAOException {
         try {
             User user = repo.findById(userId)
@@ -90,6 +95,11 @@ public class UserMongoDAO {
             
             if (user.getAuthorId() != null) {
                 throw new DAOException("User already linked to an author");
+            }
+
+            // check that no other user is linked to the same author
+            if (isAuthorAlreadyLinked(authorId)) {
+                throw new DAOException("Author already linked to another user");
             }
 
             user.setAuthorId(authorId);
@@ -103,6 +113,11 @@ public class UserMongoDAO {
         try {
             User user = repo.findById(userId)
                 .orElseThrow(() -> new DAOException("User not found"));
+
+            // check that no other user is linked to the same author
+            if (user.getAuthorId() != authorId && isAuthorAlreadyLinked(authorId)) {
+                throw new DAOException("Author already linked to another user");
+            }
 
             user.setAuthorId(authorId);
             repo.save(user);

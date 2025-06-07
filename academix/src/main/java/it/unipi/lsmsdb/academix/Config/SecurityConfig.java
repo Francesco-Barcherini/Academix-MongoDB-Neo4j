@@ -33,6 +33,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/admin/**").hasAnyRole("ADMIN")
                         .requestMatchers("/api/users/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/api/authors/**").hasAnyRole("USER", "ADMIN")
                         .anyRequest().permitAll())
                 .httpBasic(Customizer.withDefaults()); // or .formLogin(Customizer.withDefaults())
 
@@ -52,14 +53,4 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
-    // // TODO: implement a method to get the currently logged user's ID
-    // @Bean
-    // public String getCurrentUserId() {
-    //     // This method can be used to get the current user's ID from the SecurityContext
-        
-    //     Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-    //     CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
-    //     return userDetails.getId();
-    // }
 }
