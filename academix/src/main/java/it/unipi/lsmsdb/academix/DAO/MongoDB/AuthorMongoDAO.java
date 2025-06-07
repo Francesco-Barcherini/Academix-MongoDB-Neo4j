@@ -145,26 +145,26 @@ public class AuthorMongoDAO {
                         //ArrayOperators.SortArray
                         //    .sortArrayOf(
                         AggregationExpression.from( // Necessario in questa versione di spring
-                            MongoExpression.create(": { input: ?0, sortBy: -1}",
+                            MongoExpression.create("$sortArray: { input: ?0, sortBy: -1}",
                                 ArrayOperators.Reduce
                                     .arrayOf("papers")
                                     .withInitialValue(new ArrayList<>())
                                     .reduce(
                                         ArrayOperators.ConcatArrays
-                                            .arrayOf("$")
+                                            .arrayOf("$$value")
                                             .concat(
                                                 ConditionalOperators.Cond
                                                     .when(
                                                         ComparisonOperators.Gte
                                                             .valueOf(
-                                                                DateOperators.Year.yearOf("$.pubDate")
+                                                                DateOperators.Year.yearOf("$$this.pubDate")
                                                             )
                                                             .greaterThanEqualToValue( Year.now().getValue() - (years != null ? years : 5) )
                                                     )
                                                     .thenValueOf(
                                                         ObjectOperators.GetField
                                                             .getField("value")
-                                                            .of(AggregationExpression.from(MongoExpression.create("value: [ \"$.numCitations\" ]")))
+                                                            .of(AggregationExpression.from(MongoExpression.create("value: [ \"$$this.numCitations\" ]")))
                                                     )
                                                     .otherwise(
                                                         new ArrayList<>()
@@ -182,17 +182,17 @@ public class AuthorMongoDAO {
                         //ArrayOperators.SortArray 
                         //    .sortArrayOf(
                         AggregationExpression.from( // Necessario in questa versione di spring
-                            MongoExpression.create(": { input: ?0, sortBy: -1}",
+                            MongoExpression.create("$sortArray: { input: ?0, sortBy: -1}",
                                 ArrayOperators.Reduce
                                     .arrayOf("papers")
                                     .withInitialValue(new ArrayList<>())
                                     .reduce(
                                         ArrayOperators.ConcatArrays
-                                            .arrayOf("$")
+                                            .arrayOf("$$value")
                                             .concat(
                                                 ObjectOperators.GetField
                                                     .getField("value")
-                                                    .of(AggregationExpression.from(MongoExpression.create("value: [ \"$.numCitations\" ]")))
+                                                    .of(AggregationExpression.from(MongoExpression.create("value: [ \"$$this.numCitations\" ]")))
                                             )
                                     )
                             )
@@ -237,7 +237,7 @@ public class AuthorMongoDAO {
                     ).as("allTimei10Index")
                     .sum("citations.allTime").as("allTimeTotalCitations")
                     .count().as("allTimeTotalPublications")
-                    .first("$").as("authorInfo")
+                    .first("$$ROOT").as("authorInfo")
                     .first("citations").as("citations"),
                 SetOperation
                     .set("authorInfo.indexes.allTime.i10Index")
@@ -328,7 +328,7 @@ public class AuthorMongoDAO {
                 ),
                 SetOperation
                     .set("textScore")
-                    .toValueOf(AggregationExpression.from(MongoExpression.create(": \"textScore\""))),
+                    .toValueOf(AggregationExpression.from(MongoExpression.create("$meta: \"textScore\""))),
                 //Aggregation.project(
                 //    "name",
                 //    "textScore"
