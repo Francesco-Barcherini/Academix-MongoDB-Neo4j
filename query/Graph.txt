@@ -1,0 +1,187 @@
+Collaborations with other institutions (given an institution):
+
+MATCH (:Institution {id: "60002746"})<-[:AFFILIATED_TO {isCurrent: true}]-(:Author)-[:WROTE]->(p:Paper)<-[:WROTE]-(:Author)-[:AFFILIATED_TO {isCurrent: true}]->(i:Institution)
+WHERE i.id <> "60002746"
+WITH DISTINCT p, i
+RETURN i AS institution, count(*) AS publications
+ORDER BY publications DESC
+LIMIT 10
+
+
+
+
+
+
+
+
+
+
+Publications by institution (given a venue):
+
+MATCH (:Venue {id: "2"})-[:PUBLISHED]->(p:Paper)<-[:WROTE]-(:Author)-[:AFFILIATED_TO {isCurrent: true}]->(i:Institution)
+WITH DISTINCT p, i
+RETURN i AS institution, count(*) AS publications
+ORDER BY publications DESC
+LIMIT 10
+
+
+
+
+
+
+
+
+
+
+Publications per venue (given an institution):
+
+MATCH (:Institution {id: "60002746"})<-[:AFFILIATED_TO {isCurrent: true}]-(:Author)-[:WROTE]->(p:Paper)
+WITH DISTINCT p AS paper
+MATCH (paper)<-[:PUBLISHED]-(v:Venue)
+RETURN v AS venue, count(*) AS publications
+ORDER BY publications DESC
+LIMIT 10
+
+
+
+
+
+
+
+
+
+
+Collaboration distance between two authors:
+
+MATCH path = SHORTEST 1 (:Author {id: "53664464200"})-[:WROTE]-+(:Author {id: "58626201400"})
+RETURN length(path)/2 AS distance, path
+
+
+
+
+
+
+
+
+
+Recommandations:
+
+MATCH (current_p:Paper {id: "0345491105"})
+CALL (current_p) {
+    MATCH (current_p)-[:CITES]-(neighbor:Paper)
+    RETURN collect(DISTINCT neighbor) AS neighbors
+}
+CALL (current_p, neighbors) {
+        MATCH (current_p)<-[:CITES]-(:Paper)<-[:CITES]-(p_cc:Paper)
+	WHERE NOT p_cc IN neighbors
+        RETURN count(*) * 10 AS points, p_cc AS target_p
+    UNION ALL
+        MATCH (current_p)<-[:CITES]-(:Paper)-[:CITES]->(p_cC:Paper)
+	WHERE NOT p_cC IN neighbors
+        RETURN count(*) * 15 AS points, p_cC AS target_p
+    UNION ALL
+        MATCH (current_p)-[:CITES]->(:Paper)<-[:CITES]-(p_Cc:Paper)
+	WHERE NOT p_Cc IN neighbors
+        RETURN count(*) * 10 AS points, p_Cc AS target_p
+    UNION ALL
+        MATCH (current_p)-[:CITES]->(:Paper)-[:CITES]->(p_CC:Paper)
+	WHERE NOT p_CC IN neighbors
+        RETURN count(*) * 5 AS points, p_CC AS target_p
+    UNION ALL
+        MATCH (current_p)<-[:WROTE]-(A:Author)-[:WROTE]->(p_A:Paper)
+	WHERE NOT p_A IN neighbors
+        MATCH (A)<-[:FOLLOWS]-(u:User)
+        WITH count(*) AS followers, A, p_A
+        RETURN count(*) * 20 + sum(followers) AS points, p_A AS target_p
+    UNION ALL
+        MATCH (current_p)<-[:PUBLISHED]-(:Venue)-[:PUBLISHED]->(p_V:Paper)
+	WHERE NOT p_V IN neighbors
+        RETURN count(*) * 20 AS points, p_V AS target_p
+}
+WITH sum(points) AS points,
+    CASE target_p.pubDate
+        WHEN IS NULL THEN 0
+        ELSE 10 - duration.between(date(target_p.pubDate), date()).years
+    END AS bonus,
+    target_p AS paper
+RETURN points + CASE bonus
+        WHEN <= 0 THEN 0
+        ELSE bonus * 3
+    END, paper
+ORDER BY points DESC
+LIMIT 10
+
+
+
+
+
+
+
+
+
+
+Recommandations (Logged User):
+
+MATCH (current_u:User {id: "664"})
+CALL (current_u) {
+    MATCH (current_u)-[:FOLLOWS]->(:Author)-[:WROTE]->(followed_paper_direct:Paper)
+    RETURN collect(DISTINCT followed_paper_direct) AS followed_papers_direct
+}
+CALL (current_u) {
+    RETURN COLLECT {
+            MATCH (current_u)-[:FOLLOWS]->(:Author)-[:WROTE]->(:Paper)<-[:WROTE]-(:Author)-[:WROTE]->(followed_paper_indirect:Paper)
+            RETURN followed_paper_indirect
+        UNION DISTINCT
+            MATCH (current_u)-[:FOLLOWS]->(:Author)-[:AFFILIATED_TO]->(:Institution)<-[:AFFILIATED_TO]-(:Author)-[:WROTE]->(followed_paper_indirect:Paper)
+            RETURN followed_paper_indirect
+    } AS followed_papers_indirect
+}
+MATCH (current_p:Paper {id: "0345491105"})
+CALL (current_p) {
+    MATCH (current_p)-[:CITES]-(neighbor:Paper)
+    RETURN collect(DISTINCT neighbor) AS neighbors
+}
+CALL (current_p, neighbors) {
+        MATCH (current_p)<-[:CITES]-(:Paper)<-[:CITES]-(p_cc:Paper)
+        WHERE NOT p_cc IN neighbors
+        RETURN count(*) * 10 AS points, p_cc AS target_p
+    UNION ALL
+        MATCH (current_p)<-[:CITES]-(:Paper)-[:CITES]->(p_cC:Paper)
+        WHERE NOT p_cC IN neighbors
+        RETURN count(*) * 15 AS points, p_cC AS target_p
+    UNION ALL
+        MATCH (current_p)-[:CITES]->(:Paper)<-[:CITES]-(p_Cc:Paper)
+        WHERE NOT p_Cc IN neighbors
+        RETURN count(*) * 10 AS points, p_Cc AS target_p
+    UNION ALL
+        MATCH (current_p)-[:CITES]->(:Paper)-[:CITES]->(p_CC:Paper)
+        WHERE NOT p_CC IN neighbors
+        RETURN count(*) * 5 AS points, p_CC AS target_p
+    UNION ALL
+        MATCH (current_p)<-[:WROTE]-(A:Author)-[:WROTE]->(p_A:Paper)
+        WHERE NOT p_A IN neighbors
+        MATCH (A)<-[:FOLLOWS]-(u:User)
+        WITH count(*) AS followers, A, p_A
+        RETURN count(*) * 20 + sum(followers) AS points, p_A AS target_p
+    UNION ALL
+        MATCH (current_p)<-[:PUBLISHED]-(:Venue)-[:PUBLISHED]->(p_V:Paper)
+        WHERE NOT p_V IN neighbors
+        RETURN count(*) * 20 AS points, p_V AS target_p
+}
+WITH sum(points) AS points,
+    CASE target_p.pubDate
+        WHEN IS NULL THEN 0
+        ELSE 10 - duration.between(date(target_p.pubDate), date()).years
+    END AS bonus,
+    CASE
+        WHEN target_p IN followed_papers_direct THEN 500
+        WHEN target_p IN followed_papers_indirect THEN 100
+        ELSE 0
+    END AS follow_bonus,
+    target_p AS paper
+RETURN points + follow_bonus + CASE bonus
+        WHEN <= 0 THEN 0
+        ELSE bonus * 3
+    END AS points, paper
+ORDER BY points DESC
+LIMIT 10
