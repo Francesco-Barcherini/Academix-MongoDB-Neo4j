@@ -21,12 +21,28 @@
     }
     .header {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 20px;
     }
     .header h1 {
       margin: 0;
       font-size: 32px;
       color: #333;
+    }
+    .nav {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+    .nav a {
+      margin-left: 10px;
+      padding: 8px 16px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .nav a:hover {
+      background-color: #0056b3;
     }
     .content-wrapper {
       display: flex;
@@ -42,18 +58,16 @@
       border-radius: 4px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
-    .paper-details {
-      margin-bottom: 40px;
-    }
-    .paper-title {
-      font-size: 28px;
-      margin-bottom: 20px;
-      color: #222;
+    h2 {
+      font-size: 20px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 5px;
+      color: #333;
     }
     .metadata p {
-      margin: 6px 0;
       font-size: 14px;
       color: #555;
+      margin: 6px 0;
     }
     .metadata a {
       color: #007bff;
@@ -62,189 +76,177 @@
     .metadata a:hover {
       text-decoration: underline;
     }
-    .abstract {
-      margin: 20px 0;
-    }
-    .abstract h3 {
-      margin-bottom: 10px;
-      font-size: 20px;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 5px;
-      color: #333;
-    }
     .abstract p {
       font-size: 15px;
       color: #444;
       line-height: 1.6;
     }
-    .article-link {
-      margin: 20px 0;
+    .ref-item, .author-entry {
+      margin-bottom: 20px;
     }
-    .btn {
+    .ref-item h4, .author-entry h4 {
+      font-size: 16px;
+      margin: 0;
+      color: #007bff;
+    }
+    .ref-item p, .author-entry p {
+      font-size: 14px;
+      margin: 4px 0;
+      color: #555;
+    }
+    .ref-item a, .author-entry a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .ref-item a:hover, .author-entry a:hover {
+      text-decoration: underline;
+    }
+    .btn, .edit-btn, .sidebar .btn, .follow-btn {
       display: inline-block;
-      padding: 10px 20px;
+      padding: 8px 14px;
       background-color: #007bff;
-      color: #fff;
+      color: white;
       text-decoration: none;
       border-radius: 4px;
       font-size: 14px;
+      margin-top: 10px;
+      cursor: pointer;
     }
-    .btn:hover {
+    .follow-btn {
+      font-size: 13px;
+      padding: 4px 10px;
+      margin-left: 10px;
+    }
+    .btn:hover, .edit-btn:hover, .sidebar .btn:hover, .follow-btn:hover {
       background-color: #0056b3;
     }
-    .section {
-      margin-bottom: 30px;
-    }
-    .section h3 {
-      font-size: 20px;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 5px;
-      margin-bottom: 10px;
-      color: #333;
-    }
-    .ref-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid #eee;
-      font-size: 14px;
-    }
-    .ref-item a {
-      color: #007bff;
-      text-decoration: none;
-    }
-    .ref-item a:hover {
-      text-decoration: underline;
-    }
-    /* Sidebar Recommendations – structure like index.html */
     .sidebar h2 {
-      font-size: 20px;
-      margin-bottom: 10px;
-      color: #333;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 5px;
-    }
-    .recommendations {
-      margin-bottom: 20px;
-    }
-    .recommendations h3 {
-      font-size: 16px;
-      margin: 10px 0;
-      color: #007bff;
+      margin-top: 0;
     }
     .recommendation-item {
-      margin-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .recommendation-item h4 {
+      font-size: 16px;
+      margin: 0;
+      color: #007bff;
     }
     .recommendation-item p {
       font-size: 14px;
       margin: 4px 0;
       color: #555;
     }
-    .sidebar .btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 8px;
-      margin-top: 10px;
-      background-color: #007bff;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 4px;
-      font-size: 14px;
-    }
-    .sidebar .btn:hover {
-      background-color: #0056b3;
-    }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Header -->
+    <div class="nav">
+      <a href="home.html">Home</a>
+      <a href="login.html">Login</a>
+    </div>
     <div class="header">
       <h1>Academix</h1>
     </div>
     <div class="content-wrapper">
       <div class="main-content">
-        <!-- Paper Details -->
-        <div class="paper-details">
-          <h2 class="paper-title">Exploring the Impact of AI on Modern Research</h2>
-          <div class="metadata">
-            <p><strong>Authors:</strong>
-              <a href="#">Dr. Alice Johnson</a>,
-              <a href="#">Prof. John Doe</a>,
-              <a href="#">Dr. Sarah Lee</a>
-            </p>
-            <p><strong>University:</strong> <a href="#">University of Science</a></p>
-            <p><strong>Journal:</strong> <a href="#">Journal of Innovative Research</a></p>
-            <p><strong>Publication Date:</strong> April 3, 2025</p>
-            <p><strong>Number of Pages:</strong> 12</p>
-            <p><strong>Number of Citations:</strong> <a href="#">345</a></p>
-            <p><strong>Keywords:</strong> Artificial Intelligence, Research, Innovation, Technology</p>
+        <h2>A class of membrane proteins shaping the tubular endoplasmic reticulum</h2>
+
+        <div class="metadata">
+          <p><strong>Venue:</strong> <a href="#">Cell</a></p>
+          <p><strong>Publication Date:</strong> 2006/02/10</p>
+          <p><strong>Pages:</strong> 13</p>
+          <p><strong>Citations:</strong> <a href="#">3</a></p>
+          <p><strong>Topics:</strong> <a href="#">Biochemistry, Genetics and Molecular Biology</a></p>
+        </div>
+
+        <div class="abstract">
+          <h2>Abstract</h2>
+          <p>
+            How is the characteristic shape of a membrane bound organelle achieved? We have used an in vitro system to address the mechanism by which the tubular network of the endoplasmic reticulum (ER) is generated and maintained. Based on the inhibitory effect of sulfhydryl reagents and antibodies, network formation in vitro requires the integral membrane protein Rtn4a/NogoA, a member of the ubiquitous reticulon family. Both in yeast and mammalian cells, the reticulons are largely restricted to the tubular ER and are excluded from the continuous sheets of the nuclear envelope and peripheral ER... 
+          </p>
+        </div>
+
+        <div class="section">
+          <h2>Author</h2>
+          <div class="author-entry">
+            <h4><a href="#">Gia K. Voeltz</a><button class="follow-btn">Follow</button></h4>
+            <p>University of Colorado Boulder</p>
           </div>
-          <div class="abstract">
-            <h3>Abstract</h3>
-            <p>
-              This paper explores the transformative impact of artificial intelligence on modern research methods and knowledge dissemination. It highlights the challenges and opportunities posed by AI in academic environments, suggesting new approaches for integrating technology in research.
-            </p>
+          <div class="author-entry">
+            <h4><a href="#">William A. Prinz</a><button class="follow-btn">Follow</button></h4>
+            <p>UT Southwestern Medical School</p>
           </div>
-          <div class="article-link">
-            <a href="#" class="btn">Read Full Article</a>
+          <div class="author-entry">
+            <h4><a href="#">Yoko Shibata</a><button class="follow-btn">Follow</button></h4>
+            <p>Harvard Medical School, Howard Hughes Medical Institute</p>
+          </div>
+          <div class="author-entry">
+            <h4><a href="#">Julia M. Rist</a><button class="follow-btn">Follow</button></h4>
+            <p>Howard Hughes Medical Institute</p>
+          </div>
+          <div class="author-entry">
+            <h4><a href="#">Tom A. Rapoport</a><button class="follow-btn">Follow</button></h4>
+            <p>Harvard Medical School</p>
           </div>
         </div>
-        <!-- References Section -->
-        <div class="section references">
-          <h3>References</h3>
+
+        <a class="btn" href="https://doi.org/10.1016/j.cell.2005.11.047">Read Full Article</a>
+        <button class="edit-btn">Edit Paper</button>
+
+        <div class="section">
+          <h2>References</h2>
           <div class="ref-item">
-            <a href="#">Understanding Machine Learning</a>
-            <a href="#">Dr. Emily Clark</a>
+            <h4><a href="#">Understanding ER Membrane Dynamics</a></h4>
+            <p>2015/03/12 | Citations: <a href="#">34</a> | Venue: <a href="#">Molecular Cell</a></p>
+            <p><a href="#">Dr. Lina Vogel</a>, <a href="#">Dr. Han Li</a></p>
           </div>
           <div class="ref-item">
-            <a href="#">Advancements in Neural Networks</a>
-            <a href="#">Prof. Michael Brown</a>
+            <h4><a href="#">Curvature Proteins and Tubule Formation</a></h4>
+            <p>2012/07/21 | Citations: <a href="#">21</a> | Venue: <a href="#">Journal of Cell Biology</a></p>
+            <p><a href="#">Prof. Alan Murphy</a>, <a href="#">Dr. Sophia Green</a></p>
           </div>
         </div>
-        <!-- Referenced By Section -->
-        <div class="section referenced-by">
-          <h3>Referenced By</h3>
+
+        <div class="section">
+          <h2>Referenced By</h2>
           <div class="ref-item">
-            <a href="#">Innovative Approaches in Data Science</a>
-            <a href="#">Dr. Robert Wilson</a>
+            <h4><a href="#">ER Shape and Protein Partitioning</a></h4>
+            <p>2019/09/03 | Citations: <a href="#">15</a> | Venue: <a href="#">Cell Reports</a></p>
+            <p><a href="#">Dr. Marco Lenz</a>, <a href="#">Dr. Omar Reyes</a></p>
           </div>
           <div class="ref-item">
-            <a href="#">Emerging Trends in Computational Research</a>
-            <a href="#">Prof. Laura Smith</a>
+            <h4><a href="#">Morphogenic Proteins in Yeast</a></h4>
+            <p>2020/01/10 | Citations: <a href="#">18</a> | Venue: <a href="#">Yeast Cell Review</a></p>
+            <p><a href="#">Prof. Silvia Huang</a>, <a href="#">Dr. Nina Zhang</a></p>
           </div>
         </div>
       </div>
+
       <aside class="sidebar">
-        <div class="recommendations">
-          <h2>Recommended Papers</h2>
-          <div class="recommendation-item">
-            <h3>Paper Title 1: Exploring Quantum Computing</h3>
-            <p class="author">By: Dr. Alice Johnson</p>
-            <a href="#" class="btn">View Paper</a>
-          </div>
-          <div class="recommendation-item">
-            <h3>Paper Title 2: Machine Learning in Healthcare</h3>
-            <p class="author">By: Prof. John Doe</p>
-            <a href="#" class="btn">View Paper</a>
-          </div>
-          <div class="recommendation-item">
-            <h3>Paper Title 3: Advances in Neural Networks</h3>
-            <p class="author">By: Dr. Sarah Lee</p>
-            <a href="#" class="btn">View Paper</a>
-          </div>
+        <h2>Recommended Papers</h2>
+        <div class="recommendation-item">
+          <h4><a href="#">Topology of ER Membranes</a></h4>
+          <p>2020/06/15 | Citations: <a href="#">12</a> | Venue: <a href="#">Journal of Molecular Biology</a></p>
+          <p><a href="#">Dr. Helen Cho</a>, <a href="#">Dr. Mina Seo</a></p>
+          <a href="#" class="btn">View Paper</a>
         </div>
-        <div class="recommendations">
-          <h2>Recommended Authors</h2>
-          <div class="recommendation-item">
-            <h3>Tizio Caio</h3>
-            <a href="#" class="btn">View Author</a>
-          </div>
-          <div class="recommendation-item">
-            <h3>Caio Tizio</h3>
-            <a href="#" class="btn">View Author</a>
-          </div>
+        <div class="recommendation-item">
+          <h4><a href="#">Protein Partitioning and Organelle Shape</a></h4>
+          <p>2021/08/04 | Citations: <a href="#">9</a> | Venue: <a href="#">Cell Structure Review</a></p>
+          <p><a href="#">Prof. Kamal Singh</a></p>
+          <a href="#" class="btn">View Paper</a>
+        </div>
+
+        <h2>Recommended Authors</h2>
+        <div class="recommendation-item">
+          <h4><a href="#">Dr. Helen Cho</a></h4>
+          <p>Massachusetts Institute of Technology, EMBL Heidelberg</p>
+          <a href="#" class="btn">View Author</a>
+        </div>
+        <div class="recommendation-item">
+          <h4><a href="#">Prof. Kamal Singh</a></h4>
+          <p>University of Tokyo, Max Planck Institute for Biophysics</p>
+          <a href="#" class="btn">View Author</a>
         </div>
       </aside>
     </div>
