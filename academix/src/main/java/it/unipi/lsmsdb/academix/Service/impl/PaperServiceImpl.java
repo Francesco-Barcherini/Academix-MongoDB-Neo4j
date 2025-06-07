@@ -3,8 +3,13 @@ package it.unipi.lsmsdb.academix.Service.impl;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.mongodb.client.ClientSession;
+import com.mongodb.client.MongoClient;
 
 import it.unipi.lsmsdb.academix.DAO.MongoDB.AuthorMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.InstitutionMongoDAO;
@@ -29,7 +34,7 @@ import lombok.AllArgsConstructor;
 @Service
 @AllArgsConstructor
 public class PaperServiceImpl implements PaperService {
-
+    private static final Logger LOGGER = LoggerFactory.getLogger(PaperServiceImpl.class);
     @Autowired
     private final PaperMongoDAO paperMongoDAO;
     @Autowired
@@ -40,9 +45,13 @@ public class PaperServiceImpl implements PaperService {
     private final AuthorMongoDAO authorMongoDAO;
     @Autowired
     private final InstitutionMongoDAO institutionMongoDAO;
+    private final MongoClient mongoClient;
 
     public PaperDTO addPaper(PaperDTO paperDTO) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             // Check redundancies
             paperDTO.setAuthors(new ArrayList<>());
             paperDTO.setNumCitations(0L);
@@ -52,26 +61,25 @@ public class PaperServiceImpl implements PaperService {
             paperDTO.setId(paperMongoDAO.addPaper(paperDTO).getId());
             // Save the paper in Neo4j
             paperNeo4jDAO.addPaper(paperDTO);
-
+            neo4j = true;
+            session.commitTransaction();
             return paperDTO;
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Paper {} was added to Neo4j but not to MongoDB. Please check the data consistency.", paperDTO.getTitle());
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error saving paper: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
-    // @Override
-    // public PaperDTO getPaperById(String id) throws AcademixServiceException {
-    //     try {
-    //         Paper paper = paperMongoDAO.getPaperById(id)
-    //                 .orElseThrow(() -> new AcademixServiceException("Paper not found"));
-    //         return toPaperDTO(paper);
-    //     } catch (DAOException e) {
-    //         throw new AcademixServiceException("Error retrieving paper: " + e.getMessage(), e);
-    //     }
-    // }
-
     public int addPaperVenue(String paperId, String venueId) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             // Check if the paper and venue exist in MongoDB
             Paper paper = paperMongoDAO.getPaperById(paperId)
                     .orElseThrow(() -> new AcademixServiceException("Paper not found"));
@@ -87,15 +95,25 @@ public class PaperServiceImpl implements PaperService {
             paperMongoDAO.addPaper(paper);
 
             // Add the relationship in Neo4j
-            return paperNeo4jDAO.addPaperVenue(paperId, venueId);
-
+            int res = paperNeo4jDAO.addPaperVenue(paperId, venueId);
+            neo4j = true;
+            session.commitTransaction();
+            return res;
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Venue {} was added to Neo4j but not to MongoDB. Please check the data consistency.", venueId);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error adding venue to paper: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
     public void setPaperNumCitations(String paperId) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
         try {
+            session.startTransaction();
             // retrieve the number of citations from Neo4j
             Long numCitations = paperNeo4jDAO.getNumPaperCitations(paperId);
             if (numCitations == null) {
@@ -110,9 +128,13 @@ public class PaperServiceImpl implements PaperService {
 
             // Update the number of citations in MongoDB Authors
             authorMongoDAO.updateNumCitations(paperId, numCitations);
+            session.commitTransaction();
 
         } catch (DAOException e) {
+            session.abortTransaction();
             throw new AcademixServiceException("Error updating paper citations: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
@@ -130,12 +152,17 @@ public class PaperServiceImpl implements PaperService {
             return newRels;
 
         } catch (DAOException e) {
+            // consistency error
+            LOGGER.error("Paper {} was cited in Neo4j but not in MongoDB. Please check the data consistency.", citedPaperId);
             throw new AcademixServiceException("Error adding cited paper: " + e.getMessage(), e);
         }
     }
 
     public int addPaperAuthor(String paperId, String authorId, List<String> affiliations) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             // check if the paper and author exist in MongoDB
             Paper paper = paperMongoDAO.getPaperById(paperId)
                     .orElseThrow(() -> new AcademixServiceException("Paper not found"));
@@ -187,10 +214,19 @@ public class PaperServiceImpl implements PaperService {
             authorMongoDAO.addPaperToAuthor(author, updatedPaper);
 
             // Add the relationship in Neo4j
-            return paperNeo4jDAO.addPaperAuthor(paperId, authorId);
+            int res = paperNeo4jDAO.addPaperAuthor(paperId, authorId);
+            neo4j = true;
+            session.commitTransaction();
+            return res;
 
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Author {} was added to Neo4j but not to MongoDB. Please check the data consistency.", authorId);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error adding author to paper: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
@@ -248,38 +284,61 @@ public class PaperServiceImpl implements PaperService {
 
     @Override
     public PaperDTO updatePaper(String id, PaperDTO paperDTO) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
             Paper paper = paperMongoDAO.updatePaper(id, paperDTO);
             PaperDTO updatedPaperDTO = toPaperDTO(paper);
-            // Update the paper in Neo4j
-            paperNeo4jDAO.updatePaper(updatedPaperDTO);
             
             // Update Authors.papers
             authorMongoDAO.updatePapers(id, updatedPaperDTO);
+
+            // Update the paper in Neo4j
+            paperNeo4jDAO.updatePaper(updatedPaperDTO);
+            neo4j = true;
+            session.commitTransaction();
             
             return updatedPaperDTO;
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Paper {} was updated in Neo4j but not in MongoDB. Please check the data consistency.", paperDTO.getTitle());
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error updating paper: " + e.getMessage(), e);
         }
     }
 
     @Override
     public void deletePaper(String id) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             // Delete the paper from MongoDB
             paperMongoDAO.deletePaper(id);
-            // Delete the paper from Neo4j
-            paperNeo4jDAO.deletePaper(id);
             // Remove the paper from all authors
             authorMongoDAO.removePapers(id);
+            // Delete the paper from Neo4j
+            paperNeo4jDAO.deletePaper(id);
+            neo4j = true;
+            session.commitTransaction();
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Paper with ID {} was deleted in Neo4j but not in MongoDB. Please check the data consistency.", id);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error deleting paper: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
     @Override
     public void deletePaperVenue(String paperId, String venueId) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             // Check if the paper exists in MongoDB
             Paper paper = paperMongoDAO.getPaperById(paperId)
                     .orElseThrow(() -> new AcademixServiceException("Paper not found"));
@@ -292,9 +351,17 @@ public class PaperServiceImpl implements PaperService {
 
             // Remove the relationship in Neo4j
             paperNeo4jDAO.deletePaperVenue(paperId, venueId);
+            neo4j = true;
+            session.commitTransaction();
 
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Venue {} was deleted from Neo4j but not from MongoDB. Please check the data consistency.", venueId);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error deleting venue from paper: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
@@ -323,6 +390,7 @@ public class PaperServiceImpl implements PaperService {
             // Update the number of citations in MongoDB
             setPaperNumCitations(citedPaperId);
         } catch (DAOException e) {
+            LOGGER.error("Cited paper {} was deleted in Neo4j but not in MongoDB. Please check the data consistency.", citedPaperId);
             throw new AcademixServiceException("Error deleting cited paper: " + e.getMessage(), e);
         }
     }
@@ -346,9 +414,10 @@ public class PaperServiceImpl implements PaperService {
         // delete the relationship in Neo4j
         // update Paper.authors in MongoDB (pull)
         // update Author.papers in MongoDB (pull)
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
-            // Delete the relationship in Neo4j
-            paperNeo4jDAO.deletePaperAuthor(paperId, authorId);
+            session.startTransaction();
 
             // Update the paper in MongoDB
             Paper paper = paperMongoDAO.getPaperById(paperId)
@@ -366,8 +435,19 @@ public class PaperServiceImpl implements PaperService {
                     .toList());
             authorMongoDAO.addAuthor(author);
 
+            // Delete the relationship in Neo4j
+            paperNeo4jDAO.deletePaperAuthor(paperId, authorId);
+            neo4j = true;
+            session.commitTransaction();
+
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Author {} was deleted from Neo4j but not from MongoDB. Please check the data consistency.", authorId);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error deleting author from paper: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 }

@@ -3,8 +3,13 @@ package it.unipi.lsmsdb.academix.Service.impl;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.mongodb.client.ClientSession;
+import com.mongodb.client.MongoClient;
 
 import it.unipi.lsmsdb.academix.DAO.MongoDB.AuthorMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.InstitutionMongoDAO;
@@ -24,6 +29,7 @@ import lombok.AllArgsConstructor;
 @Service
 @AllArgsConstructor
 public class AuthorServiceImpl implements AuthorService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(AuthorServiceImpl.class);
     @Autowired
     private final AuthorMongoDAO authorMongoDAO;
     @Autowired
@@ -34,9 +40,13 @@ public class AuthorServiceImpl implements AuthorService {
     private final PaperMongoDAO paperMongoDAO;
     @Autowired
     private final UserMongoDAO userMongoDAO;
+    private final MongoClient mongoClient;
 
     public AuthorDTO addAuthor(AuthorDTO authorDTO) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             authorDTO.setCurrentAffiliations(new ArrayList<>());
             authorDTO.setPastAffiliations(new ArrayList<>());
             authorDTO.setPapers(new ArrayList<>());
@@ -44,10 +54,18 @@ public class AuthorServiceImpl implements AuthorService {
             authorDTO.setId(authorMongoDAO.addAuthor(authorDTO).getId());
             // Save the author in Neo4j
             authorNeo4jDAO.addAuthor(authorDTO);
+            neo4j = true;
+            session.commitTransaction();
 
             return authorDTO;
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Author {} was added to Neo4j but not to MongoDB. Please check the data consistency.", authorDTO.getName());
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error saving author: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
@@ -74,7 +92,10 @@ public class AuthorServiceImpl implements AuthorService {
     }
 
     public int addAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             // Check if author and Institution exist in MongoDB
             Author author = authorMongoDAO.getAuthorById(authorId)
                     .orElseThrow(() -> new AcademixServiceException("Author not found"));
@@ -138,10 +159,19 @@ public class AuthorServiceImpl implements AuthorService {
             // Save the updated author in MongoDB
             authorMongoDAO.addAuthor(author);
 
-            return authorNeo4jDAO.addAuthorAffiliation(authorId, institutionId, isCurrent);
+            int res = authorNeo4jDAO.addAuthorAffiliation(authorId, institutionId, isCurrent);
+            neo4j = true;
+            session.commitTransaction();
+            return res;
 
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Author affiliation for author {} and institution {} was added to Neo4j but not to MongoDB. Please check the data consistency.", authorId, institutionId);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error adding author affiliation: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
@@ -164,34 +194,57 @@ public class AuthorServiceImpl implements AuthorService {
 
     @Override
     public AuthorDTO updateAuthor(String id, AuthorDTO authorDTO) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             Author author = authorMongoDAO.updateAuthor(id, authorDTO);
             AuthorDTO updatedAuthorDTO = toAuthorDTO(author);
-            // Update the author in Neo4j
-            authorNeo4jDAO.updateAuthor(id, updatedAuthorDTO);
             
             paperMongoDAO.updateAuthors(id, updatedAuthorDTO);
 
+            // Update the author in Neo4j
+            authorNeo4jDAO.updateAuthor(id, updatedAuthorDTO);
+            neo4j = true;
+            session.commitTransaction();
+
             return updatedAuthorDTO;
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Author {} was updated in Neo4j but not in MongoDB. Please check the data consistency.", authorDTO.getName());
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error updating author: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
 
     @Override
     public void deleteAuthor(String id) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             // Delete the author from MongoDB
             authorMongoDAO.deleteAuthor(id);
-            // Delete the author from Neo4j
-            authorNeo4jDAO.deleteAuthor(id);
             // Delete the author's papers from MongoDB
             paperMongoDAO.removeAuthors(id);
             // Set User.authorId to null in MongoDB
             userMongoDAO.removeAuthorIdFromUsers(id);
+            // Delete the author from Neo4j
+            authorNeo4jDAO.deleteAuthor(id);
+            neo4j = true;
+            session.commitTransaction();
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Author with ID {} was deleted in Neo4j but not in MongoDB. Please check the data consistency.", id);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error deleting author: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
@@ -215,27 +268,48 @@ public class AuthorServiceImpl implements AuthorService {
             throws AcademixServiceException {
         // move the affiliation from current to past or vice versa
         // update the :AFFILIATED_TO.isCurrent property in Neo4j
+
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
+            session.startTransaction();
             authorMongoDAO.updateAuthorAffiliation(authorId, institutionId, isCurrent);
             authorNeo4jDAO.updateAuthorAffiliation(authorId, institutionId, isCurrent);
+            neo4j = true;
+            session.commitTransaction();
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Author affiliation for author {} and institution {} was updated in Neo4j but not in MongoDB. Please check the data consistency.", authorId, institutionId);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error updating author affiliation: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 
 
     @Override
     public void deleteAuthorAffiliation(String authorId, String institutionId) throws AcademixServiceException {
+        ClientSession session = mongoClient.startSession();
+        Boolean neo4j = false;
         try {
             // Delete the affiliation from MongoDB
             authorMongoDAO.deleteAuthorAffiliation(authorId, institutionId);
-            // Delete the affiliation from Neo4j
-            authorNeo4jDAO.deleteAuthorAffiliation(authorId, institutionId);
             // Delete Papers.authors.affiliations
             paperMongoDAO.removeAuthorAffiliation(authorId, institutionId);
-
+            // Delete the affiliation from Neo4j
+            authorNeo4jDAO.deleteAuthorAffiliation(authorId, institutionId);
+            neo4j = true;
+            session.commitTransaction();
         } catch (DAOException e) {
+            if (neo4j) {
+                LOGGER.error("Author affiliation for author {} and institution {} was deleted in Neo4j but not in MongoDB. Please check the data consistency.", authorId, institutionId);
+            }
+            session.abortTransaction();
             throw new AcademixServiceException("Error deleting author affiliation: " + e.getMessage(), e);
+        } finally {
+            session.close();
         }
     }
 }
