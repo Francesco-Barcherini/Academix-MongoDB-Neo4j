@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Author Profile - Academix</title>
   <style>
     body {
@@ -35,7 +35,6 @@
     .main-content {
       flex: 2;
     }
-    /* Smaller fixed lateral sidebar */
     .sidebar {
       width: 300px;
       background-color: #f9f9f9;
@@ -56,237 +55,150 @@
       font-size: 28px;
       color: #222;
     }
-    .follow-btn {
-      padding: 10px 20px;
+    .follow-btn, .edit-btn, .sidebar .btn {
+      padding: 8px 14px;
       background-color: #007bff;
       color: #fff;
       border: none;
       border-radius: 4px;
       cursor: pointer;
-      font-size: 14px;
-    }
-    .follow-btn:hover {
-      background-color: #0056b3;
-    }
-    .basic-details p {
-      margin: 4px 0;
-      font-size: 14px;
-      color: #555;
-    }
-    .basic-details a {
-      color: #007bff;
+      font-size: 13px;
+      display: inline-block;
+      text-align: center;
       text-decoration: none;
     }
-    .basic-details a:hover {
-      text-decoration: underline;
+    .follow-btn:hover, .edit-btn:hover, .sidebar .btn:hover {
+      background-color: #0056b3;
+    }
+    .basic-details p, .biography p, .metrics p, .affiliations p, .papers .paper-item small, .coauthors li, .recommendation-item p {
+      font-size: 14px;
+      color: #555;
+      margin: 4px 0;
     }
     .section {
       margin-bottom: 30px;
     }
-    .section h3 {
+    .section h3, .sidebar h2 {
       font-size: 20px;
       border-bottom: 1px solid #ddd;
       padding-bottom: 5px;
       margin-bottom: 10px;
       color: #333;
-    }
-    .biography p {
-      font-size: 15px;
-      line-height: 1.6;
-      color: #444;
-    }
-    .metrics p {
-      font-size: 14px;
-      margin: 4px 0;
-      color: #555;
     }
     .papers .paper-item {
-      padding: 10px 0;
-      border-bottom: 1px solid #eee;
+      margin-bottom: 12px;
     }
-    .papers .paper-item a {
-      font-size: 16px;
+    .papers .paper-item a, .coauthors a, .affiliations a, .recommendation-item a {
       color: #007bff;
       text-decoration: none;
     }
-    .papers .paper-item a:hover {
+    .papers .paper-item a:hover, .coauthors a:hover, .affiliations a:hover, .recommendation-item a:hover {
       text-decoration: underline;
     }
-    .papers .paper-item small {
-      display: block;
-      color: #777;
-      margin-top: 4px;
-    }
-    .papers .paper-item a.journal-link {
-      font-size: 14px;
-    }
-    .coauthors ul {
-      list-style: none;
-      padding: 0;
-    }
-    .coauthors li {
-      margin: 5px 0;
-    }
-    .coauthors a {
-      color: #007bff;
-      text-decoration: none;
-      font-size: 14px;
-    }
-    .coauthors a:hover {
-      text-decoration: underline;
-    }
-    .affiliations p {
-      margin: 4px 0;
-      font-size: 14px;
-      color: #555;
-    }
-    .affiliations a {
-      color: #007bff;
-      text-decoration: none;
-    }
-    .affiliations a:hover {
-      text-decoration: underline;
-    }
-    /* Sidebar Recommendations – structure like index.html */
-    .sidebar h2 {
-      font-size: 20px;
-      margin-bottom: 10px;
-      color: #333;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 5px;
-    }
-    .recommendations {
-      margin-bottom: 20px;
-    }
-    .recommendations h3 {
-      font-size: 16px;
-      margin: 10px 0;
-      color: #007bff;
+    .coauthors .follow-btn {
+      font-size: 12px;
+      padding: 4px 8px;
+      margin-left: 6px;
     }
     .recommendation-item {
-      margin-bottom: 10px;
+      margin-bottom: 20px;
     }
-    .recommendation-item p {
-      font-size: 14px;
-      margin: 4px 0;
-      color: #555;
-    }
-    .sidebar .btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 8px;
-      margin-top: 10px;
-      background-color: #007bff;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 4px;
-      font-size: 14px;
-    }
-    .sidebar .btn:hover {
-      background-color: #0056b3;
+    .recommendation-item h4 {
+      font-size: 16px;
+      margin: 0;
+      color: #007bff;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Header -->
     <div class="header">
       <h1>Academix</h1>
     </div>
     <div class="content-wrapper">
       <div class="main-content">
-        <!-- Profile Information -->
         <div class="profile-info">
           <div class="basic-details">
-            <h2>John Doe</h2>
-            <p><strong>University/Institution:</strong> <a href="#">University of Science</a></p>
-            <p><strong>Nationality:</strong> American</p>
-            <p><strong>Birth Date:</strong> January 1, 1970</p>
+            <h2>Jianbin Zhang</h2>
+            <p><strong>ORCID:</strong> <a href="#">0000-0002-9471-5678</a></p>
           </div>
           <button class="follow-btn">Follow</button>
         </div>
-        <!-- Biography Section -->
+
         <div class="section biography">
           <h3>Biography</h3>
-          <p>
-            John Doe is a renowned researcher in the field of Artificial Intelligence and Data Science. With over two decades of experience, he has contributed to numerous pioneering studies and has a significant impact on modern research methodologies.
-          </p>
+          <p>Jianbin Zhang is a researcher in tropical agriculture and biotechnology, contributing to plant transformation and fruit ripening studies.</p>
         </div>
-        <!-- Metrics Section -->
+
+        <div class="section affiliations">
+          <h3>Current Affiliations</h3>
+          <p><a href="#">Chinese Academy of Tropical Agricultural Sciences</a></p>
+          <p><a href="#">Hainan Institute for Tropical Agricultural Resources</a></p>
+          <p><a href="#">Yunnan Agricultural University</a></p>
+        </div>
+
+        <div class="section affiliations">
+          <h3>Past Affiliations</h3>
+          <p><a href="#">Ministry of Agriculture of the People's Republic of China</a></p>
+          <p><a href="#">The Institute of Tropical Bioscience and Biotechnology</a></p>
+        </div>
+
+        <button class="edit-btn">Edit Profile</button>
+
         <div class="section metrics">
           <h3>Metrics</h3>
-          <p><strong>h-index:</strong> 45</p>
-          <p><strong>Number of References:</strong> <a href="#">120</a></p>
+          <p><strong>h-index:</strong> 7</p>
+          <p><strong>Total Citations:</strong> <a href="#">10</a></p>
+          <p><strong>i10-index:</strong> 1</p>
         </div>
-        <!-- Papers Section -->
+
         <div class="section papers">
           <h3>Papers</h3>
           <div class="paper-item">
-            <a href="#">Exploring AI in Modern Research</a>
-            <small>
-              Citations: 150 | Published: 2020 | Journal: 
-              <a href="#" class="journal-link">Journal of Innovative Research</a>
-            </small>
+            <a href="paper.html">Efficient regeneration and genetic transformation platform applicable to five Musa varieties</a>
+            <small>2017/01/01 | Citations: <a href="#">3</a> | Venue: <a href="#">Plant Science Today</a> | Authors: <a href="#">Jianbin Zhang</a>, <a href="#">Wei Liu</a></small>
           </div>
           <div class="paper-item">
-            <a href="#">Advancements in Data Analytics</a>
-            <small>
-              Citations: 200 | Published: 2019 | Journal: 
-              <a href="#" class="journal-link">Data Science Today</a>
-            </small>
+            <a href="paper.html">Transcription factor MaMADS36 plays a central role in regulating banana fruit ripening</a>
+            <small>2021/10/26 | Citations: <a href="#">1</a> | Venue: <a href="#">Fruit Biology Journal</a> | Authors: <a href="#">Jianbin Zhang</a>, <a href="#">Limei Wu</a></small>
           </div>
-          <div class="paper-item">
-            <a href="#">Neural Networks and Deep Learning</a>
-            <small>
-              Citations: 180 | Published: 2021 | Journal: 
-              <a href="#" class="journal-link">Computational Intelligence</a>
-            </small>
-          </div>
+          <button class="edit-btn">Edit Papers</button>
         </div>
-        <!-- Coauthors Section -->
+
         <div class="section coauthors">
           <h3>Coauthors</h3>
           <ul>
-            <li><a href="#">Dr. Alice Johnson</a></li>
-            <li><a href="#">Prof. Michael Brown</a></li>
-            <li><a href="#">Dr. Sarah Lee</a></li>
+            <li><a href="#">Wei Liu</a> (South China Agricultural University) <button class="follow-btn">Follow</button></li>
+            <li><a href="#">Limei Wu</a> (Chinese Academy of Tropical Agricultural Sciences) <button class="follow-btn">Follow</button></li>
+            <li><a href="#">Tianyu Huang</a> (Yunnan University) <button class="follow-btn">Follow</button></li>
           </ul>
         </div>
-        <!-- Affiliations Section -->
-        <div class="section affiliations">
-          <h3>Affiliations</h3>
-          <p><strong><a href="#">University of Science</a>:</strong> 2010 - Present</p>
-          <p><strong><a href="#">Institute of Advanced Research</a>:</strong> 2005 - 2010</p>
-        </div>
       </div>
+
       <aside class="sidebar">
         <div class="recommendations">
           <h2>Recommended Papers</h2>
           <div class="recommendation-item">
-            <h3>Paper Title 1: Exploring Quantum Computing</h3>
-            <p class="author">By: Dr. Alice Johnson</p>
+            <h4><a href="#">CRISPR-Cas9 in Plant Systems</a></h4>
+            <p>2023/07/01 | Citations: <a href="#">22</a> | Venue: <a href="#">Genetic Tools Review</a> | Authors: <a href="#">Dr. Sunil Prakash</a></p>
             <a href="#" class="btn">View Paper</a>
           </div>
           <div class="recommendation-item">
-            <h3>Paper Title 2: Machine Learning in Healthcare</h3>
-            <p class="author">By: Prof. John Doe</p>
-            <a href="#" class="btn">View Paper</a>
-          </div>
-          <div class="recommendation-item">
-            <h3>Paper Title 3: Advances in Neural Networks</h3>
-            <p class="author">By: Dr. Sarah Lee</p>
+            <h4><a href="#">Tissue Culture Advances</a></h4>
+            <p>2022/11/14 | Citations: <a href="#">17</a> | Venue: <a href="#">Plant Methods</a> | Authors: <a href="#">Dr. Fiona Zhang</a></p>
             <a href="#" class="btn">View Paper</a>
           </div>
         </div>
-        <div class="recommendations">
+        <div class="recommendations" style="margin-top: 30px;">
           <h2>Recommended Authors</h2>
           <div class="recommendation-item">
-            <h3>Tizio Caio</h3>
+            <h4><a href="#">Dr. Sunil Prakash</a></h4>
+            <p>Indian Agricultural Research Institute, International Plant Genetics Center</p>
             <a href="#" class="btn">View Author</a>
           </div>
           <div class="recommendation-item">
-            <h3>Caio Tizio</h3>
+            <h4><a href="#">Dr. Fiona Zhang</a></h4>
+            <p>Peking University, Institute of Biological Studies</p>
             <a href="#" class="btn">View Author</a>
           </div>
         </div>
