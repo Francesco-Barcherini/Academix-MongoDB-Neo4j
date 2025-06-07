@@ -128,4 +128,20 @@ public class AuthorNeo4jDAO {
             throw new DAOException("Error deleting author affiliation in Neo4j: " + e.getMessage(), e);
         }
     }
+
+    public Boolean isAuthorOfPaper(String authorId, String paperId) throws DAOException {
+        String cypherQuery = "MATCH (a:Author {id: $authorId})-[:WROTE]->(p:Paper {id: $paperId}) RETURN COUNT(p) > 0 AS exists";
+        try {
+            return neo4jClient.query(cypherQuery)
+                .bind(authorId).to("authorId")
+                .bind(paperId).to("paperId")
+                .fetchAs(Boolean.class)
+                .mappedBy((typeSystem, record) -> record.get("exists").asBoolean())
+                .one()
+                .orElse(false);
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error checking if author is linked to paper in Neo4j: " + e.getMessage(), e);
+        }
+    }
 }
