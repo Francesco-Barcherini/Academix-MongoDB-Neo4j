@@ -18,6 +18,7 @@ import it.unipi.lsmsdb.academix.DAO.MongoDB.VenueMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.Neo4j.PaperNeo4jDAO;
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
 import it.unipi.lsmsdb.academix.DTO.AuthorPreviewDTO;
+import it.unipi.lsmsdb.academix.DTO.EmbeddedAuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.EmbeddedVenueDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperPreviewDTO;
@@ -265,8 +266,14 @@ public class PaperServiceImpl implements PaperService {
         paperDTO.setKeyWords(paper.getKeyWords());
         paperDTO.setTopics(paper.getTopics());
         paperDTO.setNumCitations(paper.getNumCitations());
-        paperDTO.setLink(paper.getLink());
         paperDTO.setVenue(paper.getVenue() != null ? new EmbeddedVenueDTO(paper.getVenue().getId(), paper.getVenue().getName()) : null);
+        paperDTO.setLink(paper.getLink());
+
+        paperDTO.setAuthors(paper.getAuthors() != null ? 
+            paper.getAuthors().stream()
+                .map(author -> new EmbeddedAuthorDTO(author))
+                .toList() 
+                : null);
         return paperDTO;
     }
 
