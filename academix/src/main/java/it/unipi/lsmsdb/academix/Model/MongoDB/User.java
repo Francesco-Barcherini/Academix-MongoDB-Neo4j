@@ -6,6 +6,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import it.unipi.lsmsdb.academix.DTO.UserDTO;
 
@@ -18,6 +19,7 @@ import lombok.Data;
 @Document(collection = "Users")
 public class User {
     @Id
+    @JsonProperty("_id")
     private String id;
     private String username;
     private String passwordHash;
