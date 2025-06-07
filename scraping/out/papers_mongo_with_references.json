@@ -5582,10 +5582,6 @@
           {
             "_id": "60016060",
             "name": "Universit\u00e4t Augsburg"
-          },
-          {
-            "_id": "132337755",
-            "name": null
           }
         ]
       },
@@ -19983,10 +19979,6 @@
         "_id": "7003894184",
         "name": "Agn\u00e8s Chapel",
         "affiliations": [
-          {
-            "_id": "60011447",
-            "name": null
-          },
           {
             "_id": "60104653",
             "name": "Universit\u00e9 Grenoble Alpes"
@@ -34913,12 +34905,7 @@
       {
         "_id": "7101634220",
         "name": "Christopher L. Gillberg",
-        "affiliations": [
-          {
-            "_id": "113209787",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "7102892249",
@@ -66622,12 +66609,7 @@
       {
         "_id": "7004979199",
         "name": "Teun Boekhout",
-        "affiliations": [
-          {
-            "_id": "119696871",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "57197862473",
@@ -109795,12 +109777,7 @@
       {
         "_id": "7003582969",
         "name": "Andries Kalsbeek",
-        "affiliations": [
-          {
-            "_id": "101297925",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "6603581864",
@@ -110734,12 +110711,7 @@
       {
         "_id": "56513578300",
         "name": "Arman M.D. Qamar",
-        "affiliations": [
-          {
-            "_id": "132340601",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "16417973600",
@@ -123474,12 +123446,7 @@
       {
         "_id": "7005456155",
         "name": "Kinya Otsu",
-        "affiliations": [
-          {
-            "_id": "60016372",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "36060730600",
@@ -157185,12 +157152,7 @@
       {
         "_id": "7004979199",
         "name": "Teun Boekhout",
-        "affiliations": [
-          {
-            "_id": "119696871",
-            "name": null
-          }
-        ]
+        "affiliations": []
       }
     ],
     "references": [],
@@ -223039,12 +223001,7 @@
       {
         "_id": "7403049015",
         "name": "Deyan He",
-        "affiliations": [
-          {
-            "_id": "1013263",
-            "name": null
-          }
-        ]
+        "affiliations": []
       }
     ],
     "references": [
@@ -232762,12 +232719,7 @@
       {
         "_id": "8548678900",
         "name": "Wiesje M. Van Der Flier",
-        "affiliations": [
-          {
-            "_id": "115633939",
-            "name": null
-          }
-        ]
+        "affiliations": []
       }
     ],
     "references": [
@@ -238649,12 +238601,7 @@
       {
         "_id": "54382095100",
         "name": "Peter B.R. Nisbet-Jones",
-        "affiliations": [
-          {
-            "_id": "132340707",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "7006532784",
@@ -275949,12 +275896,7 @@
       {
         "_id": "57212853616",
         "name": "C. Maria Kim",
-        "affiliations": [
-          {
-            "_id": "60028084",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "7101720309",
@@ -276024,12 +275966,7 @@
       {
         "_id": "55607180200",
         "name": "Paola Fuentes-Claramonte",
-        "affiliations": [
-          {
-            "_id": "113826128",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "6507958284",
@@ -294704,12 +294641,7 @@
       {
         "_id": "8548678900",
         "name": "Wiesje M. Van Der Flier",
-        "affiliations": [
-          {
-            "_id": "115633939",
-            "name": null
-          }
-        ]
+        "affiliations": []
       }
     ],
     "references": [
@@ -319340,12 +319272,7 @@
       {
         "_id": "7404409564",
         "name": "Matthias Simon",
-        "affiliations": [
-          {
-            "_id": "118197069",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "7801668852",
@@ -376289,12 +376216,7 @@
       {
         "_id": "36662856700",
         "name": "Lien H. Phun",
-        "affiliations": [
-          {
-            "_id": "60271837",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "7003914111",
@@ -385400,12 +385322,7 @@
       {
         "_id": "55725608500",
         "name": "Shin ichiro Sato",
-        "affiliations": [
-          {
-            "_id": "116538341",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "7202113022",
@@ -393009,12 +392926,7 @@
       {
         "_id": "7101754765",
         "name": "Harold E. Varmus",
-        "affiliations": [
-          {
-            "_id": "1030251",
-            "name": null
-          }
-        ]
+        "affiliations": []
       }
     ],
     "references": [],
@@ -412424,12 +412336,7 @@
       {
         "_id": "57204296403",
         "name": "Julien Bogousslavsky",
-        "affiliations": [
-          {
-            "_id": "114944481",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "59575392400",
@@ -441384,12 +441291,7 @@
       {
         "_id": "6505788456",
         "name": "Olga Rounova",
-        "affiliations": [
-          {
-            "_id": "106211960",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "56246573200",
@@ -494625,12 +494527,7 @@
       {
         "_id": "55725608500",
         "name": "Shin ichiro Sato",
-        "affiliations": [
-          {
-            "_id": "116538341",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "55218605300",
@@ -495845,10 +495742,6 @@
         "_id": "57961026800",
         "name": "Mohammed Ahmed Sadeq",
         "affiliations": [
-          {
-            "_id": "132341189",
-            "name": null
-          },
           {
             "_id": "60273009",
             "name": "College of Medicine"
@@ -498453,12 +498346,7 @@
       {
         "_id": "57202698032",
         "name": "Takashi Nakajima",
-        "affiliations": [
-          {
-            "_id": "100406195",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "15755641300",
@@ -500410,12 +500298,7 @@
       {
         "_id": "57202698032",
         "name": "Takashi Nakajima",
-        "affiliations": [
-          {
-            "_id": "100406195",
-            "name": null
-          }
-        ]
+        "affiliations": []
       }
     ],
     "references": [
@@ -508928,12 +508811,7 @@
       {
         "_id": "25638161700",
         "name": "Robert D. Clark",
-        "affiliations": [
-          {
-            "_id": "100498251",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "57200275906",
@@ -621498,12 +621376,7 @@
       {
         "_id": "57192274419",
         "name": "Marek Grzelczak",
-        "affiliations": [
-          {
-            "_id": "101271040",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "6701734726",
@@ -633709,12 +633582,7 @@
       {
         "_id": "8670808400",
         "name": "V. Ortiz-Somovilla",
-        "affiliations": [
-          {
-            "_id": "132333716",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "55637985600",
@@ -655293,12 +655161,7 @@
       {
         "_id": "8548678900",
         "name": "Wiesje M. Van Der Flier",
-        "affiliations": [
-          {
-            "_id": "115633939",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "57209647590",
@@ -662417,12 +662280,7 @@
       {
         "_id": "14826116800",
         "name": "Marie Tosolini",
-        "affiliations": [
-          {
-            "_id": "116239930",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "7401438215",
@@ -682831,12 +682689,7 @@
       {
         "_id": "8683414900",
         "name": "Dongsang Kim",
-        "affiliations": [
-          {
-            "_id": "127924308",
-            "name": null
-          }
-        ]
+        "affiliations": []
       },
       {
         "_id": "7102791328",
