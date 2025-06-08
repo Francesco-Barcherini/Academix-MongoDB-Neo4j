@@ -115,7 +115,7 @@ public class GuestController {
     ) {
         try {
             Collection<Map<String, Object>> a = authorService.authorCollaborators(author);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Collaborators:", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -145,7 +145,7 @@ public class GuestController {
     ) {
         try {
             Collection<Map<String, Object>> a = authorService.suggestAuthor(author);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Suggested authors: ", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)

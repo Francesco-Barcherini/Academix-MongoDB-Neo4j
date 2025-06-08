@@ -254,7 +254,7 @@ public class RegisteredUserController {
                         .body(new ResponseWrapper<>("You are not allowed to see this user's suggestions.", null));
             }
             Collection<Map<String, Object>> a = authorService.suggestAuthorPersonalized(author, userId);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Suggested author: ", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -274,7 +274,7 @@ public class RegisteredUserController {
                         .body(new ResponseWrapper<>("You are not allowed to see this user's news.", null));
             }
             Collection<Map<String, Object>> a = paperService.news(userId, since);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("New papers: ", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
