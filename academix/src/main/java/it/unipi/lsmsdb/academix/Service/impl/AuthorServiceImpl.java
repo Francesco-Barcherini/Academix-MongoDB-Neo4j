@@ -296,6 +296,7 @@ public class AuthorServiceImpl implements AuthorService {
         ClientSession session = mongoClient.startSession();
         Boolean neo4j = false;
         try {
+            session.startTransaction();
             // Delete the affiliation from MongoDB
             authorMongoDAO.deleteAuthorAffiliation(authorId, institutionId);
             // Delete Papers.authors.affiliations

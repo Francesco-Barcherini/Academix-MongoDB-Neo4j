@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import it.unipi.lsmsdb.academix.DTO.AuthorPreviewDTO;
+import it.unipi.lsmsdb.academix.DTO.EmbeddedAuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.EmbeddedInstitutionDTO;
 import it.unipi.lsmsdb.academix.DTO.InstitutionDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
@@ -320,10 +320,10 @@ public class GuestController {
 
     // GET Authors :WROTE Paper by paper id (List<AuthorPreviewDTO>)
     @GetMapping("/paper/{id}/authors")
-    public ResponseEntity<ResponseWrapper<List<AuthorPreviewDTO>>> getPaperAuthors(
+    public ResponseEntity<ResponseWrapper<List<EmbeddedAuthorDTO>>> getPaperAuthors(
         @PathVariable String id) {
         try {
-            List<AuthorPreviewDTO> authors = paperService.getPaperAuthors(id);
+            List<EmbeddedAuthorDTO> authors = paperService.getPaperAuthors(id);
             return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Authors of the paper:", authors));
         } catch (AcademixServiceException e) {

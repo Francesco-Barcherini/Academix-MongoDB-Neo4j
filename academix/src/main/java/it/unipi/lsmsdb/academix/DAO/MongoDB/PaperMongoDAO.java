@@ -31,6 +31,9 @@ import org.springframework.data.mongodb.util.aggregation.TestAggregationContext;
 import org.springframework.stereotype.Repository;
 
 import com.mongodb.BasicDBObject;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.UpdateOptions;
+import com.mongodb.client.model.Updates;
 
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
 import it.unipi.lsmsdb.academix.DTO.AuthorDTO;
@@ -377,20 +380,30 @@ public class PaperMongoDAO {
         // Update the name of the institution whose id in the array Papers.authors.affiliations
         // is equal to the id passed as parameter
 
-        Query query = new Query(Criteria.where("authors.affiliations._id").is(id));
-        Update update = new Update().set("authors.affiliations.$.name", name);
-        try {
-            mongoTemplate.updateMulti(query, update, Paper.class);
+     try {
+        UpdateOptions options = new UpdateOptions().arrayFilters(List.of(
+            new Document("aff._id", id)
+        ));
+
+        mongoTemplate.getCollection("Papers")
+            .updateMany(
+                Filters.elemMatch("authors.affiliations", Filters.eq("_id", id)),
+                Updates.set("authors.$[].affiliations.$[aff].name", name),
+                options
+            );
         } catch (Exception e) {
             throw new DAOException("Error updating authors affiliations: " + e.getMessage(), e);
         }
     }
+    //
 
     public void removeAuthorsAffiliations(String id) throws DAOException {
-        Query query = new Query(Criteria.where("authors.affiliations._id").is(id));
-        Update update = new Update().pull("authors.affiliations", new Query(Criteria.where("_id").is(id)));
         try {
-            mongoTemplate.updateMulti(query, update, Paper.class);
+            mongoTemplate.getCollection("Papers")
+                .updateMany(
+                    Filters.elemMatch("authors.affiliations", Filters.eq("_id", id)),
+                    Updates.pull("authors.$[].affiliations", new Document("_id", id))
+                );
         } catch (Exception e) {
             throw new DAOException("Error removing authors affiliations: " + e.getMessage(), e);
         }
@@ -408,7 +421,6 @@ public class PaperMongoDAO {
             paper.setNumPages(paperDTO.getNumPages());
             paper.setKeyWords(paperDTO.getKeyWords());
             paper.setTopics(paperDTO.getTopics());
-            paper.setNumCitations(paperDTO.getNumCitations());
             paper.setLink(paperDTO.getLink());
             return repo.save(paper);
         } catch (Exception e) {

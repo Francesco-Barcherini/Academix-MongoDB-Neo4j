@@ -23,6 +23,10 @@ public class AuthServiceImpl implements AuthService {
         public CustomUserDetails getCurrentUserDetails() throws AcademixServiceException {
             try {
                 Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+                Object principal = auth.getPrincipal();
+                if (!(principal instanceof CustomUserDetails)) {
+                    throw new AcademixServiceException("User not authenticated or invalid user details");
+                }
                 CustomUserDetails userDetails = (CustomUserDetails) auth.getPrincipal();
                 if (userDetails == null) {
                     throw new AcademixServiceException("User not authenticated");
@@ -74,5 +78,14 @@ public class AuthServiceImpl implements AuthService {
                 return true; // Admin can access any paper
             }
             return isUserLinkedToPaper(paperId);
+        }
+
+        @Override
+        public Boolean isUserLinkedToAuthorOrAdmin(String authorId) throws AcademixServiceException {
+            CustomUserDetails userDetails = getCurrentUserDetails();
+            if (userDetails.getIsAdmin()) {
+                return true; // Admin can access any author
+            }
+            return isUserLinkedToAuthor(authorId);
         }
 }
