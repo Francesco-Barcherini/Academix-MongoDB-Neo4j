@@ -108,6 +108,56 @@
       margin: 0;
       color: #007bff;
     }
+
+    /* New styles for metrics controls and collaboration distance */
+    .metrics-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .metrics-controls input {
+      padding: 6px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .metrics-controls .btn {
+      padding: 6px 12px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .metrics-controls .btn:hover {
+      background-color: #0056b3;
+    }
+    .collaboration-distance input {
+      padding: 6px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      margin-right: 10px;
+    }
+    .collaboration-distance .btn {
+      padding: 6px 12px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .collaboration-distance .btn:hover {
+      background-color: #0056b3;
+    }
+    #distance-result ul {
+      list-style: disc inside;
+      padding-left: 20px;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -147,9 +197,24 @@
 
         <div class="section metrics">
           <h3>Metrics</h3>
-          <p><strong>h-index:</strong> 7</p>
-          <p><strong>Total Citations:</strong> <a href="#">10</a></p>
-          <p><strong>i10-index:</strong> 1</p>
+
+          <!-- Controls for last-n-years or overall -->
+          <div class="metrics-controls">
+            <label for="metrics-n">Last n years:</label>
+            <input type="number" id="metrics-n" min="1" placeholder="e.g. 5" />
+            <button class="btn" id="load-metrics">Apply</button>
+          </div>
+
+          <!-- Example results -->
+          <div id="metrics-results">
+            <p><strong>h-index (last <span id="metrics-n-display">5</span> years):</strong> 5</p>
+            <p><strong>Total Citations (last <span id="metrics-n-display">5</span> years):</strong> <a href="#">8</a></p>
+            <p><strong>i10-index (last <span id="metrics-n-display">5</span> years):</strong> 1</p>
+            <hr />
+            <p><strong>h-index (overall):</strong> 7</p>
+            <p><strong>Total Citations (overall):</strong> <a href="#">10</a></p>
+            <p><strong>i10-index (overall):</strong> 1</p>
+          </div>
         </div>
 
         <div class="section papers">
@@ -173,6 +238,31 @@
             <li><a href="#">Tianyu Huang</a> (Yunnan University) <button class="follow-btn">Follow</button></li>
           </ul>
         </div>
+
+        <!-- New collaboration distance section -->
+        <div class="section collaboration-distance">
+          <h3>Collaboration Distance</h3>
+          <label for="distance-author">Select Author:</label>
+          <input list="coauthor-list" id="distance-author" placeholder="Search author..." />
+          <datalist id="coauthor-list">
+            <option value="Wei Liu" />
+            <option value="Limei Wu" />
+            <option value="Tianyu Huang" />
+            <!-- more authors as needed -->
+          </datalist>
+          <button class="btn" id="compute-distance">Compute Distance</button>
+
+          <!-- Example result path -->
+          <div id="distance-result">
+            <p>Collaboration path:</p>
+            <ul>
+              <li><a href="#" class="link">Jianbin Zhang</a></li>
+              <li><a href="#" class="link">Wei Liu</a></li>
+              <li><a href="#" class="link">Limei Wu</a></li>
+            </ul>
+          </div>
+        </div>
+
       </div>
 
       <aside class="sidebar">

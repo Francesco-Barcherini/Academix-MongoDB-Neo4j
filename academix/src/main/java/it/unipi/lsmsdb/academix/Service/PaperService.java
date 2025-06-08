@@ -28,4 +28,5 @@ public interface PaperService {
     public Collection<Map<String, Object>> suggestPaper(String paper) throws AcademixServiceException;
     public Collection<Map<String, Object>> suggestPaperPersonalized(String paper, String user) throws AcademixServiceException;
     public Collection<Map<String, Object>> news(String user, String since) throws AcademixServiceException;
+    Map<String, Long> getTotalCounts() throws AcademixServiceException;
 }

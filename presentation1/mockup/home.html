@@ -122,19 +122,19 @@
     .results, .rankings {
       margin-top: 20px;
     }
-    .paper-result, .author-result {
+    .paper-result, .author-result, .publication-result {
       background-color: #f9f9f9;
       border-radius: 6px;
       padding: 12px;
       margin-bottom: 12px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     }
-    .paper-result h3, .author-result h3 {
+    .paper-result h3, .author-result h3, .publication-result h3 {
       margin: 0;
       font-size: 18px;
       color: #333;
     }
-    .paper-result p, .author-result p {
+    .paper-result p, .author-result p, .publication-result p {
       margin: 5px 0;
       font-size: 14px;
       color: #555;
@@ -162,7 +162,6 @@
   </style>
 </head>
 <body>
-
   <div class="container">
     <!-- Navigation -->
     <div class="nav-buttons">
@@ -212,20 +211,108 @@
     <div class="section">
       <h2>Statistics</h2>
       <div class="stats-grid">
-        <div class="stat-box"><h3>102,345</h3><p>Papers</p></div>
-        <div class="stat-box"><h3>25,879</h3><p>Authors</p></div>
-        <div class="stat-box"><h3>2,100</h3><p>Institutions</p></div>
-        <div class="stat-box"><h3>1,278</h3><p>Venues</p></div>
-        <div class="stat-box"><h3>1,528,216</h3><p>Users</p></div>
+        <div class="stat-box">
+          <h3><a href="#" class="link">102,345</a></h3>
+          <p>Papers</p>
+        </div>
+        <div class="stat-box">
+          <h3><a href="#" class="link">25,879</a></h3>
+          <p>Authors</p>
+        </div>
+        <div class="stat-box">
+          <h3><a href="#" class="link">2,100</a></h3>
+          <p>Institutions</p>
+        </div>
+        <div class="stat-box">
+          <h3><a href="#" class="link">1,278</a></h3>
+          <p>Venues</p>
+        </div>
+        <div class="stat-box">
+          <h3><a href="#" class="link">1,528,216</a></h3>
+          <p>Users</p>
+        </div>
       </div>
     </div>
 
-    <!-- Rankings -->
+    <!-- Institution Topics Ranking -->
     <div class="section rankings">
-      <h2>Top Rankings</h2>
-      <p><strong>Top Institutions for AI:</strong> MIT, Stanford University, Tsinghua University</p>
-      <p><strong>Top Topics for Harvard University:</strong> Genetics, Neuroscience, Oncology</p>
-      <p><strong>Top Venues for Bioinformatics:</strong> Nature Genetics, BMC Bioinformatics, Bioinformatics</p>
+      <h2>Institution Topics Ranking</h2>
+      <div class="filters">
+        <div>
+          <label for="topics-from-year">From Year:</label>
+          <input type="number" id="topics-from-year" min="1900" max="2025" />
+        </div>
+        <div>
+          <label for="topics-to-year">To Year:</label>
+          <input type="number" id="topics-to-year" min="1900" max="2025" />
+        </div>
+        <div>
+          <button type="button" id="load-topics-ranking">Apply Filters</button>
+        </div>
+      </div>
+      <div id="institution-topics-ranking">
+        <div class="institution-ranking">
+          <h3><a href="#" class="link">Tetra Tech Coffey</a></h3>
+          <ul>
+            <li>Health, Toxicology and Mutagenesis: <a href="#" class="link">1</a></li>
+            <li>Pollution: <a href="#" class="link">1</a></li>
+            <li>Waste Management and Disposal: <a href="#" class="link">1</a></li>
+            <li>Environmental Engineering: <a href="#" class="link">1</a></li>
+            <li>Environmental Chemistry: <a href="#" class="link">1</a></li>
+          </ul>
+        </div>
+        <div class="institution-ranking">
+          <h3><a href="#" class="link">Executive Board of the Health Ministers' Council for Cooperation Council States</a></h3>
+          <ul>
+            <li>Public Health, Environmental and Occupational Health: <a href="#" class="link">1</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Institutions Ranking -->
+    <div class="section rankings">
+      <h2>Top Institutions Ranking</h2>
+      <div class="filters">
+      <div>
+        <label for="institution-topic-filter">Topic:</label>
+        <input list="topic-list" id="institution-topic-filter" placeholder="e.g. AI, Bioinformatics" />
+      </div>
+      <div>
+        <label for="inst-from-year">From Year:</label>
+        <input type="number" id="inst-from-year" min="1900" max="2025" />
+      </div>
+      <div>
+        <label for="inst-to-year">To Year:</label>
+        <input type="number" id="inst-to-year" min="1900" max="2025" />
+      </div>
+      <div>
+        <button type="button" id="load-institutions-ranking">Apply Filters</button>
+      </div>
+      </div>
+      <div id="top-institutions-ranking">
+      <div class="institution-summary">
+        <h3><a href="#" class="link">University of Science and Technology of China</a></h3>
+        <p>
+        Publications: <a href="#" class="link">5</a> |
+        Citations: <a href="#" class="link">9</a>
+        </p>
+      </div>
+      <div class="institution-summary">
+        <h3><a href="#" class="link">Marwadi University</a></h3>
+        <p>
+        Publications: <a href="#" class="link">3</a> |
+        Citations: <a href="#" class="link">8</a>
+        </p>
+      </div>
+      <div class="institution-summary">
+        <h3><a href="#" class="link">King Saud University</a></h3>
+        <p>
+        Publications: <a href="#" class="link">2</a> |
+        Citations: <a href="#" class="link">8</a>
+        </p>
+      </div>
+      </div>
     </div>
 
     <!-- Paper Search Results -->
@@ -234,15 +321,27 @@
 
       <div class="paper-result">
         <h3><a href="paper.html" class="link">Membrane proteins shaping the endoplasmic reticulum</a></h3>
-        <p>Authors: <a href="#" class="link">Gia K. Voeltz</a>, <a href="#" class="link">William A. Prinz</a></p>
-        <p>Published: 2006-02-10 | <a href="#" class="link">Citations: 3</a> | Venue: <a href="#" class="link">Cell</a></p>
+        <p>
+          Authors:
+          <a href="#" class="link">Gia K. Voeltz</a>,
+          <a href="#" class="link">William A. Prinz</a>
+        </p>
+        <p>
+          Published: <a href="#" class="link">2006-02-10</a> |
+          <a href="#" class="link">Citations: 3</a> |
+          Venue: <a href="#" class="link">Cell</a>
+        </p>
         <p>Topics: <a href="#" class="link">Biochemistry</a></p>
       </div>
 
       <div class="paper-result">
         <h3><a href="paper.html" class="link">Transcription factors in banana ripening</a></h3>
         <p>Authors: <a href="#" class="link">Jianbin Zhang</a></p>
-        <p>Published: 2021-10-26 | <a href="#" class="link">Citations: 1</a> | Venue: <a href="#" class="link">Plant Journal</a></p>
+        <p>
+          Published: <a href="#" class="link">2021-10-26</a> |
+          <a href="#" class="link">Citations: 1</a> |
+          Venue: <a href="#" class="link">Plant Journal</a>
+        </p>
         <p>Topics: <a href="#" class="link">Botany</a></p>
       </div>
     </div>
@@ -252,15 +351,51 @@
       <h2>Search Results - Authors</h2>
 
       <div class="author-result">
-        <h3><a href="author.html" class="link">Jianbin Zhang</a><a href="#" class="btn-follow">Follow</a></h3>
-        <p>Affiliations: <a href="#" class="link">Chinese Academy of Tropical Agricultural Sciences</a></p>
+        <h3>
+          <a href="author.html" class="link">Jianbin Zhang</a>
+          <a href="#" class="btn-follow">Follow</a>
+        </h3>
+        <p>
+          Affiliations:
+          <a href="#" class="link">Chinese Academy of Tropical Agricultural Sciences</a>
+        </p>
       </div>
 
       <div class="author-result">
-        <h3><a href="#" class="link">Maria Rossi</a><a href="#" class="btn-follow">Follow</a></h3>
-        <p>Affiliations: <a href="#" class="link">University of Milan</a>, <a href="#" class="link">CNR Italy</a></p>
+        <h3>
+          <a href="#" class="link">Maria Rossi</a>
+          <a href="#" class="btn-follow">Follow</a>
+        </h3>
+        <p>
+          Affiliations:
+          <a href="#" class="link">University of Milan</a>,
+          <a href="#" class="link">CNR Italy</a>
+        </p>
       </div>
     </div>
+
+    <!-- Last Publications -->
+    <div class="section results">
+      <h2>Last Publications</h2>
+      <div class="filters">
+        <div>
+          <label for="since-date">Since Date:</label>
+          <input type="date" id="since-date" />
+        </div>
+        <div>
+          <button type="button" id="load-last-publications">Load Last Publications</button>
+        </div>
+      </div>
+      <div id="last-publications-results">
+        <!-- Results will be injected here. Example entry: -->
+        <div class="publication-result">
+          <h3><a href="#" class="link">Real-Time Systems Technologies</a></h3>
+          <p>Published: <a href="#" class="link">2025-06-01</a></p>
+          <p>Authors: <a href="#" class="link">John Doe</a>, <a href="#" class="link">Mary Watson</a></p>
+        </div>
+      </div>
+    </div>
+
   </div>
 </body>
 </html>

@@ -332,4 +332,73 @@ public class GuestController {
         }
     }
 
+    // GET total number of entities: Papers, Authors, Institutions, Venues, Users
+    @GetMapping("/count")
+    public ResponseEntity<ResponseWrapper<Map<String, Long>>> getTotalCounts() {
+        try {
+            Map<String, Long> counts = paperService.getTotalCounts();
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body(new ResponseWrapper<>("Total counts of entities:", counts));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting total counts: " + e.getMessage(), null));
+        }
+    }
+
+    // GET Institution details by id
+    @GetMapping("/institution/{id}/counts")
+    public ResponseEntity<ResponseWrapper<org.bson.Document>> getInstitutionCounts(
+        @PathVariable String id) {
+        try {
+            org.bson.Document counts = institutionService.getInstitutionCounts(id);
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body(new ResponseWrapper<>("Institution counts:", counts));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting institution details: " + e.getMessage(), null));
+        }
+    }
+
+    // GET Institution's currently affiliated authors
+    @GetMapping("/institution/{id}/authors")
+    public ResponseEntity<ResponseWrapper<List<EmbeddedAuthorDTO>>> getInstitutionAuthors(
+        @PathVariable String id) {
+        try {
+            List<EmbeddedAuthorDTO> authors = institutionService.getInstitutionAuthors(id);
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body(new ResponseWrapper<>("Currently affiliated authors:", authors));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting institution authors: " + e.getMessage(), null));
+        }
+    }
+
+    // GET Venue's total papers, citatinos and authors
+    @GetMapping("/venue/{id}/counts")
+    public ResponseEntity<ResponseWrapper<org.bson.Document>> getVenueCounts(
+        @PathVariable String id) {
+        try {
+            org.bson.Document counts = venueService.getVenueCounts(id);
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body(new ResponseWrapper<>("Venue counts:", counts));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting venue details: " + e.getMessage(), null));
+        }
+    }
+
+    // GET Venue's published papers ordered by publication date
+    @GetMapping("/venue/{id}/papers")
+    public ResponseEntity<ResponseWrapper<List<PaperPreviewDTO>>> getVenuePapers(
+        @PathVariable String id) {
+        try {
+            List<PaperPreviewDTO> papers = venueService.getVenuePapers(id);
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body(new ResponseWrapper<>("Papers published in the venue:", papers));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting venue papers: " + e.getMessage(), null));
+        }
+    }
+
 }

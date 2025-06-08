@@ -1,8 +1,10 @@
 package it.unipi.lsmsdb.academix.Service.impl;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 
+import org.bson.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -15,6 +17,7 @@ import it.unipi.lsmsdb.academix.DAO.MongoDB.InstitutionMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.PaperMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.Neo4j.InsititutionNeo4jDAO;
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
+import it.unipi.lsmsdb.academix.DTO.EmbeddedAuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.InstitutionDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Institution;
 import it.unipi.lsmsdb.academix.Service.InstitutionService;
@@ -152,6 +155,25 @@ public class InstitutionServiceImpl implements InstitutionService {
             return institutionNeo4jDAO.institutionVenues(institution);
         } catch (DAOException e) {
             throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public Document getInstitutionCounts(String id) {
+        try {
+            return institutionNeo4jDAO.getInstitutionCounts(id);
+        } catch (DAOException e) {
+            LOGGER.error("Error retrieving institution counts: {}", e.getMessage());
+            return new Document();
+        }
+    }
+
+    @Override
+    public List<EmbeddedAuthorDTO> getInstitutionAuthors(String id) throws AcademixServiceException {
+        try {
+            return institutionNeo4jDAO.getInstitutionAuthors(id);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error retrieving institution authors: " + e.getMessage(), e);
         }
     }
 }

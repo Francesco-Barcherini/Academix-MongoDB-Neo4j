@@ -1,8 +1,10 @@
 package it.unipi.lsmsdb.academix.Service.impl;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 
+import org.bson.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -14,6 +16,7 @@ import it.unipi.lsmsdb.academix.DAO.MongoDB.PaperMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.VenueMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.Neo4j.VenueNeo4jDAO;
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
+import it.unipi.lsmsdb.academix.DTO.PaperPreviewDTO;
 import it.unipi.lsmsdb.academix.DTO.VenueDTO;
 import it.unipi.lsmsdb.academix.Model.MongoDB.Venue;
 import it.unipi.lsmsdb.academix.Service.VenueService;
@@ -136,6 +139,24 @@ public class VenueServiceImpl implements VenueService {
             return venueNeo4jDAO.venueInstitutions(venue);
         } catch (DAOException e) {
             throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public Document getVenueCounts(String id) throws AcademixServiceException {
+        try {
+            return venueNeo4jDAO.getVenueCounts(id);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error retrieving venue counts: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public List<PaperPreviewDTO> getVenuePapers(String id) throws AcademixServiceException {
+    try {
+            return venueNeo4jDAO.getVenuePapers(id);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error retrieving venue papers: " + e.getMessage(), e);
         }
     }
 }
