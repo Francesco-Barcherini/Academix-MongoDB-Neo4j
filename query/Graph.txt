@@ -3,9 +3,8 @@ Collaborations with other institutions (given an institution):
 MATCH (:Institution {id: "60002746"})<-[:AFFILIATED_TO {isCurrent: true}]-(:Author)-[:WROTE]->(p:Paper)<-[:WROTE]-(:Author)-[:AFFILIATED_TO {isCurrent: true}]->(i:Institution)
 WHERE i.id <> "60002746"
 WITH DISTINCT p, i
-RETURN i AS institution, count(*) AS publications
+RETURN i.name AS name, i.id AS id, count(*) AS publications
 ORDER BY publications DESC
-LIMIT 10
 
 
 
@@ -20,9 +19,8 @@ Publications by institution (given a venue):
 
 MATCH (:Venue {id: "2"})-[:PUBLISHED]->(p:Paper)<-[:WROTE]-(:Author)-[:AFFILIATED_TO {isCurrent: true}]->(i:Institution)
 WITH DISTINCT p, i
-RETURN i AS institution, count(*) AS publications
+RETURN i.name AS name, i.id AS id, count(*) AS publications
 ORDER BY publications DESC
-LIMIT 10
 
 
 
@@ -38,9 +36,8 @@ Publications per venue (given an institution):
 MATCH (:Institution {id: "60002746"})<-[:AFFILIATED_TO {isCurrent: true}]-(:Author)-[:WROTE]->(p:Paper)
 WITH DISTINCT p AS paper
 MATCH (paper)<-[:PUBLISHED]-(v:Venue)
-RETURN v AS venue, count(*) AS publications
+RETURN v.name AS name, v.id AS id, count(*) AS publications
 ORDER BY publications DESC
-LIMIT 10
 
 
 
@@ -73,29 +70,29 @@ CALL (current_p) {
 }
 CALL (current_p, neighbors) {
         MATCH (current_p)<-[:CITES]-(:Paper)<-[:CITES]-(p_cc:Paper)
-	WHERE NOT p_cc IN neighbors
+        WHERE NOT p_cc IN neighbors
         RETURN count(*) * 10 AS points, p_cc AS target_p
     UNION ALL
         MATCH (current_p)<-[:CITES]-(:Paper)-[:CITES]->(p_cC:Paper)
-	WHERE NOT p_cC IN neighbors
+        WHERE NOT p_cC IN neighbors
         RETURN count(*) * 15 AS points, p_cC AS target_p
     UNION ALL
         MATCH (current_p)-[:CITES]->(:Paper)<-[:CITES]-(p_Cc:Paper)
-	WHERE NOT p_Cc IN neighbors
+        WHERE NOT p_Cc IN neighbors
         RETURN count(*) * 10 AS points, p_Cc AS target_p
     UNION ALL
         MATCH (current_p)-[:CITES]->(:Paper)-[:CITES]->(p_CC:Paper)
-	WHERE NOT p_CC IN neighbors
+        WHERE NOT p_CC IN neighbors
         RETURN count(*) * 5 AS points, p_CC AS target_p
     UNION ALL
         MATCH (current_p)<-[:WROTE]-(A:Author)-[:WROTE]->(p_A:Paper)
-	WHERE NOT p_A IN neighbors
+        WHERE NOT p_A IN neighbors
         MATCH (A)<-[:FOLLOWS]-(u:User)
         WITH count(*) AS followers, A, p_A
         RETURN count(*) * 20 + sum(followers) AS points, p_A AS target_p
     UNION ALL
         MATCH (current_p)<-[:PUBLISHED]-(:Venue)-[:PUBLISHED]->(p_V:Paper)
-	WHERE NOT p_V IN neighbors
+        WHERE NOT p_V IN neighbors
         RETURN count(*) * 20 AS points, p_V AS target_p
 }
 WITH sum(points) AS points,
@@ -107,7 +104,9 @@ WITH sum(points) AS points,
 RETURN points + CASE bonus
         WHEN <= 0 THEN 0
         ELSE bonus * 3
-    END, paper
+    END AS points,
+    paper.id AS id
+    paper.title AS title
 ORDER BY points DESC
 LIMIT 10
 
@@ -182,6 +181,8 @@ WITH sum(points) AS points,
 RETURN points + follow_bonus + CASE bonus
         WHEN <= 0 THEN 0
         ELSE bonus * 3
-    END AS points, paper
+    END AS points,
+    paper.id AS id
+    paper.title AS title
 ORDER BY points DESC
 LIMIT 10

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Details - Academix</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 80%;
+      margin: 20px auto;
+      background-color: #fff;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #333;
+    }
+    .content-wrapper {
+      display: flex;
+      gap: 20px;
+    }
+    .main-content {
+      flex: 2;
+    }
+    .sidebar {
+      width: 300px;
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .paper-details {
+      margin-bottom: 40px;
+    }
+    .paper-title {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #222;
+    }
+    .metadata p {
+      margin: 6px 0;
+      font-size: 14px;
+      color: #555;
+    }
+    .metadata a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .metadata a:hover {
+      text-decoration: underline;
+    }
+    .abstract {
+      margin: 20px 0;
+    }
+    .abstract h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+      color: #333;
+    }
+    .abstract p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.6;
+    }
+    .article-link {
+      margin: 20px 0;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+    .section {
+      margin-bottom: 30px;
+    }
+    .section h3 {
+      font-size: 20px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .ref-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+    .ref-item a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .ref-item a:hover {
+      text-decoration: underline;
+    }
+    /* Sidebar Recommendations – structure like index.html */
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #333;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+    }
+    .recommendations {
+      margin-bottom: 20px;
+    }
+    .recommendations h3 {
+      font-size: 16px;
+      margin: 10px 0;
+      color: #007bff;
+    }
+    .recommendation-item {
+      margin-bottom: 10px;
+    }
+    .recommendation-item p {
+      font-size: 14px;
+      margin: 4px 0;
+      color: #555;
+    }
+    .sidebar .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 8px;
+      margin-top: 10px;
+      background-color: #007bff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .sidebar .btn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>Academix</h1>
+    </div>
+    <div class="content-wrapper">
+      <div class="main-content">
+        <!-- Paper Details -->
+        <div class="paper-details">
+          <h2 class="paper-title">Exploring the Impact of AI on Modern Research</h2>
+          <div class="metadata">
+            <p><strong>Authors:</strong>
+              <a href="#">Dr. Alice Johnson</a>,
+              <a href="#">Prof. John Doe</a>,
+              <a href="#">Dr. Sarah Lee</a>
+            </p>
+            <p><strong>University:</strong> <a href="#">University of Science</a></p>
+            <p><strong>Journal:</strong> <a href="#">Journal of Innovative Research</a></p>
+            <p><strong>Publication Date:</strong> April 3, 2025</p>
+            <p><strong>Number of Pages:</strong> 12</p>
+            <p><strong>Number of Citations:</strong> <a href="#">345</a></p>
+            <p><strong>Keywords:</strong> Artificial Intelligence, Research, Innovation, Technology</p>
+          </div>
+          <div class="abstract">
+            <h3>Abstract</h3>
+            <p>
+              This paper explores the transformative impact of artificial intelligence on modern research methods and knowledge dissemination. It highlights the challenges and opportunities posed by AI in academic environments, suggesting new approaches for integrating technology in research.
+            </p>
+          </div>
+          <div class="article-link">
+            <a href="#" class="btn">Read Full Article</a>
+          </div>
+        </div>
+        <!-- References Section -->
+        <div class="section references">
+          <h3>References</h3>
+          <div class="ref-item">
+            <a href="#">Understanding Machine Learning</a>
+            <a href="#">Dr. Emily Clark</a>
+          </div>
+          <div class="ref-item">
+            <a href="#">Advancements in Neural Networks</a>
+            <a href="#">Prof. Michael Brown</a>
+          </div>
+        </div>
+        <!-- Referenced By Section -->
+        <div class="section referenced-by">
+          <h3>Referenced By</h3>
+          <div class="ref-item">
+            <a href="#">Innovative Approaches in Data Science</a>
+            <a href="#">Dr. Robert Wilson</a>
+          </div>
+          <div class="ref-item">
+            <a href="#">Emerging Trends in Computational Research</a>
+            <a href="#">Prof. Laura Smith</a>
+          </div>
+        </div>
+      </div>
+      <aside class="sidebar">
+        <div class="recommendations">
+          <h2>Recommended Papers</h2>
+          <div class="recommendation-item">
+            <h3>Paper Title 1: Exploring Quantum Computing</h3>
+            <p class="author">By: Dr. Alice Johnson</p>
+            <a href="#" class="btn">View Paper</a>
+          </div>
+          <div class="recommendation-item">
+            <h3>Paper Title 2: Machine Learning in Healthcare</h3>
+            <p class="author">By: Prof. John Doe</p>
+            <a href="#" class="btn">View Paper</a>
+          </div>
+          <div class="recommendation-item">
+            <h3>Paper Title 3: Advances in Neural Networks</h3>
+            <p class="author">By: Dr. Sarah Lee</p>
+            <a href="#" class="btn">View Paper</a>
+          </div>
+        </div>
+        <div class="recommendations">
+          <h2>Recommended Authors</h2>
+          <div class="recommendation-item">
+            <h3>Tizio Caio</h3>
+            <a href="#" class="btn">View Author</a>
+          </div>
+          <div class="recommendation-item">
+            <h3>Caio Tizio</h3>
+            <a href="#" class="btn">View Author</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

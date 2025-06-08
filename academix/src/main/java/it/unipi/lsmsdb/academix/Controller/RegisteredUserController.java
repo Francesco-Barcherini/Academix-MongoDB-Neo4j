@@ -1,6 +1,8 @@
 package it.unipi.lsmsdb.academix.Controller;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import it.unipi.lsmsdb.academix.Config.Security.CustomUserDetails;
@@ -19,6 +22,7 @@ import it.unipi.lsmsdb.academix.DTO.EmbeddedAuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.ResponseWrapper;
 import it.unipi.lsmsdb.academix.DTO.UserDTO;
 import it.unipi.lsmsdb.academix.Service.AuthService;
+import it.unipi.lsmsdb.academix.Service.PaperService;
 import it.unipi.lsmsdb.academix.Service.AuthorService;
 import it.unipi.lsmsdb.academix.Service.UserService;
 import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
@@ -29,6 +33,7 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class RegisteredUserController {
     private final AuthorService authorService;
+    private final PaperService paperService;
     private final UserService userService;
     private final AuthService authService;
 
@@ -214,6 +219,26 @@ public class RegisteredUserController {
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error unlinking user from author: " + e.getMessage(), null));
+        }
+    }
+
+    // Paper suggestions
+    @GetMapping("{userId}/suggestion/paper")
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> searchPaper(
+        @PathVariable String userId,    
+        @RequestParam(name = "paper", required = true) String paper
+    ) {
+        try {
+            if (!authService.isLoggedUserOrAdmin(userId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You are not allowed to see this user's suggestions.", null));
+            }
+            Collection<Map<String, Object>> a = paperService.suggestPaperPersonalized(paper, userId);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Suggested papers: ", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error computing suggestions: " + e.getMessage(), null));
         }
     }
 }

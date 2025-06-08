@@ -98,7 +98,7 @@ public class PaperMongoDAO {
                         //    ArithmeticOperators.Subtract
                         //        .valueOf(
                         //            DateOperators.Year.yearOf(
-                        //                AggregationExpression.from(MongoExpression.create("$"))
+                        //                AggregationExpression.from(MongoExpression.create("$$NOW"))
                         //            )
                         //        )
                         //        .subtract(years)
@@ -124,8 +124,8 @@ public class PaperMongoDAO {
                             .withInitialValue(new ArrayList<>())
                             .reduce(
                                 SetOperators.SetUnion
-                                    .arrayAsSet("$")
-                                    .union("$")
+                                    .arrayAsSet("$$value")
+                                    .union("$$this")
                             )
                     )
                     .and()
@@ -242,8 +242,8 @@ public class PaperMongoDAO {
                             .withInitialValue(new ArrayList<>())
                             .reduce(
                                 SetOperators.SetUnion
-                                    .arrayAsSet("$")
-                                    .union("$")
+                                    .arrayAsSet("$$value")
+                                    .union("$$this")
                             )
                     ),
                 Aggregation.project(
@@ -269,8 +269,8 @@ public class PaperMongoDAO {
                 Aggregation.group("_id._id")
                     .first("name").as("name")
                     .push(
-                        new BasicDBObject("topic", ".topics")
-                            .append("publications", "")
+                        new BasicDBObject("topic", "$_id.topics")
+                            .append("publications", "$publications")
                     ).as("topics")
             );
 
@@ -293,7 +293,7 @@ public class PaperMongoDAO {
 
             if (startDate != null && endDate != null) {
                 filter.append(
-                    "",
+                    "$expr",
                     BooleanOperators.And.and(
                         ComparisonOperators.Gte
                             .valueOf("pubDate")
@@ -306,7 +306,7 @@ public class PaperMongoDAO {
             } else {
                 if (startDate != null) {
                     filter.append(
-                        "",
+                        "$expr",
                         ComparisonOperators.Gte
                             .valueOf("pubDate")
                             .greaterThanEqualTo( DateOperators.DateFromString.fromString(startDate) )
@@ -315,7 +315,7 @@ public class PaperMongoDAO {
                 }
                 if (endDate != null) {
                     filter.append(
-                        "",
+                        "$expr",
                         ComparisonOperators.Lte
                             .valueOf("pubDate")
                             .lessThanEqualTo( DateOperators.DateFromString.fromString(endDate) )
@@ -325,16 +325,16 @@ public class PaperMongoDAO {
             }
 
             filter.append(
-                "",
+                "$text",
                 TextCriteria
                     .forLanguage("en")
                     .caseSensitive(false)
                     .diacriticSensitive(false)
                     .matching(query)
-                    .getCriteriaObject().get("")
+                    .getCriteriaObject().get("$text")
             );
 
-            org.bson.Document match = new Document("", filter);
+            org.bson.Document match = new Document("$match", filter);
             
             Aggregation aggregation = Aggregation.newAggregation(Paper.class,
                 Aggregation.stage(
@@ -342,8 +342,8 @@ public class PaperMongoDAO {
                 ),
                 SetOperation
                     .set("textScore")
-                    //.withValueOfExpression("", "textScore")
-                    .toValueOf(AggregationExpression.from(MongoExpression.create(": \"textScore\"")))
+                    //.withValueOfExpression("$meta", "textScore")
+                    .toValueOf(AggregationExpression.from(MongoExpression.create("$meta: \"textScore\"")))
                     .and()
                     .set("inTitle")
                     .toValueOf(

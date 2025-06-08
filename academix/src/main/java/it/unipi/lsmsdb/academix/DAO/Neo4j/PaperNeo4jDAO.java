@@ -1,6 +1,7 @@
 package it.unipi.lsmsdb.academix.DAO.Neo4j;
 
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -297,4 +298,146 @@ public class PaperNeo4jDAO {
         }
     }
 
+    public Collection<Map<String, Object>> suggestPaper(String paper) throws DAOException {
+        String cypherQuery = 
+            "MATCH (current_p:Paper {id: $paper}) " +
+            "CALL (current_p) { " +
+            "    MATCH (current_p)-[:CITES]-(neighbor:Paper) " +
+            "    RETURN collect(DISTINCT neighbor) AS neighbors " +
+            "} " +
+            "CALL (current_p, neighbors) { " +
+            "        MATCH (current_p)<-[:CITES]-(:Paper)<-[:CITES]-(p_cc:Paper) " +
+            "        WHERE NOT p_cc IN neighbors " +
+            "        RETURN count(*) * 10 AS points, p_cc AS target_p " +
+            "    UNION ALL " +
+            "        MATCH (current_p)<-[:CITES]-(:Paper)-[:CITES]->(p_cC:Paper) " +
+            "        WHERE NOT p_cC IN neighbors " +
+            "        RETURN count(*) * 15 AS points, p_cC AS target_p " +
+            "    UNION ALL " +
+            "        MATCH (current_p)-[:CITES]->(:Paper)<-[:CITES]-(p_Cc:Paper) " +
+            "        WHERE NOT p_Cc IN neighbors " +
+            "        RETURN count(*) * 10 AS points, p_Cc AS target_p " +
+            "    UNION ALL " +
+            "        MATCH (current_p)-[:CITES]->(:Paper)-[:CITES]->(p_CC:Paper) " +
+            "        WHERE NOT p_CC IN neighbors " +
+            "        RETURN count(*) * 5 AS points, p_CC AS target_p " +
+            "    UNION ALL " +
+            "        MATCH (current_p)<-[:WROTE]-(A:Author)-[:WROTE]->(p_A:Paper) " +
+            "        WHERE NOT p_A IN neighbors " +
+            "        MATCH (A)<-[:FOLLOWS]-(u:User) " +
+            "        WITH count(*) AS followers, A, p_A " +
+            "        RETURN count(*) * 20 + sum(followers) AS points, p_A AS target_p " +
+            "    UNION ALL " +
+            "        MATCH (current_p)<-[:PUBLISHED]-(:Venue)-[:PUBLISHED]->(p_V:Paper) " +
+            "        WHERE NOT p_V IN neighbors " +
+            "        RETURN count(*) * 20 AS points, p_V AS target_p " +
+            "} " +
+            "WITH sum(points) AS points, " +
+            "    CASE target_p.pubDate " +
+            "        WHEN IS NULL THEN 0 " +
+            "        ELSE 10 - duration.between(date(target_p.pubDate), date()).years " +
+            "    END AS bonus, " +
+            "    target_p AS paper " +
+            "RETURN points + CASE bonus " +
+            "        WHEN <= 0 THEN 0 " +
+            "        ELSE bonus * 3 " +
+            "    END AS points, " +
+            "    paper.id AS id, " +
+            "    paper.title AS title " +
+            "ORDER BY points DESC " +
+            "LIMIT 10";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .bind(paper).to("paper")
+                    .fetch()
+                    .all();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error computing suggestion: " + e.getMessage(), e);
+        }
+    }
+
+
+    public Collection<Map<String, Object>> suggestPaperPersonalized(String paper, String user) throws DAOException {
+        String cypherQuery = 
+            "MATCH (current_u:User {id: $user}) " +
+            "CALL (current_u) { " +
+            "    MATCH (current_u)-[:FOLLOWS]->(:Author)-[:WROTE]->(followed_paper_direct:Paper) " +
+            "    RETURN collect(DISTINCT followed_paper_direct) AS followed_papers_direct " +
+            "} " +
+            "CALL (current_u) { " +
+            "    RETURN COLLECT { " +
+            "            MATCH (current_u)-[:FOLLOWS]->(:Author)-[:WROTE]->(:Paper)<-[:WROTE]-(:Author)-[:WROTE]->(followed_paper_indirect:Paper) " +
+            "            RETURN followed_paper_indirect " +
+            "        UNION DISTINCT " +
+            "            MATCH (current_u)-[:FOLLOWS]->(:Author)-[:AFFILIATED_TO]->(:Institution)<-[:AFFILIATED_TO]-(:Author)-[:WROTE]->(followed_paper_indirect:Paper) " +
+            "            RETURN followed_paper_indirect " +
+            "    } AS followed_papers_indirect " +
+            "} " +
+            "MATCH (current_p:Paper {id: $paper}) " +
+            "CALL (current_p) { " +
+            "    MATCH (current_p)-[:CITES]-(neighbor:Paper) " +
+            "    RETURN collect(DISTINCT neighbor) AS neighbors " +
+            "} " +
+            "CALL (current_p, neighbors) { " +
+            "        MATCH (current_p)<-[:CITES]-(:Paper)<-[:CITES]-(p_cc:Paper) " +
+            "        WHERE NOT p_cc IN neighbors " +
+            "        RETURN count(*) * 10 AS points, p_cc AS target_p " +
+            "    UNION ALL " +
+            "        MATCH (current_p)<-[:CITES]-(:Paper)-[:CITES]->(p_cC:Paper) " +
+            "        WHERE NOT p_cC IN neighbors " +
+            "        RETURN count(*) * 15 AS points, p_cC AS target_p " +
+            "    UNION ALL " +
+            "        MATCH (current_p)-[:CITES]->(:Paper)<-[:CITES]-(p_Cc:Paper) " +
+            "        WHERE NOT p_Cc IN neighbors " +
+            "        RETURN count(*) * 10 AS points, p_Cc AS target_p " +
+            "    UNION ALL " +
+            "        MATCH (current_p)-[:CITES]->(:Paper)-[:CITES]->(p_CC:Paper) " +
+            "        WHERE NOT p_CC IN neighbors " +
+            "        RETURN count(*) * 5 AS points, p_CC AS target_p " +
+            "    UNION ALL " +
+            "        MATCH (current_p)<-[:WROTE]-(A:Author)-[:WROTE]->(p_A:Paper) " +
+            "        WHERE NOT p_A IN neighbors " +
+            "        MATCH (A)<-[:FOLLOWS]-(u:User) " +
+            "        WITH count(*) AS followers, A, p_A " +
+            "        RETURN count(*) * 20 + sum(followers) AS points, p_A AS target_p " +
+            "    UNION ALL " +
+            "        MATCH (current_p)<-[:PUBLISHED]-(:Venue)-[:PUBLISHED]->(p_V:Paper) " +
+            "        WHERE NOT p_V IN neighbors " +
+            "        RETURN count(*) * 20 AS points, p_V AS target_p " +
+            "} " +
+            "WITH sum(points) AS points, " +
+            "    CASE target_p.pubDate " +
+            "        WHEN IS NULL THEN 0 " +
+            "        ELSE 10 - duration.between(date(target_p.pubDate), date()).years " +
+            "    END AS bonus, " +
+            "    CASE " +
+            "        WHEN target_p IN followed_papers_direct THEN 500 " +
+            "        WHEN target_p IN followed_papers_indirect THEN 100 " +
+            "        ELSE 0 " +
+            "    END AS follow_bonus, " +
+            "    target_p AS paper " +
+            "RETURN points + follow_bonus + CASE bonus " +
+            "        WHEN <= 0 THEN 0 " +
+            "        ELSE bonus * 3 " +
+            "    END AS points, " +
+            "    paper.id AS id " +
+            "    paper.title AS title " +
+            "ORDER BY points DESC " +
+            "LIMIT 10";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .bind(user).to("user")
+                    .bind(paper).to("paper")
+                    .fetch()
+                    .all();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error computing suggestion: " + e.getMessage(), e);
+        }
+    }
 }

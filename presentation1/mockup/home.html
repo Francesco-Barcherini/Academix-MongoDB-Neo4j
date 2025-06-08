@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Academix</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Academix - Home</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -17,35 +17,57 @@
       background-color: white;
       padding: 20px;
       border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .nav-buttons a {
+      padding: 8px 16px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .nav-buttons a:hover {
+      background-color: #0056b3;
     }
     .header {
       text-align: center;
       margin-bottom: 30px;
     }
     .header h1 {
-      margin: 0;
       font-size: 32px;
       color: #333;
+      margin: 0;
+    }
+    .header p {
+      margin: 0;
+      font-size: 16px;
+      color: #555;
     }
     .search-bar {
-      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .search-bar input {
+      width: 60%;
       padding: 10px;
-      margin-bottom: 15px;
       border-radius: 4px;
       border: 1px solid #ccc;
       font-size: 16px;
     }
     .filters {
-      margin-bottom: 30px;
       display: flex;
       flex-wrap: wrap;
       gap: 15px;
-      align-items: center;
-    }
-    .filters div {
-      display: flex;
-      align-items: center;
+      margin-bottom: 30px;
+      justify-content: center;
     }
     .filters label {
       margin-right: 5px;
@@ -56,8 +78,8 @@
     .filters select {
       padding: 8px;
       font-size: 14px;
-      border: 1px solid #ccc;
       border-radius: 4px;
+      border: 1px solid #ccc;
     }
     .filters button {
       padding: 10px 20px;
@@ -71,127 +93,174 @@
     .filters button:hover {
       background-color: #0056b3;
     }
-    .recommendations {
+    .section {
+      margin-top: 30px;
+    }
+    .section h2 {
+      font-size: 20px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 5px;
+      color: #333;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 10px;
+    }
+    .stat-box {
+      background-color: #f0f0f5;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .stat-box h3 {
+      font-size: 22px;
+      margin: 5px 0;
+      color: #007bff;
+    }
+    .results, .rankings {
       margin-top: 20px;
     }
-    .recommendation-item {
-      padding: 12px;
-      margin: 10px 0;
+    .paper-result, .author-result {
       background-color: #f9f9f9;
-      border-radius: 4px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     }
-    .recommendation-item h3 {
+    .paper-result h3, .author-result h3 {
       margin: 0;
       font-size: 18px;
       color: #333;
     }
-    .recommendation-item p {
-      margin: 5px 0 0;
-      color: #777;
+    .paper-result p, .author-result p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #555;
     }
-    .author {
-      color: #5a5a5a;
-      font-style: italic;
+    .link {
+      color: #007bff;
+      text-decoration: none;
     }
-    .btn {
+    .link:hover {
+      text-decoration: underline;
+    }
+    .btn-follow {
       display: inline-block;
-      padding: 10px 20px;
-      margin-top: 10px;
-      background-color: #007bff;
+      padding: 5px 10px;
+      margin-left: 10px;
+      background-color: #28a745;
       color: white;
       text-decoration: none;
       border-radius: 4px;
+      font-size: 13px;
     }
-    .btn:hover {
-      background-color: #0056b3;
+    .btn-follow:hover {
+      background-color: #218838;
     }
   </style>
 </head>
 <body>
 
   <div class="container">
+    <!-- Navigation -->
+    <div class="nav-buttons">
+      <a href="home.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+
     <!-- Header -->
     <div class="header">
       <h1>Academix</h1>
-      <p>Search for papers, authors, and more!</p>
+      <p>Discover academic knowledge through papers, authors, institutions and venues</p>
     </div>
 
     <!-- Search Bar -->
-    <input type="text" class="search-bar" placeholder="Search papers, authors...">
+    <div class="search-bar">
+      <input type="text" placeholder="Search papers, authors..." />
+    </div>
 
-    <!-- Filters Section -->
+    <!-- Filters -->
     <div class="filters">
       <div>
-        <label for="filter-from-date">From Date:</label>
-        <input type="date" id="filter-from-date" name="filter-from-date">
+        <label for="from-date">From Date:</label>
+        <input type="date" id="from-date" />
       </div>
       <div>
-        <label for="filter-to-date">To Date:</label>
-        <input type="date" id="filter-to-date" name="filter-to-date">
+        <label for="to-date">To Date:</label>
+        <input type="date" id="to-date" />
       </div>
       <div>
-        <label for="filter-nationality">Nationality:</label>
-        <select id="filter-nationality" name="filter-nationality">
-          <option value="">All</option>
-          <option value="american">American</option>
-          <option value="british">British</option>
-          <option value="canadian">Canadian</option>
-          <option value="european">European</option>
-          <option value="other">Other</option>
-        </select>
+        <label for="topics">Topics:</label>
+        <input list="topic-list" id="topics" placeholder="e.g. AI, Bioinformatics" />
+        <datalist id="topic-list">
+          <option value="Artificial Intelligence" />
+          <option value="Bioinformatics" />
+          <option value="Machine Learning" />
+          <option value="Genomics" />
+          <option value="Neuroscience" />
+        </datalist>
       </div>
       <div>
-        <label for="order-by">Order By:</label>
-        <select id="order-by" name="order-by">
-          <option value="date-desc">Date (Newest)</option>
-          <option value="date-asc">Date (Oldest)</option>
-          <option value="citations-desc">Citations (High to Low)</option>
-          <option value="citations-asc">Citations (Low to High)</option>
-        </select>
-      </div>
-      <div>
-        <button type="submit" class="btn">Apply Filters</button>
+        <button type="button">Apply Filters</button>
       </div>
     </div>
 
-    <!-- Recommendations Section -->
-    <div class="recommendations">
-      <h2>Recommended Papers</h2>
-
-      <div class="recommendation-item">
-        <h3>Paper Title 1: Exploring Quantum Computing</h3>
-        <p class="author">By: Dr. Alice Johnson</p>
-        <a href="#" class="btn">View Paper</a>
-      </div>
-
-      <div class="recommendation-item">
-        <h3>Paper Title 2: Machine Learning in Healthcare</h3>
-        <p class="author">By: Prof. John Doe</p>
-        <a href="#" class="btn">View Paper</a>
-      </div>
-
-      <div class="recommendation-item">
-        <h3>Paper Title 3: Advances in Neural Networks</h3>
-        <p class="author">By: Dr. Sarah Lee</p>
-        <a href="#" class="btn">View Paper</a>
+    <!-- Statistics -->
+    <div class="section">
+      <h2>Statistics</h2>
+      <div class="stats-grid">
+        <div class="stat-box"><h3>102,345</h3><p>Papers</p></div>
+        <div class="stat-box"><h3>25,879</h3><p>Authors</p></div>
+        <div class="stat-box"><h3>2,100</h3><p>Institutions</p></div>
+        <div class="stat-box"><h3>1,278</h3><p>Venues</p></div>
+        <div class="stat-box"><h3>1,528,216</h3><p>Users</p></div>
       </div>
     </div>
-    <!-- Recommended Authors Section -->
-    <div class="recommendations">
-      <h2>Recommended Authors</h2>
 
-      <div class="recommendation-item">
-        <h3>Tizio Caio</h3>
-        <a href="#" class="btn">View Author</a>
+    <!-- Rankings -->
+    <div class="section rankings">
+      <h2>Top Rankings</h2>
+      <p><strong>Top Institutions for AI:</strong> MIT, Stanford University, Tsinghua University</p>
+      <p><strong>Top Topics for Harvard University:</strong> Genetics, Neuroscience, Oncology</p>
+      <p><strong>Top Venues for Bioinformatics:</strong> Nature Genetics, BMC Bioinformatics, Bioinformatics</p>
+    </div>
+
+    <!-- Paper Search Results -->
+    <div class="section results">
+      <h2>Search Results - Papers</h2>
+
+      <div class="paper-result">
+        <h3><a href="paper.html" class="link">Membrane proteins shaping the endoplasmic reticulum</a></h3>
+        <p>Authors: <a href="#" class="link">Gia K. Voeltz</a>, <a href="#" class="link">William A. Prinz</a></p>
+        <p>Published: 2006-02-10 | <a href="#" class="link">Citations: 3</a> | Venue: <a href="#" class="link">Cell</a></p>
+        <p>Topics: <a href="#" class="link">Biochemistry</a></p>
       </div>
 
-      <div class="recommendation-item">
-        <h3>Caio Tizio</h3>
-        <a href="#" class="btn">View Author</a>
+      <div class="paper-result">
+        <h3><a href="paper.html" class="link">Transcription factors in banana ripening</a></h3>
+        <p>Authors: <a href="#" class="link">Jianbin Zhang</a></p>
+        <p>Published: 2021-10-26 | <a href="#" class="link">Citations: 1</a> | Venue: <a href="#" class="link">Plant Journal</a></p>
+        <p>Topics: <a href="#" class="link">Botany</a></p>
+      </div>
+    </div>
+
+    <!-- Author Search Results -->
+    <div class="section results">
+      <h2>Search Results - Authors</h2>
+
+      <div class="author-result">
+        <h3><a href="author.html" class="link">Jianbin Zhang</a><a href="#" class="btn-follow">Follow</a></h3>
+        <p>Affiliations: <a href="#" class="link">Chinese Academy of Tropical Agricultural Sciences</a></p>
+      </div>
+
+      <div class="author-result">
+        <h3><a href="#" class="link">Maria Rossi</a><a href="#" class="btn-follow">Follow</a></h3>
+        <p>Affiliations: <a href="#" class="link">University of Milan</a>, <a href="#" class="link">CNR Italy</a></p>
       </div>
     </div>
   </div>
-
 </body>
 </html>

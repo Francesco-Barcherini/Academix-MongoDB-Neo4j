@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel - Academix</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .nav {
+      text-align: right;
+      margin-bottom: 10px;
+    }
+    .nav a {
+      margin-left: 10px;
+      padding: 8px 16px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .section {
+      margin-bottom: 40px;
+    }
+    .section h2 {
+      font-size: 20px;
+      color: #444;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 5px;
+    }
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .admin-actions button {
+      padding: 10px 15px;
+      font-size: 14px;
+      border: none;
+      background-color: #28a745;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .admin-actions button.delete {
+      background-color: #dc3545;
+    }
+    .admin-actions button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="home.html">Home</a>
+      <a href="logout.html">Logout</a>
+    </div>
+    <h1>Academix Admin Panel</h1>
+
+    <div class="section">
+      <h2>Users</h2>
+      <div class="admin-actions">
+        <button>Add User</button>
+        <button>Edit User</button>
+        <button class="delete">Delete User</button>
+        <button>List Users</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Authors</h2>
+      <div class="admin-actions">
+        <button>Add Author</button>
+        <button>Edit Author</button>
+        <button class="delete">Delete Author</button>
+        <button>List Authors</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Papers</h2>
+      <div class="admin-actions">
+        <button>Add Paper</button>
+        <button>Edit Paper</button>
+        <button class="delete">Delete Paper</button>
+        <button>List Papers</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Institutions</h2>
+      <div class="admin-actions">
+        <button>Add Institution</button>
+        <button>Edit Institution</button>
+        <button class="delete">Delete Institution</button>
+        <button>List Institutions</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Venues</h2>
+      <div class="admin-actions">
+        <button>Add Venue</button>
+        <button>Edit Venue</button>
+        <button class="delete">Delete Venue</button>
+        <button>List Venues</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Relationships</h2>
+      <div class="admin-actions">
+        <button>Link Author to Institution</button>
+        <button>Link Author to Paper</button>
+        <button>Link Paper to Venue</button>
+        <button>Manage Citations</button>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
