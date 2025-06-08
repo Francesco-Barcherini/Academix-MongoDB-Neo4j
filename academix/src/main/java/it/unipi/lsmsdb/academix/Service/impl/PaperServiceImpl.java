@@ -490,4 +490,12 @@ public class PaperServiceImpl implements PaperService {
             throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
         }
     }
+
+    public Collection<Map<String, Object>> news(String user, String since) throws AcademixServiceException {
+        try {
+            return paperNeo4jDAO.news(user, since);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
+        }
+    }
 }

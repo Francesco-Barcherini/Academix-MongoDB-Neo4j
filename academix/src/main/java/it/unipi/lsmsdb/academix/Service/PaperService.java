@@ -28,4 +28,5 @@ public interface PaperService {
     void deletePaperAuthor(String paperId, String authorId) throws AcademixServiceException;
     public Collection<Map<String, Object>> suggestPaper(String paper) throws AcademixServiceException;
     public Collection<Map<String, Object>> suggestPaperPersonalized(String paper, String user) throws AcademixServiceException;
+    public Collection<Map<String, Object>> news(String user, String since) throws AcademixServiceException;
 }

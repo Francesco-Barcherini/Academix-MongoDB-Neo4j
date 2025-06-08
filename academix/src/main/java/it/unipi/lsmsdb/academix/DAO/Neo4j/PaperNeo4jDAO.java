@@ -371,7 +371,6 @@ public class PaperNeo4jDAO {
         }
     }
 
-
     public Collection<Map<String, Object>> suggestPaperPersonalized(String paper, String user) throws DAOException {
         String cypherQuery = 
             "MATCH (current_u:User {id: $user}) " +
@@ -450,6 +449,26 @@ public class PaperNeo4jDAO {
         } catch (Exception e) {
             e.printStackTrace();
             throw new DAOException("Error computing suggestion: " + e.getMessage(), e);
+        }
+    }
+
+    public Collection<Map<String, Object>> news(String user, String since) throws DAOException {
+        String cypherQuery = 
+            "MATCH (:User {id: $user})-[:FOLLOWS]->(a:Author)-[:WROTE]->(p:Paper) " +
+            "WHERE date(p.pubDate) >= date($since) " +
+            "RETURN p.title AS title, p.id AS id, p.pubDate AS pubDate, collect(a.name) AS author " +
+            "ORDER BY date(pubDate)";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .bind(user).to("user")
+                    .bind(since).to("since")
+                    .fetch()
+                    .all();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error computing news: " + e.getMessage(), e);
         }
     }
 }

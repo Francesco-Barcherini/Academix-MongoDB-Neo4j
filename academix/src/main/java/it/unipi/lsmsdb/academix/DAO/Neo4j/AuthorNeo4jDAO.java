@@ -167,4 +167,133 @@ public class AuthorNeo4jDAO {
             throw new DAOException("Error computing distance: " + e.getMessage(), e);
         }
     }
+    
+    public Collection<Map<String, Object>> authorCollaborators(String author) throws DAOException {
+        String cypherQuery = 
+            "MATCH (:Author {id: $author})-[:WROTE]->(:Paper)<-[:WROTE]-(a:Author) " +
+            "RETURN a.name AS name, a.id AS id, COLLECT { " +
+            "    MATCH (a)-[:AFFILIATED_TO {isCurrent: true}]->(i:Institution) " +
+            "    RETURN i.name " +
+            "} AS affiliations, count(*) AS publications " +
+            "ORDER BY publications DESC";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .bind(author).to("author")
+                    .fetch()
+                    .all();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error retrieving collaborators: " + e.getMessage(), e);
+        }
+    }
+    
+    public Collection<Map<String, Object>> suggestAuthor(String author) throws DAOException {
+        String cypherQuery = 
+            "MATCH (current_a:Author {id: $author}) " +
+            "CALL (current_a) { " +
+            "    MATCH (current_a)-[:WROTE]->(:Paper)<-[:WROTE]-(neighbor:Author) " +
+            "    RETURN collect(DISTINCT neighbor) AS neighbors " +
+            "} " +
+            "CALL (current_a, neighbors) { " +
+            "        MATCH (current_a)-[:WROTE]-{4,4}(a:Author) " +
+            "        WHERE NOT a IN neighbors " +
+            "        RETURN count(*) * 15 AS points, a AS target_a " +
+            "    UNION ALL " +
+            "        MATCH (current_a)-[:WROTE]->(:Paper)-[:CITES]-(:Paper)<-[:WROTE]-(a:Author) " +
+            "        WHERE NOT a IN neighbors " +
+            "        RETURN count(*) * 5 AS points, a AS target_a " +
+            "    UNION ALL " +
+            "        MATCH (current_a)-[c_aff:AFFILIATED_TO]->(:Institution)<-[a_aff:AFFILIATED_TO]-(a:Author) " +
+            "        WHERE NOT a IN neighbors " +
+            "        RETURN count(*) * 10 + sum(CASE " +
+            "            WHEN c_aff.isCurrent AND a_aff.isCurrent THEN 10 " +
+            "            WHEN c_aff.isCurrent AND NOT a_aff.isCurrent THEN 3 " +
+            "            WHEN NOT c_aff.isCurrent AND a_aff.isCurrent THEN 1 " +
+            "            ELSE 0 " +
+            "        END) AS points, a AS target_a " +
+            "} " +
+            "RETURN sum(points) AS points, " +
+            "    target_a.id AS id, " +
+            "    target_a.name AS name " +
+            "ORDER BY points DESC " +
+            "LIMIT 10";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .bind(author).to("author")
+                    .fetch()
+                    .all();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error retrieving suggestions: " + e.getMessage(), e);
+        }
+    }
+    
+    public Collection<Map<String, Object>> suggestAuthorPersonalized(String author, String userId) throws DAOException {
+        String cypherQuery = 
+            "MATCH (current_u:User {id: $user}) " +
+            "CALL (current_u) { " +
+            "    MATCH (current_u)-[:FOLLOWS]->(a:Author) " +
+            "    RETURN collect(DISTINCT a) AS followed_authors_direct " +
+            "} " +
+            "CALL (current_u) { " +
+            "    RETURN COLLECT { " +
+            "            MATCH (current_u)-[:FOLLOWS]->(:Author)-[:WROTE]->(:Paper)<-[:WROTE]-(followed_author_indirect:Author) " +
+            "            RETURN followed_author_indirect " +
+            "        UNION DISTINCT " +
+            "            MATCH (current_u)-[:FOLLOWS]->(:Author)-[:AFFILIATED_TO]->(:Institution)<-[:AFFILIATED_TO]-(followed_author_indirect:Author) " +
+            "            RETURN followed_author_indirect " +
+            "    } AS followed_authors_indirect " +
+            "} " +
+            "MATCH (current_a:Author {id: $author}) " +
+            "CALL (current_a) { " +
+            "    MATCH (current_a)-[:WROTE]->(:Paper)<-[:WROTE]-(neighbor:Author) " +
+            "    RETURN collect(DISTINCT neighbor) AS neighbors " +
+            "} " +
+            "CALL (current_a, neighbors) { " +
+            "        MATCH (current_a)-[:WROTE]-{4,4}(a:Author) " +
+            "        WHERE NOT a IN neighbors " +
+            "        RETURN count(*) * 15 AS points, a AS target_a " +
+            "    UNION ALL " +
+            "        MATCH (current_a)-[:WROTE]->(:Paper)-[:CITES]-(:Paper)<-[:WROTE]-(a:Author) " +
+            "        WHERE NOT a IN neighbors " +
+            "        RETURN count(*) * 5 AS points, a AS target_a " +
+            "    UNION ALL " +
+            "        MATCH (current_a)-[c_aff:AFFILIATED_TO]->(:Institution)<-[a_aff:AFFILIATED_TO]-(a:Author) " +
+            "        WHERE NOT a IN neighbors " +
+            "        RETURN count(*) * 10 + sum(CASE " +
+            "            WHEN c_aff.isCurrent AND a_aff.isCurrent THEN 10 " +
+            "            WHEN c_aff.isCurrent AND NOT a_aff.isCurrent THEN 3 " +
+            "            WHEN NOT c_aff.isCurrent AND a_aff.isCurrent THEN 1 " +
+            "            ELSE 0 " +
+            "        END) AS points, a AS target_a " +
+            "} " +
+            "WITH sum(points) AS points, " +
+            "    CASE " +
+            "        WHEN target_a IN followed_authors_direct THEN -100 " +
+            "        WHEN target_a IN followed_authors_indirect THEN 50 " +
+            "        ELSE 0 " +
+            "    END AS follow_bonus, " +
+            "    target_a AS author " +
+            "RETURN points + follow_bonus AS points, " +
+            "    author.id AS id, " +
+            "    author.name AS name " +
+            "ORDER BY points DESC " +
+            "LIMIT 10";
+
+        try {
+            return neo4jClient.query(cypherQuery)
+                    .bind(userId).to("user")
+                    .bind(author).to("author")
+                    .fetch()
+                    .all();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new DAOException("Error retrieving suggestions: " + e.getMessage(), e);
+        }
+    }
 }

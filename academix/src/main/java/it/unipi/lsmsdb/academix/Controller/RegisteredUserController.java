@@ -224,7 +224,7 @@ public class RegisteredUserController {
 
     // Paper suggestions
     @GetMapping("{userId}/suggestion/paper")
-    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> searchPaper(
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> suggestPaper(
         @PathVariable String userId,    
         @RequestParam(name = "paper", required = true) String paper
     ) {
@@ -239,6 +239,46 @@ public class RegisteredUserController {
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error computing suggestions: " + e.getMessage(), null));
+        }
+    }
+
+    // Author suggestions
+    @GetMapping("{userId}/suggestion/author")
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> suggestAuthor(
+        @PathVariable String userId,    
+        @RequestParam(name = "author", required = true) String author
+    ) {
+        try {
+            if (!authService.isLoggedUserOrAdmin(userId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You are not allowed to see this user's suggestions.", null));
+            }
+            Collection<Map<String, Object>> a = authorService.suggestAuthorPersonalized(author, userId);
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body(new ResponseWrapper<>("Suggested author: ", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error computing suggestions: " + e.getMessage(), null));
+        }
+    }
+
+    // New papers by followed authors
+    @GetMapping("{userId}/news")
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> news(
+        @PathVariable String userId,    
+        @RequestParam(name = "since", required = true) String since
+    ) {
+        try {
+            if (!authService.isLoggedUserOrAdmin(userId)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(new ResponseWrapper<>("You are not allowed to see this user's news.", null));
+            }
+            Collection<Map<String, Object>> a = paperService.news(userId, since);
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body(new ResponseWrapper<>("New papers: ", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error computing news: " + e.getMessage(), null));
         }
     }
 }
