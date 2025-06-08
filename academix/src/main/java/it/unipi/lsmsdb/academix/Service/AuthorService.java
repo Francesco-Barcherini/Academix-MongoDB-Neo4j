@@ -20,4 +20,7 @@ public interface AuthorService {
     void updateAuthorAffiliation(String authorId, String institutionId, Boolean isCurrent) throws AcademixServiceException;
     void deleteAuthorAffiliation(String authorId, String institutionId) throws AcademixServiceException;
     Collection<Map<String, Object>> distance(String start, String end) throws AcademixServiceException;
+    Collection<Map<String, Object>> authorCollaborators(String author) throws AcademixServiceException;
+    Collection<Map<String, Object>> suggestAuthor(String author) throws AcademixServiceException;
+    Collection<Map<String, Object>> suggestAuthorPersonalized(String author, String userId) throws AcademixServiceException;
 }

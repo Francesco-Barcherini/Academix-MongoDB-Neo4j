@@ -108,15 +108,45 @@ public class GuestController {
         }
     }
 
+    // Return an author's collaborators:
+    @GetMapping("/author/collaborators")
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> authorCollaborators(
+        @RequestParam(name = "author", required = true) String author
+    ) {
+        try {
+            Collection<Map<String, Object>> a = authorService.authorCollaborators(author);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Collaborators:", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error getting collaborators: " + e.getMessage(), null));
+        }
+    }
+
     // Paper suggestions
     @GetMapping("/suggestion/paper")
-    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> searchPaper(
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> suggestPaper(
         @RequestParam(name = "paper", required = true) String paper
     ) {
         try {
             Collection<Map<String, Object>> a = paperService.suggestPaper(paper);
             return ResponseEntity.status(HttpStatus.FOUND)
                     .body(new ResponseWrapper<>("Suggested papers: ", a));
+        } catch (AcademixServiceException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ResponseWrapper<>("Error computing suggestions: " + e.getMessage(), null));
+        }
+    }
+
+    // Paper suggestions
+    @GetMapping("/suggestion/author")
+    public ResponseEntity<ResponseWrapper<Collection<Map<String, Object>>>> suggestAuthor(
+        @RequestParam(name = "author", required = true) String author
+    ) {
+        try {
+            Collection<Map<String, Object>> a = authorService.suggestAuthor(author);
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .body(new ResponseWrapper<>("Suggested authors: ", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error computing suggestions: " + e.getMessage(), null));

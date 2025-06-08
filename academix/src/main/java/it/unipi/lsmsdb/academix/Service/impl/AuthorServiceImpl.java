@@ -323,4 +323,31 @@ public class AuthorServiceImpl implements AuthorService {
             throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
         }
     }
+
+    @Override
+    public Collection<Map<String, Object>> authorCollaborators(String author) throws AcademixServiceException {
+        try {
+            return authorNeo4jDAO.authorCollaborators(author);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public Collection<Map<String, Object>> suggestAuthor(String author) throws AcademixServiceException {
+        try {
+            return authorNeo4jDAO.suggestAuthor(author);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public Collection<Map<String, Object>> suggestAuthorPersonalized(String author, String userId) throws AcademixServiceException {
+        try {
+            return authorNeo4jDAO.suggestAuthorPersonalized(author, userId);
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
+        }
+    }
 }
