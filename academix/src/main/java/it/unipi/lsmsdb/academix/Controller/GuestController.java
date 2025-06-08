@@ -51,7 +51,7 @@ public class GuestController {
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(new ResponseWrapper<>("Ranked institutions:", a));
         } catch (AcademixServiceException e) {
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ResponseWrapper<>("Error computing rankings: " + e.getMessage(), null));
         }
     }
@@ -63,7 +63,7 @@ public class GuestController {
     ) {
         try {
             org.bson.Document a = paperService.rankTopics(years);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Ranked topics:", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -84,7 +84,7 @@ public class GuestController {
     ) {
         try {
             org.bson.Document a = paperService.searchPaper(query, topic, startDate, endDate);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Search results:", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -100,7 +100,7 @@ public class GuestController {
     ) {
         try {
             org.bson.Document a = authorService.authorWitIndexes(id, years);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Author details:", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -115,7 +115,7 @@ public class GuestController {
     ) {
         try {
             Collection<Map<String, Object>> a = paperService.suggestPaper(paper);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Suggested papers: ", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -130,7 +130,7 @@ public class GuestController {
     ) {
         try {
             Collection<Map<String, Object>> a = institutionService.institutionCollaborations(institution);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Collaborations: ", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -145,7 +145,7 @@ public class GuestController {
     ) {
         try {
             Collection<Map<String, Object>> a = institutionService.institutionVenues(institution);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Venues: ", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -160,7 +160,7 @@ public class GuestController {
     ) {
         try {
             Collection<Map<String, Object>> a = venueService.venueInstitutions(venue);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Institutions: ", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -176,7 +176,7 @@ public class GuestController {
     ) {
         try {
             Collection<Map<String, Object>> a = authorService.distance(start, end);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Collaboration distance: ", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -192,7 +192,7 @@ public class GuestController {
     ) {
         try {
             org.bson.Document a = authorService.searchAuthor(query);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Search results:", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -210,7 +210,7 @@ public class GuestController {
         @PathVariable String id) {
         try {
             InstitutionDTO a = institutionService.getInstitutionById(id);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Institution details:", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -224,7 +224,7 @@ public class GuestController {
         @PathVariable String id) {
         try {
             VenueDTO a = venueService.getVenueById(id);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Venue details:", a));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -251,7 +251,7 @@ public class GuestController {
         @PathVariable String id) {
         try {
             PaperDTO paper = paperService.getPaperById(id);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Paper details:", paper));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -266,7 +266,7 @@ public class GuestController {
     ) {
         try {
             List<EmbeddedInstitutionDTO> affiliations = authorService.getAuthorAffiliations(id);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Author affiliations:", affiliations));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -280,7 +280,7 @@ public class GuestController {
         @PathVariable String id) {
         try {
             List<PaperPreviewDTO> citations = paperService.getPaperCitations(id);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Cited papers:", citations));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -294,7 +294,7 @@ public class GuestController {
         @PathVariable String id) {
         try {
             List<AuthorPreviewDTO> authors = paperService.getPaperAuthors(id);
-            return ResponseEntity.status(HttpStatus.FOUND)
+            return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Authors of the paper:", authors));
         } catch (AcademixServiceException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
