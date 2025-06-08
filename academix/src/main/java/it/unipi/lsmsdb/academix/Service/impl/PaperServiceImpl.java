@@ -19,7 +19,6 @@ import it.unipi.lsmsdb.academix.DAO.MongoDB.PaperMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.MongoDB.VenueMongoDAO;
 import it.unipi.lsmsdb.academix.DAO.Neo4j.PaperNeo4jDAO;
 import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
-import it.unipi.lsmsdb.academix.DTO.AuthorPreviewDTO;
 import it.unipi.lsmsdb.academix.DTO.EmbeddedAuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.EmbeddedVenueDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
