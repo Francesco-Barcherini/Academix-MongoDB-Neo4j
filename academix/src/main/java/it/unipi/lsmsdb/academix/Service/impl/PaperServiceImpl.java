@@ -89,6 +89,9 @@ public class PaperServiceImpl implements PaperService {
             Venue venue = venueMongoDAO.getVenueById(venueId)
                     .orElseThrow(() -> new AcademixServiceException("Venue not found"));
 
+            if (paper.getVenue() != null)
+                throw new AcademixServiceException("Paper already has a Venue");
+
             // Add the EmbeddedVenue to the paper in MongoDB
             EmbeddedVenue embeddedVenue = new EmbeddedVenue();
             embeddedVenue.setId(venue.getId());
@@ -178,6 +181,17 @@ public class PaperServiceImpl implements PaperService {
                 for (String affiliation : affiliations) {
                     Institution institution = institutionMongoDAO.getInstitutionById(affiliation)
                             .orElseThrow(() -> new AcademixServiceException("Institution not found"));
+
+                    // Check if the institution is in current or past affiliations of the author
+                    boolean isAffiliated = (author.getCurrentAffiliations() != null && 
+                        author.getCurrentAffiliations().stream().anyMatch(inst -> inst.getId().equals(affiliation)))
+                        || (author.getPastAffiliations() != null && 
+                        author.getPastAffiliations().stream().anyMatch(inst -> inst.getId().equals(affiliation)));
+
+                    if (!isAffiliated) {
+                        throw new AcademixServiceException("Institution " + affiliation + " is not in author's current or past affiliations");
+                    }
+
                     institutions.add(institution);
                 }
             }
@@ -296,6 +310,7 @@ public class PaperServiceImpl implements PaperService {
         ClientSession session = mongoClient.startSession();
         Boolean neo4j = false;
         try {
+            session.startTransaction();
             Paper paper = paperMongoDAO.updatePaper(id, paperDTO);
             PaperDTO updatedPaperDTO = toPaperDTO(paper);
             
@@ -405,10 +420,10 @@ public class PaperServiceImpl implements PaperService {
     }
 
     @Override
-    public List<AuthorPreviewDTO> getPaperAuthors(String id) throws AcademixServiceException {
+    public List<EmbeddedAuthorDTO> getPaperAuthors(String id) throws AcademixServiceException {
     try {
             // Retrieve the authors from Neo4j
-            List<AuthorPreviewDTO> authors = paperNeo4jDAO.getPaperAuthors(id);
+            List<EmbeddedAuthorDTO> authors = paperNeo4jDAO.getPaperAuthors(id);
             if (authors == null || authors.isEmpty()) {
                 return new ArrayList<>(); // Return an empty list if no authors found
             }

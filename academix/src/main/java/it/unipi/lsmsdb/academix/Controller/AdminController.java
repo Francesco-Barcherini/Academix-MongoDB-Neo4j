@@ -31,7 +31,7 @@ public class AdminController {
     ///////////////////////////
 
     // Add new Venue
-    @PostMapping("/venues")
+    @PostMapping("/venue")
     public ResponseEntity<ResponseWrapper<VenueDTO>> addVenue(@RequestBody VenueDTO venueDTO) {
         try {
             VenueDTO addedVenue = venueService.addVenue(venueDTO);
@@ -44,7 +44,7 @@ public class AdminController {
     }
 
     // Update Venue
-    @PutMapping("/venues/{id}")
+    @PutMapping("/venue/{id}")
     public ResponseEntity<ResponseWrapper<VenueDTO>> updateVenue(@PathVariable String id, @RequestBody VenueDTO venueDTO) {
         try {
             VenueDTO updatedVenue = venueService.updateVenue(id, venueDTO);
@@ -56,7 +56,7 @@ public class AdminController {
     }
 
     // Delete Venue
-    @DeleteMapping("/venues/{id}")
+    @DeleteMapping("/venue/{id}")
     public ResponseEntity<ResponseWrapper<Void>> deleteVenue(@PathVariable String id) {
         try {
             venueService.deleteVenue(id);
@@ -68,7 +68,7 @@ public class AdminController {
     }
 
     // Add new Institution
-    @PostMapping("/institutions")
+    @PostMapping("/institution")
     public ResponseEntity<ResponseWrapper<InstitutionDTO>> addInstitution(@RequestBody InstitutionDTO institutionDTO) {
         try {
             InstitutionDTO addedInstitution = institutionService.addInstitution(institutionDTO);
@@ -81,7 +81,7 @@ public class AdminController {
     }
 
     // Update Institution
-    @PutMapping("/institutions/{id}")
+    @PutMapping("/institution/{id}")
     public ResponseEntity<ResponseWrapper<InstitutionDTO>> updateInstitution(@PathVariable String id, @RequestBody InstitutionDTO institutionDTO) {
         try {
             InstitutionDTO updatedInstitution = institutionService.updateInstitution(id, institutionDTO);
@@ -93,7 +93,7 @@ public class AdminController {
     }
 
     // Delete Institution
-    @DeleteMapping("/institutions/{id}")
+    @DeleteMapping("/institution/{id}")
     public ResponseEntity<ResponseWrapper<Void>> deleteInstitution(@PathVariable String id) {
         try {
             institutionService.deleteInstitution(id);

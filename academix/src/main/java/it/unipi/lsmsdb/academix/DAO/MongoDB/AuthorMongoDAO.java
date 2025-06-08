@@ -448,6 +448,13 @@ public class AuthorMongoDAO {
         try {
             Author author = getAuthorById(authorId)
                     .orElseThrow(() -> new DAOException("Author not found"));
+            if (author.getCurrentAffiliations() == null) {
+                author.setCurrentAffiliations(new ArrayList<>());
+            }
+
+            if (author.getPastAffiliations() == null) {
+                author.setPastAffiliations(new ArrayList<>());
+            }
             // Check if the institution is already in currentAffiliations
             boolean existsInCurrent = author.getCurrentAffiliations().stream()
                     .anyMatch(affiliation -> affiliation.getId().equals(institutionId));

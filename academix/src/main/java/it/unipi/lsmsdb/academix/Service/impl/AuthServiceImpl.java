@@ -75,4 +75,13 @@ public class AuthServiceImpl implements AuthService {
             }
             return isUserLinkedToPaper(paperId);
         }
+
+        @Override
+        public Boolean isUserLinkedToAuthorOrAdmin(String authorId) throws AcademixServiceException {
+            CustomUserDetails userDetails = getCurrentUserDetails();
+            if (userDetails.getIsAdmin()) {
+                return true; // Admin can access any author
+            }
+            return isUserLinkedToAuthor(authorId);
+        }
 }

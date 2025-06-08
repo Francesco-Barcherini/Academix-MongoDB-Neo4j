@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import it.unipi.lsmsdb.academix.Config.Security.CustomUserDetails;
@@ -23,7 +24,7 @@ import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
 import lombok.AllArgsConstructor;
 
 @RestController
-@RequestMapping("/api/authors")
+@RequestMapping("/api/author")
 @AllArgsConstructor
 public class AuthorController {
     private final PaperService paperService;
@@ -31,7 +32,7 @@ public class AuthorController {
     private final AuthService authService;
 
     // Add new paper
-    @PostMapping("/papers")
+    @PostMapping("/paper")
     public ResponseEntity<ResponseWrapper<PaperDTO>> addPaper(@RequestBody PaperDTO paperDTO) {
         try {
             // To add a Paper you must be Author or ADMIN
@@ -51,14 +52,14 @@ public class AuthorController {
     }
 
     // Add new Author :WROTE Paper
-    @PostMapping("/papers/{paperId}/authors/{authorId}")
-    public ResponseEntity<ResponseWrapper<Integer>> addPaperAuthor(@PathVariable String paperId,
-            @PathVariable String authorId,
-            @RequestBody List<String> affiliations) {
+    @PostMapping("/{authorId}/wrote")
+    public ResponseEntity<ResponseWrapper<Integer>> addPaperAuthor(@PathVariable String authorId,
+        @RequestParam(name = "paperId", required = true) String paperId,
+        @RequestBody List<String> affiliations) {
         try {
             // To add a Paper-Author relationship you must be ADMIN
             // or be the User linked to the Author
-            if (!authService.isLoggedUserOrAdmin(authorId)) {
+            if (!authService.isUserLinkedToAuthorOrAdmin(authorId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
                         .body(new ResponseWrapper<>("You must be an Author or Admin to add a paper-author relationship.", null));
             }
@@ -73,9 +74,9 @@ public class AuthorController {
     }
 
     // Add new Venue :PUBLISHED Paper
-    @PostMapping("/papers/{paperId}/venues/{venueId}")
+    @PostMapping("/paper/{paperId}/publisher")
     public ResponseEntity<ResponseWrapper<Integer>> addPaperVenue(@PathVariable String paperId,
-            @PathVariable String venueId) {
+        @RequestParam(name = "venueId", required = true) String venueId) {
         try {
             if (!authService.isPaperAuthorOrAdmin(paperId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
@@ -92,9 +93,9 @@ public class AuthorController {
     }
 
     // Add new Paper :CITES Paper
-    @PostMapping("/papers/{paperId}/cites/{citedPaperId}")
+    @PostMapping("/paper/{paperId}/cites")
     public ResponseEntity<ResponseWrapper<Integer>> addPaperCites(@PathVariable String paperId,
-            @PathVariable String citedPaperId) {
+        @RequestParam(name = "citedPaperId", required = true) String citedPaperId) {
         try {
             if (!authService.isPaperAuthorOrAdmin(paperId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
@@ -111,14 +112,14 @@ public class AuthorController {
     }
 
     // Add new Author :AFFILIATED_TO Institution
-    @PostMapping("/authors/{authorId}/institutions/{institutionId}")
+    @PostMapping("/{authorId}/affiliation")
     public ResponseEntity<ResponseWrapper<Integer>> addAuthorAffiliation(@PathVariable String authorId,
-            @PathVariable String institutionId,
+            @RequestParam(name = "institutionId", required = true) String institutionId,
             @RequestBody Boolean isCurrent) {
         try {
             // To add an Author-Institution relationship you must be ADMIN
             // or be the User linked to the Author
-            if (!authService.isLoggedUserOrAdmin(authorId)) {
+            if (!authService.isUserLinkedToAuthorOrAdmin(authorId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
                         .body(new ResponseWrapper<>("You must be the Author or Admin to add an author-institution relationship.", null));
             }
@@ -134,7 +135,7 @@ public class AuthorController {
     }
 
     // UPDATE Paper
-    @PutMapping("/papers/{id}")
+    @PutMapping("/paper/{id}")
     public ResponseEntity<ResponseWrapper<PaperDTO>> updatePaper(@PathVariable String id, @RequestBody PaperDTO paperDTO) {
         try {
             if (!authService.isPaperAuthorOrAdmin(id)) {
@@ -150,7 +151,7 @@ public class AuthorController {
     }
 
     // DELETE Paper
-    @DeleteMapping("/papers/{id}")
+    @DeleteMapping("/paper/{id}")
     public ResponseEntity<ResponseWrapper<Void>> deletePaper(@PathVariable String id) {
         try {
             if (!authService.isPaperAuthorOrAdmin(id)) {
@@ -166,10 +167,10 @@ public class AuthorController {
     }
 
     // UPDATE Author
-    @PutMapping("/authors/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<ResponseWrapper<AuthorDTO>> updateAuthor(@PathVariable String id, @RequestBody AuthorDTO authorDTO) {
         try {
-            if (!authService.isLoggedUserOrAdmin(id)) {
+            if (!authService.isUserLinkedToAuthorOrAdmin(id)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
                         .body(new ResponseWrapper<>("You must be the Author or Admin to update an author.", null));
             }
@@ -181,10 +182,10 @@ public class AuthorController {
         }
     }
     // DELETE Author
-    @DeleteMapping("/authors/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<ResponseWrapper<Void>> deleteAuthor(@PathVariable String id) {
         try {
-            if (!authService.isLoggedUserOrAdmin(id)) {
+            if (!authService.isUserLinkedToAuthorOrAdmin(id)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
                         .body(new ResponseWrapper<>("You must be the Author or Admin to delete an author.", null));
             }
@@ -197,12 +198,13 @@ public class AuthorController {
     }
 
     // UPDATE :AFFILIATED_TO.isCurrent
-    @PutMapping("/authors/{authorId}/institutions/{institutionId}")
+    @PutMapping("/{authorId}/affiliation")
     public ResponseEntity<ResponseWrapper<Void>> updateAuthorAffiliation(
-            @PathVariable String authorId, @PathVariable String institutionId,
+            @PathVariable String authorId, 
+            @RequestParam(name = "institutionId", required = true) String institutionId,
             @RequestBody Boolean isCurrent) {
         try {
-            if (!authService.isLoggedUserOrAdmin(authorId)) {
+            if (!authService.isUserLinkedToAuthorOrAdmin(authorId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
                         .body(new ResponseWrapper<>("You must be the Author or Admin to update an author affiliation.", null));
             }
@@ -216,11 +218,12 @@ public class AuthorController {
     }
 
     // DELETE :AFFILIATED_TO
-    @DeleteMapping("/authors/{authorId}/institutions/{institutionId}")
+    @DeleteMapping("/{authorId}/affiliation")
     public ResponseEntity<ResponseWrapper<Void>> deleteAuthorAffiliation(
-            @PathVariable String authorId, @PathVariable String institutionId) {
+            @PathVariable String authorId, 
+            @RequestParam(name = "institutionId", required = true) String institutionId) {
         try {
-            if (!authService.isLoggedUserOrAdmin(authorId)) {
+            if (!authService.isUserLinkedToAuthorOrAdmin(authorId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
                         .body(new ResponseWrapper<>("You must be the Author or Admin to delete an author affiliation.", null));
             }
@@ -234,9 +237,9 @@ public class AuthorController {
     }
 
     // DELETE :PUBLISHED
-    @DeleteMapping("/papers/{paperId}/venues/{venueId}")
+    @DeleteMapping("/paper/{paperId}/publisher")
     public ResponseEntity<ResponseWrapper<Void>> deletePaperVenue(@PathVariable String paperId,
-            @PathVariable String venueId) {
+        @RequestParam(name = "venueId", required = true) String venueId) {
         try {
             if (!authService.isPaperAuthorOrAdmin(paperId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
@@ -251,9 +254,9 @@ public class AuthorController {
     }
 
     // DELETE :CITES
-    @DeleteMapping("/papers/{paperId}/cites/{citedPaperId}")
+    @DeleteMapping("/paper/{paperId}/cites")
     public ResponseEntity<ResponseWrapper<Void>> deletePaperCites(@PathVariable String paperId,
-            @PathVariable String citedPaperId) {
+        @RequestParam(name = "citedPaperId", required = true) String citedPaperId) {
         try {
             if (!authService.isPaperAuthorOrAdmin(paperId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
@@ -268,11 +271,11 @@ public class AuthorController {
     }
 
     // DELETE :WROTE
-    @DeleteMapping("/papers/{paperId}/authors/{authorId}")
-    public ResponseEntity<ResponseWrapper<Void>> deletePaperAuthor(@PathVariable String paperId,
-            @PathVariable String authorId) {
+    @DeleteMapping("/{authorId}/wrote")
+    public ResponseEntity<ResponseWrapper<Void>> deletePaperAuthor(@PathVariable String authorId,
+        @RequestParam(name = "paperId", required = true) String paperId) {
         try {
-            if (!authService.isLoggedUserOrAdmin(authorId)) {
+            if (!authService.isUserLinkedToAuthorOrAdmin(authorId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
                         .body(new ResponseWrapper<>("You must be the Author or Admin to delete a paper-author relationship.", null));
             }

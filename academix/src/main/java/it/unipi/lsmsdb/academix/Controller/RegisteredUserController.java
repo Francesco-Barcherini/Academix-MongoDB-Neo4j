@@ -29,7 +29,7 @@ import it.unipi.lsmsdb.academix.Service.exception.AcademixServiceException;
 import lombok.AllArgsConstructor;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/user")
 @AllArgsConstructor
 public class RegisteredUserController {
     private final AuthorService authorService;
@@ -38,7 +38,7 @@ public class RegisteredUserController {
     private final AuthService authService;
 
     // Add new Author
-    @PostMapping("/authors")
+    @PostMapping("/author")
     public ResponseEntity<ResponseWrapper<AuthorDTO>> addAuthor(@RequestBody AuthorDTO authorDTO) {
         try {
             // It is possible to create an Author if you are ADMIN
@@ -67,9 +67,9 @@ public class RegisteredUserController {
 
 
     // Add new User :FOLLOWS Author
-    @PostMapping("/users/{userId}/authors/{authorId}")
+    @PostMapping("/{userId}/follow")
     public ResponseEntity<ResponseWrapper<Integer>> addUserFollow(@PathVariable String userId,
-            @PathVariable String authorId) {
+            @RequestParam(name = "authorId", required = true) String authorId) {
 
         try {
             if (!authService.isLoggedUserOrAdmin(userId)) 
@@ -140,7 +140,7 @@ public class RegisteredUserController {
     }
 
     // READ :FOLLOWS
-    @GetMapping("/users/{userId}/authors")
+    @GetMapping("/{userId}/follow")
     public ResponseEntity<ResponseWrapper<List<EmbeddedAuthorDTO>>> getUserFollowedAuthors(@PathVariable String userId) {
         try {
             if (!authService.isLoggedUserOrAdmin(userId)) {
@@ -156,9 +156,9 @@ public class RegisteredUserController {
     }
 
     // DELETE :FOLLOWS
-    @DeleteMapping("/users/{userId}/authors/{authorId}")
+    @DeleteMapping("/{userId}/follow")
     public ResponseEntity<ResponseWrapper<Void>> deleteUserFollow(@PathVariable String userId,
-            @PathVariable String authorId) {
+            @RequestParam(name = "authorId", required = true) String authorId) {
         try {
             if (!authService.isLoggedUserOrAdmin(userId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
@@ -173,9 +173,9 @@ public class RegisteredUserController {
     }
 
     // POST User->AuthorId->Author (field "authorId" in UserMongo
-    @PostMapping("/users/{userId}/linkAuthor/{authorId}")
+    @PostMapping("/{userId}/linkAuthor")
     public ResponseEntity<ResponseWrapper<Void>> linkUserToAuthor(@PathVariable String userId,
-            @PathVariable String authorId) {
+            @RequestParam(name = "authorId", required = true) String authorId) {
         try {
             if (!authService.isLoggedUserOrAdmin(userId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
@@ -190,9 +190,9 @@ public class RegisteredUserController {
     }
 
     // UPDATE User->AuthorId->Author (field "authorId" in UserMongo)
-    @PutMapping("/users/{userId}/linkAuthor/{authorId}")
+    @PutMapping("/{userId}/linkAuthor")
     public ResponseEntity<ResponseWrapper<Void>> updateUserLinkToAuthor(@PathVariable String userId,
-            @PathVariable String authorId) {
+            @RequestParam(name = "authorId", required = true) String authorId) {
         try {
             if (!authService.isLoggedUserOrAdmin(userId)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
@@ -207,7 +207,7 @@ public class RegisteredUserController {
     }
 
     // DELETE User->AuthorId->Author (field "authorId" in UserMongo)
-    @DeleteMapping("/users/{userId}/linkAuthor")
+    @DeleteMapping("/{userId}/linkAuthor")
     public ResponseEntity<ResponseWrapper<Void>> unlinkUserFromAuthor(@PathVariable String userId) {
         try {
             if (!authService.isLoggedUserOrAdmin(userId)) {
