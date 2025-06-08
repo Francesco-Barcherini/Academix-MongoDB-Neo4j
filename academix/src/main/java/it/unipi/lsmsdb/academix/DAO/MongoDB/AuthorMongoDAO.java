@@ -3,7 +3,7 @@ package it.unipi.lsmsdb.academix.DAO.MongoDB;
 import java.util.List;
 import java.util.Optional;
 import java.util.ArrayList;
-
+import java.util.Arrays;
 import java.time.Year;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -200,6 +200,34 @@ public class AuthorMongoDAO {
                         //    .by( Sort.by("value").descending() )
                         )
                     ),
+                SetOperation
+                    .set("citations.recent")
+                    .toValueOf(
+                        ConditionalOperators.Cond
+                            .when(
+                                ComparisonOperators.Ne
+                                    .valueOf("citations.recent")
+                                    .notEqualToValue(new ArrayList<>())
+                            )
+                            .thenValueOf(
+                                "citations.recent"
+                            )
+                            .otherwise(new ArrayList<>(Arrays.asList((Object)null)))
+                    )
+                    .and()
+                    .set("citations.allTime")
+                    .toValueOf(
+                        ConditionalOperators.Cond
+                            .when(
+                                ComparisonOperators.Ne
+                                    .valueOf("citations.allTime")
+                                    .notEqualToValue(new ArrayList<>())
+                            )
+                            .thenValueOf(
+                                "citations.allTime"
+                            )
+                            .otherwise(new ArrayList<>(Arrays.asList((Object)null)))
+                    ),
                 Aggregation.unwind(
                     "citations.allTime",
                     "index"
@@ -236,7 +264,17 @@ public class AuthorMongoDAO {
                             .otherwise(0)
                     ).as("allTimei10Index")
                     .sum("citations.allTime").as("allTimeTotalCitations")
-                    .count().as("allTimeTotalPublications")
+                    .sum(
+                        ConditionalOperators.Cond
+                            .when(
+                                AggregationExpression.from(MongoExpression.create("$ne: [ \"$citations.allTime\", null ]"))
+                                //ComparisonOperators.Ne
+                                //    .valueOf("citations.allTime")
+                                //    .notEqualToValue(null)
+                            )
+                            .then(1)
+                            .otherwise(0)
+                    ).as("allTimeTotalPublications")
                     .first("$$ROOT").as("authorInfo")
                     .first("citations").as("citations"),
                 SetOperation
@@ -287,7 +325,17 @@ public class AuthorMongoDAO {
                             .otherwise(0)
                     ).as("recenti10Index")
                     .sum("citations.recent").as("recentTotalCitations")
-                    .count().as("recentTotalPublications")
+                    .sum(
+                        ConditionalOperators.Cond
+                            .when(
+                                AggregationExpression.from(MongoExpression.create("$ne: [ \"$citations.recent\", null ]"))
+                                //ComparisonOperators.Ne
+                                //    .valueOf("citations.recent")
+                                //    .notEqualToValue((Object)"null")
+                            )
+                            .then(1)
+                            .otherwise(0)
+                    ).as("recentTotalPublications")
                     .first("authorInfo").as("authorInfo"),
                 SetOperation
                     .set("authorInfo.indexes.recent.i10Index")

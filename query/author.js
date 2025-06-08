@@ -157,6 +157,30 @@ db.authors.aggregate([
     }
   },
   {
+    $set: {
+      citations: {
+        recent: {
+          $cond: {
+            if: {
+              $ne: ["$citations.recent", []]
+            }, 
+            then: "$citations.recent",
+            else: [null]
+          }
+        },
+        allTime: {
+          $cond: {
+            if: {
+              $ne: ["$citations.allTime", []]
+            }, 
+            then: "$citations.allTime",
+            else: [null]
+          }
+        }
+      }
+    }
+  },
+  {
     $unwind: {
       path: "$citations.allTime",
       includeArrayIndex: "index"
@@ -187,7 +211,13 @@ db.authors.aggregate([
         $sum: "$citations.allTime"
       },
       allTimeTotalPublications: {
-        $count: {}
+        $sum: {
+          $cond: {
+            if: { $ne: [ "$citations.allTime", null ] },
+            then: 1,
+            else: 0
+          }
+        }
       },
       authorInfo: {
         $first: "$$ROOT"
@@ -242,7 +272,13 @@ db.authors.aggregate([
         $sum: "$citations.recent"
       },
       recentTotalPublications: {
-        $count: {}
+        $sum: {
+          $cond: {
+            if: { $ne: [ "$citations.recent", null ] },
+            then: 1,
+            else: 0
+          }
+        }
       },
       authorInfo: {
         $first: "$authorInfo"
