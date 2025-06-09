@@ -59,10 +59,11 @@ public class GuestController {
     // Rank topics for each institution (opt.: in the last n years) ranked by number of papers published
     @GetMapping("/ranking/topics")
     public ResponseEntity<ResponseWrapper<org.bson.Document>> rankTopics(
+        @RequestParam(name = "institution", required = true) String institution,
         @RequestParam(name = "years", required = false) Integer years
     ) {
         try {
-            org.bson.Document a = paperService.rankTopics(years);
+            org.bson.Document a = paperService.rankTopics(institution, years);
             return ResponseEntity.status(HttpStatus.OK)
                     .body(new ResponseWrapper<>("Ranked topics:", a));
         } catch (AcademixServiceException e) {

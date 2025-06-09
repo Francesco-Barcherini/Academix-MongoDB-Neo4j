@@ -254,9 +254,9 @@ public class PaperServiceImpl implements PaperService {
         }
     }
 
-    public org.bson.Document rankTopics(Integer years) throws AcademixServiceException {
+    public org.bson.Document rankTopics(String institution, Integer years) throws AcademixServiceException {
         try {
-            return paperMongoDAO.rankTopics(years);
+            return paperMongoDAO.rankTopics(institution, years);
         } catch (DAOException e) {
             throw new AcademixServiceException("Error ranking topics: " + e.getMessage(), e);
         }

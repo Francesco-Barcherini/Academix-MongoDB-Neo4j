@@ -174,6 +174,72 @@ db.papers.aggregate([
 ])
 
 
+// Single institution variant
+db.papers.aggregate([
+  {
+    $match: {
+      $expr: { $gte: [
+          { $year: "$pubDate" }, 
+          { $subtract: [ { $year: "$$NOW" }, 5 ] }
+        ] 
+      },
+      $expr: { 
+        $in: [
+          "QUERY_PARAMETER", 
+          {
+            $ifNull: [
+              {
+                $map: {
+                  input: {
+                    $reduce: {
+                      input: {
+                        $map: {
+                          input: "$authors",
+                          as: "author",
+                          in: "$$author.affiliations"
+                        }
+                      },
+                      initialValue: [],
+                      in: { $setUnion: [ "$$value", "$$this" ] }
+                    }
+                  },
+                  as: "affiliation",
+                  in: "$$affiliation._id"
+                }
+              },
+              []
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 1,
+      topics: 1
+    }
+  },
+  {
+    $unwind: {
+      path: "$topics",
+      preserveNullAndEmptyArrays: false
+    }
+  },
+  {
+    $group: {
+      _id: "$topics",
+      publications: { $count: {} },
+    }
+  },
+  {
+    $sort: {
+      publications: -1
+    }
+  }
+])
+
+
 // Simple search paper (given a string)
 // searches text in title, abstract and keywords, but NOT authors, affiliations and venue name
 // title more relevant? How to do it?

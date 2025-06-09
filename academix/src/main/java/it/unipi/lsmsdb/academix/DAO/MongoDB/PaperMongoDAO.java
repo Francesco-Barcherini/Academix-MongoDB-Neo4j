@@ -218,63 +218,75 @@ public class PaperMongoDAO {
         }
     }
 
-    public org.bson.Document rankTopics(Integer years) throws DAOException {
+    public org.bson.Document rankTopics(String topic, Integer years) throws DAOException {
         try {
-            
-            Aggregation aggregation = Aggregation.newAggregation(Paper.class,
-                Aggregation.match(
-                    years != null ? Criteria.expr(
+            List<Criteria> filter = new ArrayList<Criteria>(); 
+
+            if (years != null) {
+                filter.add(
+                    Criteria.expr(
                         ComparisonOperators.Gte
                             .valueOf(
                                 DateOperators.Year.yearOf("pubDate")
                             )
                             .greaterThanEqualToValue( Year.now().getValue() - years )
-                    ) : new Criteria()
+                    )
+                );
+            }
+
+            filter.add(
+                Criteria.expr(
+                    ArrayOperators.In
+                        .arrayOf(
+                            ConditionalOperators.IfNull
+                                .ifNull(
+                                    VariableOperators.Map
+                                        .itemsOf(
+                                            ArrayOperators.Reduce
+                                                .arrayOf(
+                                                    VariableOperators.Map
+                                                        .itemsOf("authors")
+                                                        .as("author")
+                                                        .andApply(
+                                                            ObjectOperators.GetField.getField("affiliations").of("author")
+                                                        )
+                                                )
+                                                .withInitialValue(new ArrayList<>())
+                                                .reduce(
+                                                    SetOperators.SetUnion
+                                                        .arrayAsSet("$$value")
+                                                        .union("$$this")
+                                                )
+                                        )
+                                        .as("affiliation")
+                                        .andApply(
+                                            ObjectOperators.GetField.getField("_id").of("affiliation")
+                                        )
+                                )
+                                .then(new ArrayList<>())
+                        )
+                        .containsValue(topic)
+                )
+            );
+
+            Aggregation aggregation = Aggregation.newAggregation(Paper.class,
+                Aggregation.match(
+                    filter.isEmpty() ? new Criteria() : new Criteria().andOperator(filter)
                 ),
-                SetOperation.set("institutions")
-                    .toValueOf(
-                        ArrayOperators.Reduce
-                            .arrayOf(
-                                VariableOperators.Map
-                                    .itemsOf("authors")
-                                    .as("author")
-                                    .andApply(
-                                        ObjectOperators.GetField.getField("affiliations").of("author")
-                                    )
-                            )
-                            .withInitialValue(new ArrayList<>())
-                            .reduce(
-                                SetOperators.SetUnion
-                                    .arrayAsSet("$$value")
-                                    .union("$$this")
-                            )
-                    ),
                 Aggregation.project(
                     "_id",
-                    "institutions",
                     "topics"
-                ),
-                Aggregation.unwind(
-                    "institutions", 
-                    false
                 ),
                 Aggregation.unwind(
                     "topics", 
                     false
                 ),
-                Aggregation.group("institutions._id", "topics")
-                    .first("institutions.name").as("name")
+                Aggregation.group("topics")
                     .count().as("publications"),
                 Aggregation.sort(
                     Sort.Direction.DESC,
                     "publications"
-                ),
-                Aggregation.group("_id._id")
-                    .first("name").as("name")
-                    .push(
-                        new BasicDBObject("topic", "$_id.topics")
-                            .append("publications", "$publications")
-                    ).as("topics")
+                )
             );
 
             AggregationResults results = mongoTemplate.aggregate(aggregation, Paper.class, Paper.class);
