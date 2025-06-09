@@ -26,4 +26,6 @@ public class PaperPreviewDTO {
     private Boolean isCited;
 
     private List<AuthorPreviewDTO> authors;
+
+    private EmbeddedVenueDTO venue;
 }

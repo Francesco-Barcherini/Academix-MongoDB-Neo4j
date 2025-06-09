@@ -3,6 +3,7 @@ package it.unipi.lsmsdb.academix.DAO.MongoDB;
 import java.util.Optional;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.time.Year;
 
 import org.springframework.data.mongodb.MongoExpression;
@@ -505,6 +506,27 @@ public class PaperMongoDAO {
             mongoTemplate.updateMulti(query, update, Paper.class);
         } catch (Exception e) {
             throw new DAOException("Error removing author affiliation: " + e.getMessage(), e);
+        }
+    }
+
+    public Map<String, Long> getTotalCounts() throws DAOException {
+        // Get the total number of papers, authors, institutions, venues and users
+        try {
+            long papersCount = mongoTemplate.getCollection("Papers").countDocuments();
+            long authorsCount = mongoTemplate.getCollection("Authors").countDocuments();
+            long institutionsCount = mongoTemplate.getCollection("Institutions").countDocuments();
+            long venuesCount = mongoTemplate.getCollection("Venues").countDocuments();
+            long usersCount = mongoTemplate.getCollection("Users").countDocuments();
+
+            return Map.of(
+                "papers", papersCount,
+                "authors", authorsCount,
+                "institutions", institutionsCount,
+                "venues", venuesCount,
+                "users", usersCount
+            );
+        } catch (Exception e) {
+            throw new DAOException("Error getting total counts: " + e.getMessage(), e);
         }
     }
 }

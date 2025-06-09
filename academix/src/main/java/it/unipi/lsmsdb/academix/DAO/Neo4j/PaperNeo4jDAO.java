@@ -13,6 +13,7 @@ import it.unipi.lsmsdb.academix.DAO.exception.DAOException;
 import it.unipi.lsmsdb.academix.DTO.AuthorPreviewDTO;
 import it.unipi.lsmsdb.academix.DTO.EmbeddedAuthorDTO;
 import it.unipi.lsmsdb.academix.DTO.EmbeddedInstitutionDTO;
+import it.unipi.lsmsdb.academix.DTO.EmbeddedVenueDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperDTO;
 import it.unipi.lsmsdb.academix.DTO.PaperPreviewDTO;
 import it.unipi.lsmsdb.academix.Model.Neo4j.Paper;
@@ -211,16 +212,18 @@ public class PaperNeo4jDAO {
             "MATCH (p:Paper {id: $id})-[:CITES]->(c:Paper) " +
             "OPTIONAL MATCH (c)<-[:CITES]-(other:Paper) " +
             "OPTIONAL MATCH (a:Author)-[:WROTE]->(c) " +
-            "WITH c, COUNT(DISTINCT other) AS numCitations, true AS isCited, collect(DISTINCT {id: a.id, name: a.name}) AS authors " +
-            "RETURN c.id AS id, c.title AS title, c.pubDate AS pubDate, numCitations, isCited, authors " +
+            "OPTIONAL MATCH (c)<-[:PUBLISHED]-(venue:Venue) " +
+            "WITH c, COUNT(DISTINCT other) AS numCitations, true AS isCited, collect(DISTINCT {id: a.id, name: a.name}) AS authors, venue " +
+            "RETURN c.id AS id, c.title AS title, c.pubDate AS pubDate, numCitations, isCited, authors, venue " +
 
             "UNION " +
 
             "MATCH (p:Paper {id: $id})<-[:CITES]-(c:Paper) " +
             "OPTIONAL MATCH (c)<-[:CITES]-(other:Paper) " +
             "OPTIONAL MATCH (a:Author)-[:WROTE]->(c) " +
-            "WITH c, COUNT(DISTINCT other) AS numCitations, false AS isCited, collect(DISTINCT {id: a.id, name: a.name}) AS authors " +
-            "RETURN c.id AS id, c.title AS title, c.pubDate AS pubDate, numCitations, isCited, authors";
+            "OPTIONAL MATCH (c)<-[:PUBLISHED]-(venue:Venue) " +
+            "WITH c, COUNT(DISTINCT other) AS numCitations, false AS isCited, collect(DISTINCT {id: a.id, name: a.name}) AS authors, venue " +
+            "RETURN c.id AS id, c.title AS title, c.pubDate AS pubDate, numCitations, isCited, authors, venue";
 
         try {
             return neo4jClient.query(cypherQuery)
@@ -238,8 +241,12 @@ public class PaperNeo4jDAO {
                             String authorName = v.get("name").isNull() ? null : v.get("name").asString();
                             return new AuthorPreviewDTO(authorId, authorName);
                         });
+                        EmbeddedVenueDTO venue = row.get("venue").isNull() ? null : new EmbeddedVenueDTO(
+                                row.get("venue").get("id").asString(),
+                                row.get("venue").get("name").asString()
+                        );
                         return new PaperPreviewDTO(
-                                paperId, title, pubDate, numCitations, isCited, authors
+                                paperId, title, pubDate, numCitations, isCited, authors, venue
                         );
                     })
                     .all()

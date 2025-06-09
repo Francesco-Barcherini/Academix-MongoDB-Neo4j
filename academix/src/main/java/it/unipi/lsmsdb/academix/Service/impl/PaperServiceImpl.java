@@ -497,4 +497,13 @@ public class PaperServiceImpl implements PaperService {
             throw new AcademixServiceException("Error during computation: " + e.getMessage(), e);
         }
     }
+
+    @Override
+    public Map<String, Long> getTotalCounts() throws AcademixServiceException {
+        try {
+            return paperMongoDAO.getTotalCounts();
+        } catch (DAOException e) {
+            throw new AcademixServiceException("Error retrieving total counts: " + e.getMessage(), e);
+        }
+    }
 }
