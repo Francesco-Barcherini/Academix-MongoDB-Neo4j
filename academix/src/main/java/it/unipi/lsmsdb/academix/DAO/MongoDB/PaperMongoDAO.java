@@ -274,10 +274,6 @@ public class PaperMongoDAO {
                 Aggregation.match(
                     filter.isEmpty() ? new Criteria() : new Criteria().andOperator(filter)
                 ),
-                Aggregation.project(
-                    "_id",
-                    "topics"
-                ),
                 Aggregation.unwind(
                     "topics", 
                     false

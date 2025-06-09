@@ -215,12 +215,6 @@ db.papers.aggregate([
     }
   },
   {
-    $project: {
-      _id: 1,
-      topics: 1
-    }
-  },
-  {
     $unwind: {
       path: "$topics",
       preserveNullAndEmptyArrays: false
