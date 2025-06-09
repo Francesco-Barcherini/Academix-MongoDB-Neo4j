@@ -85,9 +85,10 @@ ORDER BY publications DESC
 Collaboration distance between two authors:
 
 MATCH path = SHORTEST 1 (:Author {id: "53664464200"})-[:WROTE]-+(:Author {id: "58626201400"})
-RETURN length(path)/2 AS distance, path
-
-
+RETURN length(path)/2 AS distance, COLLECT {
+    MATCH (A:Author) WHERE A IN nodes(path)
+    RETURN A.name
+} AS path
 
 
 
@@ -255,9 +256,14 @@ CALL (current_a, neighbors) {
             ELSE 0
         END) AS points, a AS target_a
 }
-RETURN sum(points) AS points,
-    target_a.id AS id,
-    target_a.name AS name
+WITH sum(points) AS points,
+    COUNT {
+        (target_a)<-[:FOLLOWS]-(:User)
+    } AS bonus,
+    target_a AS author
+RETURN points + bonus AS points,
+    author.id AS id,
+    author.name AS name
 ORDER BY points DESC
 LIMIT 10
 
@@ -310,13 +316,16 @@ CALL (current_a, neighbors) {
         END) AS points, a AS target_a
 }
 WITH sum(points) AS points,
+    COUNT {
+        (target_a)<-[:FOLLOWS]-(:User)
+    } AS bonus,
     CASE
         WHEN target_a IN followed_authors_direct THEN -100
         WHEN target_a IN followed_authors_indirect THEN 50
         ELSE 0
     END AS follow_bonus,
     target_a AS author
-RETURN points + follow_bonus AS points,
+RETURN points + bonus + follow_bonus AS points,
     author.id AS id,
     author.name AS name
 ORDER BY points DESC

@@ -214,9 +214,14 @@ public class AuthorNeo4jDAO {
             "            ELSE 0 " +
             "        END) AS points, a AS target_a " +
             "} " +
-            "RETURN sum(points) AS points, " +
-            "    target_a.id AS id, " +
-            "    target_a.name AS name " +
+            "WITH sum(points) AS points, " +
+            "    COUNT { " +
+            "        (target_a)<-[:FOLLOWS]-(:User) " +
+            "    } AS bonus, " +
+            "    target_a AS author " +
+            "RETURN points + bonus AS points, " +
+            "    author.id AS id, " +
+            "    author.name AS name " +
             "ORDER BY points DESC " +
             "LIMIT 10";
 
@@ -272,13 +277,16 @@ public class AuthorNeo4jDAO {
             "        END) AS points, a AS target_a " +
             "} " +
             "WITH sum(points) AS points, " +
+            "    COUNT { " +
+            "        (target_a)<-[:FOLLOWS]-(:User) " +
+            "    } AS bonus, " +
             "    CASE " +
             "        WHEN target_a IN followed_authors_direct THEN -100 " +
             "        WHEN target_a IN followed_authors_indirect THEN 50 " +
             "        ELSE 0 " +
             "    END AS follow_bonus, " +
             "    target_a AS author " +
-            "RETURN points + follow_bonus AS points, " +
+            "RETURN points + bonus + follow_bonus AS points, " +
             "    author.id AS id, " +
             "    author.name AS name " +
             "ORDER BY points DESC " +
